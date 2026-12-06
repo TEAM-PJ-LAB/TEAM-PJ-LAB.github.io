@@ -835,3 +835,10 @@ html[data-lang="ko"] .fl .hero__title { font-size: clamp(32px, 3.8vw, 48px); }
 @media (max-width: 720px) { .decks a { grid-template-columns: minmax(0, 1fr); } }
 .cta .btn--light { background: var(--ink); color: #fff; }
 .cta .btn--light:hover { background: #000; }
+
+/* Home: track record */
+.track__sub { margin: 56px 0 14px; font-size: 20px; font-weight: 700; line-height: 1.35; letter-spacing: -.02em; }
+.section__head + .track__sub { margin-top: 0; }
+.rule-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 0; }
+@media (max-width: 960px) { .rule-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 420px) { .rule-grid--4 { grid-template-columns: 1fr; } }
