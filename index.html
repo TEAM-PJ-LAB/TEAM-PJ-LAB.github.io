@@ -2,26 +2,35 @@
 layout: default
 home: true
 title: Team PJ
-description: "Team PJ is a software company from South Korea. We design, build and run software products, including Interlock for teams running AI coding agents and Frontling for US college admissions. Team PJ는 소프트웨어를 중심으로 다양한 사업을 설계하고 운영하는 한국의 소프트웨어 회사입니다."
+description: "Team PJ (PJ stands for Pioneering Journey) is a software company from South Korea. We design, build and run software products, including Interlock for teams running AI coding agents and Frontling for US college admissions. Team PJ는 소프트웨어를 중심으로 다양한 사업을 설계하고 운영하는 한국의 소프트웨어 회사입니다."
 ---
-    <section class="hero">
-      <div class="hero__grid" aria-hidden="true"></div>
-      <div class="container hero__inner">
-        <div>
-          <p class="pill reveal"><span class="en">Founded in South Korea</span><span class="ko">대한민국에서 창업</span></p>
-          <h1 class="hero__title reveal">Team PJ</h1>
-          <p class="hero__lead reveal">
-            <span class="en">We design, build and run software products, from tools for developers working with AI agents to tools that help students prepare for US college admissions.</span>
-            <span class="ko">소프트웨어를 중심으로 다양한 사업을 설계하고 운영합니다. AI 에이전트와 일하는 개발자를 위한 도구부터, 미국 대학 입시를 준비하는 학생을 위한 도구까지 만듭니다.</span>
+    <section class="hero hero--home" id="intro">
+      <div class="container">
+        <p class="hero__brand" data-step="1"><img src="/assets/brand/pj-logo.svg" alt="" width="22" height="22"><span>Team PJ</span></p>
+        <h1 class="hero__mark">
+          <span class="sr-only">Team PJ: </span>
+          <span class="hero__line"><span><b class="hero__init">P</b>ioneering</span></span>
+          <span class="hero__line"><span><b class="hero__init">J</b>ourney.</span></span>
+        </h1>
+        <div class="hero__row">
+          <p class="hero__lead" data-step="2">
+            <span class="en">PJ stands for Pioneering Journey. We design, build and run software products, and every number we state comes with its method and data.</span>
+            <span class="ko">PJ는 Pioneering Journey의 약자입니다. 소프트웨어 제품을 설계하고 만들고 운영하며, 우리가 내놓는 모든 수치는 방법과 데이터까지 함께 공개합니다.</span>
           </p>
-          <nav class="subnav reveal" aria-label="Products">
-            <a href="#products"><span class="en">Our products</span><span class="ko">제품</span></a>
-            <a href="/apps/">Interlock</a>
-            <a href="/frontling/">Frontling</a>
-            <a href="/ciss/">CISS</a>
-            <a href="/portwright/">Portwright</a>
-          </nav>
+          <p class="hero__actions" data-step="3">
+            <a class="btn btn--primary" href="#products"><span class="en">See our products</span><span class="ko">제품 보기</span></a>
+            <a class="btn btn--ghost" href="#evidence"><span class="en">See the results</span><span class="ko">실험 결과 보기</span></a>
+          </p>
         </div>
+        {%- assign rel_latest = site.data.interlock_releases | first %}
+        <ol class="journey" aria-label="Team PJ so far">
+          <li class="journey__rail" aria-hidden="true"><i></i></li>
+          <li><time datetime="2026-10-16">2026.10.16</time><b>Interlock V1.0</b><span class="en">First version of our first product</span><span class="ko">첫 제품의 첫 버전</span></li>
+          <li><time datetime="2026-11-06">2026.11.06</time><b>Frontling</b><span class="en">Announced, in development</span><span class="ko">개발 시작 발표</span></li>
+          <li><time datetime="2026-11-08">2026.11.08</time><b>CISS</b><span class="en">Opened, free for everyone</span><span class="ko">누구나 무료로 공개</span></li>
+          <li><time datetime="2026-12-04">2026.12.04</time><b><span class="en">HSK Chain hackathon</span><span class="ko">HSK Chain 해커톤</span></b><span class="en">Finalist, Demo Day in Seoul</span><span class="ko">본선 진출, 서울 데모데이</span></li>
+          <li class="is-now"><time datetime="{{ rel_latest.date }}"><span class="en">Now</span><span class="ko">지금</span></time><b>Interlock V{{ rel_latest.version | split: "." | slice: 0, 2 | join: "." }}</b><span class="en">{{ site.data.interlock_releases.size }} numbered releases so far</span><span class="ko">지금까지 번호 릴리스 {{ site.data.interlock_releases.size }}번</span></li>
+        </ol>
       </div>
     </section>
 
@@ -35,7 +44,7 @@ description: "Team PJ is a software company from South Korea. We design, build a
         <ul class="points reveal">
           <li><b><span class="en">Goal</span><span class="ko">목표</span></b><span class="en">We turn new possibilities into reality with innovative technology, and create real value for the world.</span><span class="ko">혁신적인 기술로 새로운 가능성을 현실로 만들고, 세상에 실질적인 가치를 창출한다.</span></li>
           <li><b><span class="en">Approach</span><span class="ko">방식</span></b><span class="en">Build it, test it, and publish the results, limits included.</span><span class="ko">만들고, 검증하고, 한계까지 결과를 공개합니다.</span></li>
-          <li><b><span class="en">Languages</span><span class="ko">언어</span></b><span class="en">Our site and documentation are in English and Korean.</span><span class="ko">사이트와 문서는 영어와 한국어로 제공합니다.</span></li>
+          <li><b><span class="en">Name</span><span class="ko">이름</span></b><span class="en">PJ stands for Pioneering Journey. Our site and documentation are in English and Korean.</span><span class="ko">PJ는 Pioneering Journey(개척하는 여정)의 약자입니다. 사이트와 문서는 한국어와 영어로 제공합니다.</span></li>
         </ul>
       </div>
     </section>
@@ -120,7 +129,24 @@ description: "Team PJ is a software company from South Korea. We design, build a
       </div>
     </section>
 
-    <section class="section section--soft" id="technology">
+    <!-- ============ EVIDENCE ============ -->
+    <section class="section section--soft" id="evidence">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow"><span class="en">Results</span><span class="ko">실험 결과</span></p>
+          <h2 class="section__title"><span class="en">Measured before we claim it.</span><span class="ko">주장하기 전에 먼저 잽니다.</span></h2>
+          <p class="section__lead"><span class="en">Three of our published Interlock experiments, against no tool and against other tools. Each chart links to the method, the limits and the data.</span><span class="ko">공개한 Interlock 실험 중 세 가지를, 도구 없이 할 때와 다른 도구와 비교했습니다. 그래프마다 방법 · 한계 · 데이터로 이어집니다.</span></p>
+        </div>
+        <div class="charts">
+          {% include charts/e4.html id="home" more=true %}
+          {% include charts/e11.html id="home" more=true %}
+          {% include charts/e8.html id="home" more=true %}
+        </div>
+        <p class="more reveal"><a href="/results/"><span class="en">All results, Interlock and Portwright</span><span class="ko">Interlock · Portwright 실험 결과 전체</span> <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+    <section class="section" id="technology">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">Our technology</span><span class="ko">핵심 기술</span></p>
@@ -140,7 +166,7 @@ description: "Team PJ is a software company from South Korea. We design, build a
     </section>
 
     <!-- ============ TRACK RECORD ============ -->
-    <section class="section" id="achievements">
+    <section class="section section--soft" id="achievements">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">Track record</span><span class="ko">실적</span></p>
@@ -163,7 +189,7 @@ description: "Team PJ is a software company from South Korea. We design, build a
       </div>
     </section>
 
-    <section class="section section--soft" id="news">
+    <section class="section" id="news">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">News & updates</span><span class="ko">최신 소식</span></p>
@@ -208,7 +234,7 @@ description: "Team PJ is a software company from South Korea. We design, build a
     </section>
 
     <!-- ============ TEAM ============ -->
-    <section class="section" id="team">
+    <section class="section section--soft" id="team">
       <div class="container">
         <h2 class="sr-only"><span class="en">Our team</span><span class="ko">팀 소개</span></h2>
         <div class="grid grid--3 team-grid">
@@ -302,7 +328,7 @@ description: "Team PJ is a software company from South Korea. We design, build a
       </div>
     </section>
 
-    <section class="section section--soft" id="contact">
+    <section class="section section--ink" id="contact">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">Contact</span><span class="ko">문의</span></p>
@@ -310,7 +336,7 @@ description: "Team PJ is a software company from South Korea. We design, build a
           <p class="section__lead"><span class="en">Partnerships, product questions, investment and hiring: write to one address and we will route it.</span><span class="ko">업무 협업, 제품 문의, 투자, 채용 관련 문의는 아래 주소 하나로 보내 주세요. 담당자에게 전달합니다.</span></p>
         </div>
         <p class="reveal"><a class="btn btn--primary" href="mailto:pj.southkorea@gmail.com">pj.southkorea@gmail.com</a>
-        <button type="button" data-copy="pj.southkorea@gmail.com"><span class="en">Copy</span><span class="ko">복사</span></button></p>
+        <button type="button" class="btn btn--ghost" data-copy="pj.southkorea@gmail.com"><span class="en">Copy</span><span class="ko">복사</span></button></p>
       </div>
     </section>
 

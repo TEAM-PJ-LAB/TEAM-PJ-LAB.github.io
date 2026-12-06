@@ -23,6 +23,14 @@ description: "Published experiments from Team PJ projects — Interlock and Port
           <h2 class="section__title"><span class="en">Many AI coding agents, one codebase.</span><span class="ko">여러 AI 코딩 에이전트, 하나의 코드베이스.</span></h2>
           <p class="section__lead"><span class="en">Eleven published experiments. The live-agent experiments used more than 20,000 real Claude Code sessions. A few headline numbers below; E1–E12 and the rule checks are on the full page.</span><span class="ko">공개 실험 11종. 실제 에이전트 실험에 Claude Code 세션을 20,000개 넘게 썼습니다. 아래는 대표 수치이며, E1~E12와 규칙 검증 전체는 상세 페이지에 있습니다.</span></p>
         </div>
+        <div class="charts charts--2">
+          {% include charts/e4.html id="res" more=true %}
+          {% include charts/e11.html id="res" more=true %}
+          {% include charts/e11-scenarios.html id="res" %}
+          {% include charts/e8.html id="res" more=true %}
+          {% include charts/e6.html id="res" more=true %}
+        </div>
+        <h3 class="sub-head reveal"><span class="en">Headline numbers</span><span class="ko">대표 수치</span></h3>
         <div class="rule-grid reveal">
           <a href="/interlock/experiments/"><b>0</b><span class="en">E4 · needless refusals on 5,352 real commit pairs (file lock: 3,535)</span><span class="ko">E4 · 실제 커밋 5,352쌍에서 이유 없이 막힌 편집 (파일 잠금: 3,535)</span></a>
           <a href="/interlock/experiments/e12/"><b>651/651</b><span class="en">E12 · interface conflicts caught on an unseen set, no false alarm (V3.23.1)</span><span class="ko">E12 · 처음 보는 세트에서 잡은 인터페이스 충돌, 오탐 0 (V3.23.1)</span></a>
@@ -43,6 +51,10 @@ description: "Published experiments from Team PJ projects — Interlock and Port
           <h2 class="section__title"><span class="en">New security fixes for old device kernels.</span><span class="ko">오래된 기기 커널에 새 보안 수정을.</span></h2>
           <p class="section__lead"><span class="en">Two pre-registered rounds on NXP linux-imx lf-5.15.y (arm64), 40 fixes each. The deciding round, R2, used only fixes committed upstream after the model's training cutoff.</span><span class="ko">NXP linux-imx lf-5.15.y(arm64)에서 사전등록한 두 라운드, 라운드마다 수정 40건. 판정 라운드 R2는 모델 학습 시점 이후 upstream에 들어간 수정만 썼습니다.</span></p>
         </div>
+        <div class="charts charts--1">
+          {% include charts/portwright.html id="res" %}
+        </div>
+        <h3 class="sub-head reveal"><span class="en">Headline numbers</span><span class="ko">대표 수치</span></h3>
         <div class="rule-grid reveal">
           <a href="/portwright/#results"><b>15/15</b><span class="en">R2 · fixes the upstream patch could not handle, ported, compiled and judged equivalent</span><span class="ko">R2 · upstream 패치로 안 되던 수정을 옮겨 컴파일하고 동등 판정까지 통과</span></a>
           <a href="/portwright/#results"><b>16/17</b><span class="en">R1 · the same test on 2022–24 fixes the model may have seen in training</span><span class="ko">R1 · 모델이 학습 중 봤을 수 있는 2022~24년 수정으로 한 같은 실험</span></a>

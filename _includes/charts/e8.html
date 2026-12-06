@@ -1,0 +1,19 @@
+<figure class="bars bars--of reveal" aria-labelledby="chart-e8-{{ include.id | default: 'x' }}">
+  <figcaption>
+    <p class="bars__k"><span class="en">Experiment E8</span><span class="ko">실험 E8</span></p>
+    <p class="bars__title" id="chart-e8-{{ include.id | default: 'x' }}"><span class="en">Runs whose new calls fit a teammate's changed signature, out of 12</span><span class="ko">동료가 바꾼 시그니처에 맞게 호출한 실행, 12번 중</span></p>
+    <p class="bars__sub"><span class="en">4 tasks × 3 runs per condition. Higher is better.</span><span class="ko">조건마다 과제 4개 × 3번. 높을수록 좋습니다.</span></p>
+  </figcaption>
+  <div class="bars__body">
+  <ol class="bars__list">
+    <li class="bars__us" tabindex="0" data-tip-en="Interlock: 12 of 12 runs fit the new signature" data-tip-ko="Interlock: 12번 모두 새 시그니처에 맞게 호출"><span class="bars__k">Interlock</span><span class="bars__track"><i style="--w: 100%"></i></span><b data-count>12/12</b></li>
+    <li tabindex="0" data-tip-en="No tool: 0 of 12" data-tip-ko="도구 없음: 12번 중 0번"><span class="bars__k"><span class="en">No tool</span><span class="ko">도구 없음</span></span><span class="bars__track"><i style="--w: 0%"></i></span><b data-count>0/12</b></li>
+    <li tabindex="0" data-tip-en="Shared note, no tool: 0 of 12 — the change reached the agent in 12 of 12 runs, but no call fit it" data-tip-ko="공유 메모(도구 없음): 12번 중 0번. 변경 사실은 12번 모두 전달됐지만 맞게 호출한 실행은 없음"><span class="bars__k"><span class="en">Shared note</span><span class="ko">공유 메모</span></span><span class="bars__track"><i style="--w: 0%"></i></span><b data-count>0/12</b></li>
+    <li tabindex="0" data-tip-en="Shepherd: 0 of 12" data-tip-ko="Shepherd: 12번 중 0번"><span class="bars__k">Shepherd</span><span class="bars__track"><i style="--w: 0%"></i></span><b data-count>0/12</b></li>
+    <li tabindex="0" data-tip-en="Foremerge: 0 of 12" data-tip-ko="Foremerge: 12번 중 0번"><span class="bars__k">Foremerge</span><span class="bars__track"><i style="--w: 0%"></i></span><b data-count>0/12</b></li>
+  </ol>
+  {%- if include.more %}
+  <p class="more"><a href="/interlock/experiments/e8/"><span class="en">E8 method and data</span><span class="ko">E8 방법 · 데이터</span> <span aria-hidden="true">→</span></a></p>
+  {%- endif %}
+  </div>
+</figure>

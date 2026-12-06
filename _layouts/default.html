@@ -40,12 +40,9 @@
 {% include jsonld.html %}
   {%- endif %}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="/assets/css/style.css?v=34">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=40">
 
   <script>
     (function () {
@@ -56,6 +53,8 @@
       d.lang = l;
       d.classList.add('js');
       try { if (sessionStorage.getItem('pj-admin') === '1') d.classList.add('is-admin'); } catch (e) {}
+      /* If main.js never runs, show everything instead of leaving motion-hidden content invisible. */
+      setTimeout(function () { if (!window.__pjMain) d.classList.remove('js'); }, 3000);
     })();
   </script>
   {%- if page.admin %}
@@ -108,10 +107,13 @@
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
     <div class="container footer__inner">
-      <a href="/" class="brand" aria-label="Team PJ home">
-        <img class="brand__mark" src="/assets/brand/pj-logo.svg" alt="" width="28" height="28">
-        <span class="brand__name">Team PJ</span>
-      </a>
+      <div class="footer__brand">
+        <a href="/" class="brand" aria-label="Team PJ home">
+          <img class="brand__mark" src="/assets/brand/pj-logo.svg" alt="" width="28" height="28">
+          <span class="brand__name">Team PJ</span>
+        </a>
+        <p class="footer__tag">Pioneering Journey</p>
+      </div>
       <nav class="footer__links" aria-label="Footer">
         <a href="/apps/">Interlock</a>
         <a href="/frontling/">Frontling</a>
@@ -138,7 +140,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/assets/js/main.js?v=5" defer></script>
+  <script src="/assets/js/main.js?v=6" defer></script>
   {%- if page.admin %}
   <script src="/assets/js/admin.js?v=4" defer></script>
   {%- endif %}

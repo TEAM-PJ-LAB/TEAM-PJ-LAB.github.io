@@ -1,0 +1,16 @@
+<figure class="bars bars--of reveal" aria-labelledby="chart-pw-{{ include.id | default: 'x' }}">
+  <figcaption>
+    <p class="bars__k"><span class="en">Portwright · NXP linux-imx lf-5.15.y (arm64) · pre-registered</span><span class="ko">Portwright · NXP linux-imx lf-5.15.y(arm64) · 사전 등록</span></p>
+    <p class="bars__title" id="chart-pw-{{ include.id | default: 'x' }}"><span class="en">Fixes the upstream patch could not handle, ported, built and judged equivalent</span><span class="ko">upstream 패치로 안 되던 보안 수정을 옮겨 빌드하고 동등 판정까지 받은 비율</span></p>
+    <p class="bars__sub"><span class="en">R2 used only fixes committed after the model's training cutoff. No human kernel engineer has reviewed them yet.</span><span class="ko">R2는 모델 학습 시점 이후에 들어간 수정만 썼습니다. 사람 커널 엔지니어의 검토는 아직입니다.</span></p>
+  </figcaption>
+  <div class="bars__body">
+  <ol class="bars__list">
+    <li class="bars__us" tabindex="0" data-tip-en="R2, fixes after the training cutoff: 15 of 15" data-tip-ko="R2, 학습 시점 이후 수정: 15건 중 15건"><span class="bars__k">R2<small><span class="en">After the training cutoff</span><span class="ko">학습 시점 이후 수정</span></small></span><span class="bars__track"><i style="--w: 100%"></i></span><b data-count>15/15</b></li>
+    <li class="bars__us" tabindex="0" data-tip-en="R1, 2022–24 fixes the model may have seen: 16 of 17" data-tip-ko="R1, 모델이 봤을 수 있는 2022~24년 수정: 17건 중 16건"><span class="bars__k">R1<small><span class="en">2022–24 fixes</span><span class="ko">2022~24년 수정</span></small></span><span class="bars__track"><i style="--w: 94.12%"></i></span><b data-count>16/17</b></li>
+  </ol>
+  {%- if include.more %}
+  <p class="more"><a href="/portwright/#results"><span class="en">Portwright method and limits</span><span class="ko">Portwright 방법 · 한계</span> <span aria-hidden="true">→</span></a></p>
+  {%- endif %}
+  </div>
+</figure>

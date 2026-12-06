@@ -2,7 +2,7 @@
 
 Team PJ 공식 웹사이트 · https://team-pj-lab.github.io (한국어 / English)
 
-Team PJ는 소프트웨어를 중심으로 다양한 사업을 설계하고 운영하는 회사입니다.
+Team PJ는 소프트웨어를 중심으로 다양한 사업을 설계하고 운영하는 회사입니다. PJ는 **Pioneering Journey**의 약자입니다.
 
 - **CEO** 정우진 (Jung Woojin) · **CTO** 박부건 (Park Bugeon) · **CCO**(Chief Communications Officer) 이언석 (Lee Eonseok)
 - **Contact** — pj.southkorea@gmail.com (대외 연락: 박부건)
@@ -13,11 +13,12 @@ GitHub Pages가 Jekyll로 빌드합니다. 공통 틀은 `_layouts/default.html`
 
 | | |
 |---|---|
-| `index.html` | 홈 (회사 소개 · 제품 · 실적 요약 · 창업자 · 투자자 · 연락처). 홈 실적(`#achievements`)은 Team PJ 이름으로 받은 상만 보여 주고 실적 페이지로 연결 |
+| `index.html` | 홈 (Pioneering Journey 히어로와 여정 타임라인 · 회사 소개 · 제품 · 실험 결과 그래프 · 실적 요약 · 팀 · 투자자 · 연락처). 홈 실적(`#achievements`)은 Team PJ 이름으로 받은 상만 보여 주고 실적 페이지로 연결 |
 | `track-record/index.html` | 실적 (Team PJ 이름으로 받은 상 · 선정 · 구성원 개인 수상 · 제품 수치). 수상을 추가하면 홈 실적에도 같은 항목을 넣습니다 |
 | `frontling/index.html` | Frontling 소개 (개발 중 · 왜 · 작동 방식 · 힌트 사다리 · 학생이 얻는 것 · 현황 · 파일럿 문의). 아이콘은 `_includes/frontling-logo.html`, 마일스톤 그림은 `_includes/frontling-trail.html` |
 | `portwright/index.html` | Portwright 소개 (개발 중 · 왜 · 작동 방식 · 실험 결과 · 한계 · 현황 · 문의). 사례 그림은 `_includes/portwright-log.html` (홈 제품 카드와 공유) |
 | `apps/index.html` | Interlock 섹션 (소개 · 작동 방식 · 실험 결과 · 현황 · 업데이트 기록 · 사용 문의) |
+| `_includes/charts/` | 실험 결과 막대그래프 (E4 · E11 · E11 시나리오별 · E8 · E6 · Portwright). 홈과 `/results/`에서 씀. 수치는 각 실험 페이지의 공개 값 그대로 |
 | `board/index.html` | 게시판 목록 |
 | `_posts/` | 게시글 (마크다운) |
 | `admin/index.html` · `assets/js/admin.js` | 게시판 관리자 로그인 · 새 글 작성 (서버·DB·토큰 없음) |
