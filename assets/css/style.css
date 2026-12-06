@@ -369,6 +369,12 @@ html[data-lang="ko"] .section__title { letter-spacing: -.03em; line-height: 1.25
   .grid--2 > .founder > * { align-self: start; }
   .grid--2 > .founder .founder__meta { margin-top: 0; }
 }
+/* Three-person team row: same shared rows while the grid has three columns. */
+@media (min-width: 961px) {
+  .team-grid > .founder { display: grid; grid-template-rows: subgrid; grid-row: span 5; row-gap: 0; align-content: start; }
+  .team-grid > .founder > * { align-self: start; }
+  .team-grid > .founder .founder__meta { margin-top: 0; }
+}
 
 /* Status */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
