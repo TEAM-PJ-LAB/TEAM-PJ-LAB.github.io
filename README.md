@@ -13,7 +13,7 @@ GitHub Pages가 Jekyll로 빌드합니다. 공통 틀은 `_layouts/default.html`
 
 | | |
 |---|---|
-| `index.html` | 홈 (Pioneering Journey 히어로와 여정 타임라인 · 회사 소개 · 제품 · 실험 결과 그래프 · 실적 요약 · 팀 · 투자자 · 연락처). 홈 실적(`#achievements`)은 Team PJ 이름으로 받은 상만 보여 주고 실적 페이지로 연결 |
+| `index.html` | 홈. Portwright가 메인: 히어로(실제 R2 사례 콘솔 · 핵심 수치) · 왜 · 작동 방식 · 실험 결과 그래프 · 다른 제품(Interlock · CISS · Frontling) · 회사 소개(PJ = Pioneering Journey) · 기술 · 실적 요약 · 소식 · 팀 · 투자자 · 연락처. 홈 실적(`#achievements`)은 Team PJ 이름으로 받은 상만 보여 주고 실적 페이지로 연결 |
 | `track-record/index.html` | 실적 (Team PJ 이름으로 받은 상 · 선정 · 구성원 개인 수상 · 제품 수치). 수상을 추가하면 홈 실적에도 같은 항목을 넣습니다 |
 | `frontling/index.html` | Frontling 소개 (개발 중 · 왜 · 작동 방식 · 힌트 사다리 · 학생이 얻는 것 · 현황 · 파일럿 문의). 아이콘은 `_includes/frontling-logo.html`, 마일스톤 그림은 `_includes/frontling-trail.html` |
 | `portwright/index.html` | Portwright 소개 (개발 중 · 왜 · 작동 방식 · 실험 결과 · 한계 · 현황 · 문의). 사례 그림은 `_includes/portwright-log.html` (홈 제품 카드와 공유) |
@@ -23,7 +23,7 @@ GitHub Pages가 Jekyll로 빌드합니다. 공통 틀은 `_layouts/default.html`
 | `_posts/` | 게시글 (마크다운) |
 | `admin/index.html` · `assets/js/admin.js` | 게시판 관리자 로그인 · 새 글 작성 (서버·DB·토큰 없음) |
 | `_layouts/` | 공통 틀(`default.html`)과 글 틀(`post.html`) |
-| `assets/css/style.css` · `assets/js/main.js` | 스타일 · 언어 전환 · 메뉴 · 댓글(giscus) |
+| `assets/css/style.css` · `assets/js/main.js` | 다크 테마(색은 `:root` 토큰, 강조는 로고 주황 그라데이션 `--grad`) · 히어로 로드 모션 · 그래프 막대 성장 · 툴팁 · 언어 전환 · 메뉴 · 댓글(giscus) |
 
 ## 게시판 관리 (로그인한 사람만)
 

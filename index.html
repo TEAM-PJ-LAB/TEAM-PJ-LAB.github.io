@@ -2,130 +2,94 @@
 layout: default
 home: true
 title: Team PJ
-description: "Team PJ (PJ stands for Pioneering Journey) is a software company from South Korea. We design, build and run software products, including Interlock for teams running AI coding agents and Frontling for US college admissions. Team PJ는 소프트웨어를 중심으로 다양한 사업을 설계하고 운영하는 한국의 소프트웨어 회사입니다."
+description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, which ports new Linux security fixes into the old vendor kernels embedded devices ship with. We design, build and run software products, including Interlock for teams running AI coding agents and Frontling for US college admissions. Team PJ는 소프트웨어를 중심으로 다양한 사업을 설계하고 운영하는 한국의 소프트웨어 회사입니다."
 ---
-    <section class="hero hero--home" id="intro">
+    <section class="hero hero--pw" id="intro">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__lines" aria-hidden="true"></div>
       <div class="container">
-        <p class="hero__brand" data-step="1"><img src="/assets/brand/pj-logo.svg" alt="" width="22" height="22"><span>Team PJ</span></p>
-        <h1 class="hero__mark">
-          <span class="sr-only">Team PJ: </span>
-          <span class="hero__line"><span><b class="hero__init">P</b>ioneering</span></span>
-          <span class="hero__line"><span><b class="hero__init">J</b>ourney.</span></span>
-        </h1>
-        <div class="hero__row">
-          <p class="hero__lead" data-step="2">
-            <span class="en">PJ stands for Pioneering Journey. We design, build and run software products, and every number we state comes with its method and data.</span>
-            <span class="ko">PJ는 Pioneering Journey의 약자입니다. 소프트웨어 제품을 설계하고 만들고 운영하며, 우리가 내놓는 모든 수치는 방법과 데이터까지 함께 공개합니다.</span>
-          </p>
-          <p class="hero__actions" data-step="3">
-            <a class="btn btn--primary" href="#products"><span class="en">See our products</span><span class="ko">제품 보기</span></a>
-            <a class="btn btn--ghost" href="#evidence"><span class="en">See the results</span><span class="ko">실험 결과 보기</span></a>
-          </p>
+        <div class="hero__inner">
+          <div>
+            <p class="pill" data-step="1"><i class="dot dot--live"></i><span class="en">Portwright · in development</span><span class="ko">Portwright · 개발 중</span></p>
+            <h1 class="hero__xl">
+              <span class="sr-only">Team PJ — Portwright: </span>
+              <span class="hero__line en"><span>New security fixes</span></span>
+              <span class="hero__line en"><span class="grad-text">for frozen kernels.</span></span>
+              <span class="hero__line ko"><span>업데이트가 멈춘</span></span>
+              <span class="hero__line ko"><span>기기 커널에도</span></span>
+              <span class="hero__line ko"><span class="grad-text">새 보안 수정을.</span></span>
+            </h1>
+            <p class="hero__lead" data-step="2">
+              <span class="en">Chip vendors freeze their Linux kernels at an old version, so every new security fix has to be ported by hand. Portwright uses AI to port each upstream fix to the vendor kernel, then checks it by building the patched kernel and booting it.</span>
+              <span class="ko">칩 제조사는 리눅스 커널을 오래된 버전에 고정해 두기 때문에, 새 보안 수정이 나올 때마다 사람이 직접 옮겨야 합니다. Portwright는 AI로 upstream 수정을 벤더 커널에 맞게 옮기고, 패치한 커널을 빌드하고 부팅해 검증합니다.</span>
+            </p>
+            <p class="hero__actions" data-step="3">
+              <a class="btn btn--primary" href="/portwright/"><span class="en">Explore Portwright</span><span class="ko">Portwright 자세히 보기</span></a>
+              <a class="btn btn--ghost" href="#evidence"><span class="en">See the results</span><span class="ko">실험 결과 보기</span></a>
+            </p>
+            <p class="hero__by" data-step="3"><span class="en">Built by <b>Team PJ</b>. PJ stands for Pioneering Journey.</span><span class="ko"><b>Team PJ</b>가 만듭니다. PJ는 Pioneering Journey의 약자입니다.</span></p>
+          </div>
+          <figure class="console" aria-label="How Portwright handled CVE-2026-68467">
+            <div class="console__bar"><i></i><i></i><i></i><span>portwright · CVE-2026-68467</span><em>linux-imx lf-5.15.y</em></div>
+            <ol class="console__log">
+              <li><b class="s s--bad">✕ fail</b><span class="w">upstream</span><span class="m">does not compile: <code>spi_get_device_match_data()</code> is not in the vendor tree</span></li>
+              <li><b class="s s--ok">✓ pass</b><span class="w">port</span><span class="m">backport applies and builds for arm64</span></li>
+              <li><b class="s s--ok">✓ pass</b><span class="w">check</span><span class="m">judged equivalent to the upstream fix</span></li>
+              <li><b class="s s--ok">✓ pass</b><span class="w">boot</span><span class="m">kernel with all 40 R2 fixes boots in QEMU<i class="console__cursor" aria-hidden="true"></i></span></li>
+            </ol>
+            <figcaption><span class="en">A real case from Portwright round 2 (R2), NXP linux-imx lf-5.15.y, arm64</span><span class="ko">Portwright 2차 실험(R2)의 실제 사례, NXP linux-imx lf-5.15.y, arm64</span></figcaption>
+          </figure>
         </div>
-        {%- assign rel_latest = site.data.interlock_releases | first %}
-        <ol class="journey" aria-label="Team PJ so far">
-          <li class="journey__rail" aria-hidden="true"><i></i></li>
-          <li><time datetime="2026-10-16">2026.10.16</time><b>Interlock V1.0</b><span class="en">First version of our first product</span><span class="ko">첫 제품의 첫 버전</span></li>
-          <li><time datetime="2026-11-06">2026.11.06</time><b>Frontling</b><span class="en">Announced, in development</span><span class="ko">개발 시작 발표</span></li>
-          <li><time datetime="2026-11-08">2026.11.08</time><b>CISS</b><span class="en">Opened, free for everyone</span><span class="ko">누구나 무료로 공개</span></li>
-          <li><time datetime="2026-12-04">2026.12.04</time><b><span class="en">HSK Chain hackathon</span><span class="ko">HSK Chain 해커톤</span></b><span class="en">Finalist, Demo Day in Seoul</span><span class="ko">본선 진출, 서울 데모데이</span></li>
-          <li class="is-now"><time datetime="{{ rel_latest.date }}"><span class="en">Now</span><span class="ko">지금</span></time><b>Interlock V{{ rel_latest.version | split: "." | slice: 0, 2 | join: "." }}</b><span class="en">{{ site.data.interlock_releases.size }} numbered releases so far</span><span class="ko">지금까지 번호 릴리스 {{ site.data.interlock_releases.size }}번</span></li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section section--soft" id="about">
-      <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow"><span class="en">About us</span><span class="ko">회사 소개</span></p>
-          <h2 class="section__title"><span class="en">A small team, measured claims.</span><span class="ko">작은 팀, 검증된 주장.</span></h2>
-          <p class="section__lead"><span class="en">Team PJ is a software company from South Korea, started in 2026 by two student founders. We design, build and run software products, and we publish the method, limits and data behind every number we state.</span><span class="ko">Team PJ는 2026년에 두 학생 창업자가 시작한 한국의 소프트웨어 회사입니다. 소프트웨어를 중심으로 다양한 사업을 설계 · 운영하고, 우리가 내놓는 모든 수치의 방법 · 한계 · 데이터를 공개합니다.</span></p>
-        </div>
-        <ul class="points reveal">
-          <li><b><span class="en">Goal</span><span class="ko">목표</span></b><span class="en">We turn new possibilities into reality with innovative technology, and create real value for the world.</span><span class="ko">혁신적인 기술로 새로운 가능성을 현실로 만들고, 세상에 실질적인 가치를 창출한다.</span></li>
-          <li><b><span class="en">Approach</span><span class="ko">방식</span></b><span class="en">Build it, test it, and publish the results, limits included.</span><span class="ko">만들고, 검증하고, 한계까지 결과를 공개합니다.</span></li>
-          <li><b><span class="en">Name</span><span class="ko">이름</span></b><span class="en">PJ stands for Pioneering Journey. Our site and documentation are in English and Korean.</span><span class="ko">PJ는 Pioneering Journey(개척하는 여정)의 약자입니다. 사이트와 문서는 한국어와 영어로 제공합니다.</span></li>
+        <ul class="metrics" aria-label="Portwright results">
+          <li><b data-count>15/15</b><span class="en">R2: fixes the upstream patch could not handle, ported, built and judged equivalent</span><span class="ko">R2: upstream 패치로 안 되던 수정을 옮겨 빌드하고 동등 판정까지 통과</span></li>
+          <li><b data-count>16/17</b><span class="en">R1: the same test on 2022–24 fixes the model may have seen in training</span><span class="ko">R1: 모델이 학습 중 봤을 수 있는 2022~24년 수정으로 한 같은 실험</span></li>
+          <li><b data-count>40</b><span class="en">R2 fixes applied together; the patched kernel still boots in QEMU</span><span class="ko">R2 수정 40건을 한꺼번에 넣은 커널도 QEMU에서 부팅</span></li>
+          <li><b>~120k</b><span class="en">AI tokens per fix in R2, including the critic and the review</span><span class="ko">R2 수정 1건당 AI 토큰 (비판 · 검토 포함)</span></li>
         </ul>
       </div>
     </section>
 
-    <section class="section" id="products">
+    <section class="section section--soft stat" id="why" aria-label="Why Portwright">
+      <div class="container why-2">
+        <div class="reveal">
+          <p class="stat__num">15 / 40</p>
+          <p class="stat__lead"><span class="en">recent upstream security fixes that failed to apply or compile, as published, on the vendor kernel we tested.</span><span class="ko">최근 upstream 보안 수정 40건 중, 그대로는 우리가 시험한 벤더 커널에 적용되지 않거나 컴파일되지 않은 수정.</span></p>
+          <p class="stat__text"><span class="en">The backports that kernel maintainers make for the 5.15 stable branch did not fit either: 8 of the 40 did not even apply. A frozen vendor tree drifts a long way from the branch it started from.</span><span class="ko">커널 관리자들이 5.15 stable 브랜치용으로 만든 백포트도 맞지 않았습니다. 40건 중 8건은 적용조차 되지 않았습니다. 고정된 벤더 트리는 출발한 브랜치에서 그만큼 멀어집니다.</span></p>
+          <p class="stat__src"><span class="en">Source: Portwright round 2, NXP linux-imx lf-5.15.y, fixes committed upstream after June 2026 (November 2026).</span><span class="ko">출처: Portwright 2차 실험, NXP linux-imx lf-5.15.y, 2026년 6월 이후 upstream에 들어간 수정 (2026년 11월).</span></p>
+        </div>
+        <div class="reveal">
+          <p class="stat__num"><span class="en">Sep 2026</span><span class="ko">2026.9</span></p>
+          <p class="stat__lead"><span class="en">the month vulnerability reporting under the EU Cyber Resilience Act began to apply (11 September).</span><span class="ko">EU 사이버 복원력법(CRA)의 취약점 보고 의무가 적용되기 시작한 달 (9월 11일).</span></p>
+          <p class="stat__text"><span class="en">Makers of connected products sold in the EU now carry legal duties around the vulnerabilities in what they ship. An old kernel that nobody patches is harder to justify than it used to be.</span><span class="ko">EU에서 판매되는 연결형 제품의 제조사는 이제 출하한 제품의 취약점에 대해 법적 의무를 집니다. 아무도 패치하지 않는 오래된 커널은 예전보다 정당화하기 어렵습니다.</span></p>
+          <p class="stat__src"><span class="en">Source:</span><span class="ko">출처:</span> <a href="https://www.mccannfitzgerald.com/knowledge/data-privacy-and-cyber-risk/cyber-resilience-act-reporting-obligations-apply-from-11-september-2026" target="_blank" rel="noopener">McCann FitzGerald, “Cyber Resilience Act: Reporting Obligations apply from 11 September 2026”</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
       <div class="container">
         <div class="section__head reveal">
-          <p class="eyebrow"><span class="en">Our products</span><span class="ko">제품</span></p>
-          <h2 class="section__title"><span class="en">What we have built, and what we are building.</span><span class="ko">만든 것, 그리고 만들고 있는 것.</span></h2>
-          <p class="section__lead"><span class="en">Interlock is the first product we built. We keep running user experiments to improve its performance, and we have started building our next products. Each product has its own page with how it works and where it stands today.</span><span class="ko">Interlock은 우리가 가장 먼저 만든 제품입니다. 성능을 높이기 위해 사용자 실험을 계속 이어 가고 있고, 다음 제품들도 만들기 시작했습니다. 제품마다 작동 방식과 현재 상태를 담은 페이지가 따로 있습니다.</span></p>
+          <p class="eyebrow"><span class="en">How it works</span><span class="ko">작동 방식</span></p>
+          <h2 class="section__title"><span class="en">Find the missing fix, port it, prove it builds and boots.</span><span class="ko">빠진 수정을 찾고, 옮기고, 빌드 · 부팅으로 확인합니다.</span></h2>
+          <p class="section__lead"><span class="en">An upstream patch that applies and compiles as published is checked and used as is. The AI only writes a backport when it does not.</span><span class="ko">upstream 패치가 그대로 적용되고 컴파일되면 검사한 뒤 그대로 씁니다. 그렇지 않을 때만 AI가 백포트를 작성합니다.</span></p>
         </div>
-        <div class="prods">
-          <article class="prod reveal">
-            <div class="prod__top">
-              <p class="prod__field"><span class="en">Developer tools</span><span class="ko">개발자 도구</span></p>
-              <span class="badge"><span class="en">First product · user experiments</span><span class="ko">첫 제품 · 사용자 실험 중</span></span>
-            </div>
-            <h3 class="prod__name">Interlock</h3>
-            <p class="prod__desc"><span class="en">Lets a team run several AI coding agents on one repository at once. It tracks which function each agent is changing and holds the edits that would collide, at the edit, the commit and the merge. Our first product; pre-release, with user experiments ongoing to improve performance.</span><span class="ko">한 저장소에서 여러 AI 코딩 에이전트를 동시에 돌릴 수 있게 합니다. 에이전트마다 어떤 함수를 바꾸는지 추적하고, 부딪힐 편집은 편집 · 커밋 · 머지 단계에서 잡아 둡니다. Team PJ의 첫 제품으로, 정식 출시 전이며 성능 향상을 위한 사용자 실험을 계속하고 있습니다.</span></p>
-            <figure class="term prod__vis" aria-label="Interlock decisions from the demo">
-              <div class="term__bar"><i></i><i></i><i></i><span>interlock · decisions</span></div>
-              <ol class="term__log">
-                <li><b class="v v--clear">clear</b><span class="a">claude-code</span><span class="m">claims <code>session.py::login</code></span></li>
-                <li><b class="v v--clear">clear</b><span class="a">codex</span><span class="m">claims <code>logout</code> — same file</span></li>
-                <li><b class="v v--stop">stop</b><span class="a">cursor</span><span class="m">edit in <code>login</code> — held</span></li>
-                <li><b class="v v--wait">wait</b><span class="a">codex</span><span class="m">queued for <code>login</code></span></li>
-              </ol>
-              <figcaption><span class="en">From the Interlock demo</span><span class="ko">Interlock 데모 중</span></figcaption>
-            </figure>
-            <p class="more"><a href="/apps/"><span class="en">Interlock: overview, results and release notes</span><span class="ko">Interlock 소개 · 실험 결과 · 업데이트 기록</span> <span aria-hidden="true">→</span></a></p>
-          </article>
-          <article class="prod reveal">
-            <div class="prod__top">
-              <p class="prod__field"><span class="en">US college admissions</span><span class="ko">미국 대학 입시</span></p>
-              <span class="badge"><span class="en">In development</span><span class="ko">개발 중</span></span>
-            </div>
-            <h3 class="prod__name">{% include frontling-logo.html %}Frontling</h3>
-            <p class="prod__desc"><span class="en">Help for US college admissions, built on verified research. Frontling turns a published paper into a research project a high school student can finish, and coaches with hints, never with the answer.</span><span class="ko">검증된 자료를 바탕으로 미국 대학 입시를 도와줍니다. 발표된 연구 논문으로 고등학생이 끝낼 수 있는 연구 과제를 만들고, 정답 대신 힌트로 코칭합니다.</span></p>
-            <figure class="fl fl-panel prod__vis" aria-label="Illustration of the Frontling milestone trail">
-              {% include frontling-trail.html id="home" %}
-              <ol class="fl-rungs" aria-label="Hint ladder">
-                <li><span class="en">✎ Attempt</span><span class="ko">✎ 시도</span></li>
-                <li><span class="en">1 Direction</span><span class="ko">1 방향</span></li>
-                <li><span class="en">2 Concept</span><span class="ko">2 개념</span></li>
-                <li><span class="en">3 Partial example</span><span class="ko">3 부분 예시</span></li>
-                <li class="is-off"><span class="en">Answer</span><span class="ko">정답</span></li>
-              </ol>
-              <figcaption><span class="en">Illustration: a student's milestone trail and the hint ladder, which has no answer rung</span><span class="ko">예시: 학생의 마일스톤 길과 힌트 사다리 (정답 단계는 없음)</span></figcaption>
-            </figure>
-            <p class="more"><a href="/frontling/"><span class="en">Frontling: how it works and status</span><span class="ko">Frontling 작동 방식 · 현황</span> <span aria-hidden="true">→</span></a></p>
-          </article>
-          <article class="prod reveal">
-            <div class="prod__top">
-              <p class="prod__field"><span class="en">Developer tools · open data</span><span class="ko">개발자 도구 · 공개 데이터</span></p>
-              <span class="badge"><span class="en">Live · free</span><span class="ko">공개 · 무료</span></span>
-            </div>
-            <h3 class="prod__name">CISS</h3>
-            <p class="prod__desc"><span class="en">CISS (Code Information Sharing Service) records who first designed the algorithms in public code and how later ones were derived from them, with a source for every link: 274 algorithms, 465 contributors and 190 derivations, with search, a lineage map and a repository scan that lists the originators of the algorithms a project uses.</span><span class="ko">CISS(Code Information Sharing Service)는 공개 코드 속 알고리즘을 누가 처음 설계했고 이후 무엇이 어떻게 파생됐는지, 연결마다 출처를 붙여 기록합니다. 알고리즘 274개 · 기여자 465명 · 파생 관계 190개를 검색 · 계보 지도로 보여 주고, 저장소를 분석해 쓰인 알고리즘의 원작자 목록을 만들어 줍니다.</span></p>
-            <figure class="term prod__vis" aria-label="A lineage record from CISS">
-              <div class="term__bar"><i></i><i></i><i></i><span>ciss · lineage</span></div>
-              <ol class="term__log">
-                <li><b class="v v--clear">origin</b><span class="a">Quicksort</span><span class="m">C. A. R. Hoare · 1961</span></li>
-                <li><b class="v v--clear">origin</b><span class="a">Heapsort</span><span class="m">J. W. J. Williams · 1964</span></li>
-                <li><b class="v">derived</b><span class="a">Introsort</span><span class="m">D. R. Musser · 1997</span></li>
-                <li><b class="v">derived</b><span class="a">pdqsort</span><span class="m">O. R. L. Peters · 2021</span></li>
-              </ol>
-              <figcaption><span class="en">From the CISS lineage of Introsort</span><span class="ko">CISS의 Introsort 계보 중</span></figcaption>
-            </figure>
-            <p class="more"><a href="/ciss/"><span class="en">CISS: how it works and status</span><span class="ko">CISS 작동 방식 · 현황</span> <span aria-hidden="true">→</span></a></p>
-          </article>
-          <article class="prod reveal">
-            <div class="prod__top">
-              <p class="prod__field"><span class="en">Embedded security</span><span class="ko">임베디드 보안</span></p>
-              <span class="badge"><span class="en">In development</span><span class="ko">개발 중</span></span>
-            </div>
-            <h3 class="prod__name">Portwright</h3>
-            <p class="prod__desc"><span class="en">Ports new Linux security fixes into the old, vendor-frozen kernels that embedded devices ship with, then checks each patch by building and booting the kernel. In our latest test on an NXP kernel, all 15 fixes the upstream patch could not handle were ported, built and judged equivalent; no human kernel engineer has reviewed them yet.</span><span class="ko">임베디드 기기에 들어간, 벤더가 고정해 둔 오래된 리눅스 커널에 새 보안 수정을 옮겨 넣고, 커널을 빌드하고 부팅해 패치마다 검증합니다. NXP 커널로 한 최근 실험에서 upstream 패치로는 안 되던 수정 15건을 모두 옮겨 빌드했고 동등 판정을 받았습니다. 사람 커널 엔지니어의 검토는 아직입니다.</span></p>
-            {% include portwright-log.html class="prod__vis" %}
-            <p class="more"><a href="/portwright/"><span class="en">Portwright: how it works and status</span><span class="ko">Portwright 작동 방식 · 현황</span> <span aria-hidden="true">→</span></a></p>
-          </article>
-        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <p class="step__tag"><span class="en">01 · Find</span><span class="ko">01 · 찾기</span></p>
+            <h3><span class="en">List the fixes the vendor kernel is missing</span><span class="ko">벤더 커널에 빠진 수정 목록</span></h3>
+            <p><span class="en">Public kernel CVE data shows which security fixes reached the stable branch after the vendor froze its kernel.</span><span class="ko">공개된 커널 CVE 데이터로, 벤더가 커널을 고정한 뒤 stable 브랜치에 들어간 보안 수정을 찾습니다.</span></p>
+          </li>
+          <li class="step reveal">
+            <p class="step__tag"><span class="en">02 · Port</span><span class="ko">02 · 옮기기</span></p>
+            <h3><span class="en">Rewrite the fix for the vendor code</span><span class="ko">벤더 코드에 맞게 수정을 다시 작성</span></h3>
+            <p><span class="en">An AI agent rewrites the upstream fix against the vendor tree. A separate critic agent reviews the draft and sends it back once if the fix is incomplete.</span><span class="ko">AI 에이전트가 upstream 수정을 벤더 트리에 맞게 다시 작성합니다. 별도의 비판 에이전트가 초안을 검토하고, 수정이 불완전하면 한 번 되돌려 고치게 합니다.</span></p>
+          </li>
+          <li class="step reveal">
+            <p class="step__tag"><span class="en">03 · Check</span><span class="ko">03 · 검증</span></p>
+            <h3><span class="en">Apply, build, compare, boot</span><span class="ko">적용 · 빌드 · 비교 · 부팅</span></h3>
+            <p><span class="en">Each patch must apply and cross-compile for arm64 with no new warnings, and is compared with the upstream fix. Then all patches go in together, and the kernel has to boot in QEMU.</span><span class="ko">패치마다 적용되고 arm64로 새 경고 없이 크로스 컴파일되어야 하며, upstream 수정과 비교합니다. 마지막으로 모든 패치를 함께 넣은 커널이 QEMU에서 부팅되어야 합니다.</span></p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -135,14 +99,68 @@ description: "Team PJ (PJ stands for Pioneering Journey) is a software company f
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">Results</span><span class="ko">실험 결과</span></p>
           <h2 class="section__title"><span class="en">Measured before we claim it.</span><span class="ko">주장하기 전에 먼저 잽니다.</span></h2>
-          <p class="section__lead"><span class="en">Three of our published Interlock experiments, against no tool and against other tools. Each chart links to the method, the limits and the data.</span><span class="ko">공개한 Interlock 실험 중 세 가지를, 도구 없이 할 때와 다른 도구와 비교했습니다. 그래프마다 방법 · 한계 · 데이터로 이어집니다.</span></p>
+          <p class="section__lead"><span class="en">Pre-registered rounds for Portwright, head-to-head experiments for Interlock. Each chart links to the method, the limits and the data.</span><span class="ko">Portwright는 사전 등록한 라운드로, Interlock은 다른 도구와의 맞대결로 쟀습니다. 그래프마다 방법 · 한계 · 데이터로 이어집니다.</span></p>
         </div>
         <div class="charts">
-          {% include charts/e4.html id="home" more=true %}
+          {% include charts/portwright.html id="home" more=true %}
           {% include charts/e11.html id="home" more=true %}
-          {% include charts/e8.html id="home" more=true %}
+          {% include charts/e4.html id="home" more=true %}
         </div>
-        <p class="more reveal"><a href="/results/"><span class="en">All results, Interlock and Portwright</span><span class="ko">Interlock · Portwright 실험 결과 전체</span> <span aria-hidden="true">→</span></a></p>
+        <p class="more reveal"><a href="/results/"><span class="en">All results, Portwright and Interlock</span><span class="ko">Portwright · Interlock 실험 결과 전체</span> <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow"><span class="en">More from Team PJ</span><span class="ko">Team PJ의 다른 제품</span></p>
+          <h2 class="section__title"><span class="en">What else we build.</span><span class="ko">함께 만들고 있는 것.</span></h2>
+          <p class="section__lead"><span class="en">Portwright is our main product. Alongside it we run three more: a coordination tool for AI coding agents, a free registry of who designed the algorithms in public code, and help for US college admissions.</span><span class="ko">Portwright가 우리의 주력 제품입니다. 그 밖에 AI 코딩 에이전트 조정 도구, 공개 코드 속 알고리즘의 원작자 기록, 미국 대학 입시 도우미를 함께 만들고 있습니다.</span></p>
+        </div>
+        <div class="prods prods--3">
+          <article class="prod reveal">
+            <div class="prod__top">
+              <p class="prod__field"><span class="en">Developer tools</span><span class="ko">개발자 도구</span></p>
+              <span class="badge"><span class="en">First product · user experiments</span><span class="ko">첫 제품 · 사용자 실험 중</span></span>
+            </div>
+            <h3 class="prod__name">Interlock</h3>
+            <p class="prod__desc"><span class="en">Lets a team run several AI coding agents on one repository at once. It tracks which function each agent is changing and holds the edits that would collide, at the edit, the commit and the merge. Our first product; pre-release, with user experiments ongoing to improve performance.</span><span class="ko">한 저장소에서 여러 AI 코딩 에이전트를 동시에 돌릴 수 있게 합니다. 에이전트마다 어떤 함수를 바꾸는지 추적하고, 부딪힐 편집은 편집 · 커밋 · 머지 단계에서 잡아 둡니다. Team PJ의 첫 제품으로, 정식 출시 전이며 성능 향상을 위한 사용자 실험을 계속하고 있습니다.</span></p>
+            <p class="more"><a href="/apps/"><span class="en">Interlock: overview, results and release notes</span><span class="ko">Interlock 소개 · 실험 결과 · 업데이트 기록</span> <span aria-hidden="true">→</span></a></p>
+          </article>
+          <article class="prod reveal">
+            <div class="prod__top">
+              <p class="prod__field"><span class="en">US college admissions</span><span class="ko">미국 대학 입시</span></p>
+              <span class="badge"><span class="en">In development</span><span class="ko">개발 중</span></span>
+            </div>
+            <h3 class="prod__name">{% include frontling-logo.html %}Frontling</h3>
+            <p class="prod__desc"><span class="en">Help for US college admissions, built on verified research. Frontling turns a published paper into a research project a high school student can finish, and coaches with hints, never with the answer.</span><span class="ko">검증된 자료를 바탕으로 미국 대학 입시를 도와줍니다. 발표된 연구 논문으로 고등학생이 끝낼 수 있는 연구 과제를 만들고, 정답 대신 힌트로 코칭합니다.</span></p>
+            <p class="more"><a href="/frontling/"><span class="en">Frontling: how it works and status</span><span class="ko">Frontling 작동 방식 · 현황</span> <span aria-hidden="true">→</span></a></p>
+          </article>
+          <article class="prod reveal">
+            <div class="prod__top">
+              <p class="prod__field"><span class="en">Developer tools · open data</span><span class="ko">개발자 도구 · 공개 데이터</span></p>
+              <span class="badge"><span class="en">Live · free</span><span class="ko">공개 · 무료</span></span>
+            </div>
+            <h3 class="prod__name">CISS</h3>
+            <p class="prod__desc"><span class="en">CISS (Code Information Sharing Service) records who first designed the algorithms in public code and how later ones were derived from them, with a source for every link: 274 algorithms, 465 contributors and 190 derivations, with search, a lineage map and a repository scan that lists the originators of the algorithms a project uses.</span><span class="ko">CISS(Code Information Sharing Service)는 공개 코드 속 알고리즘을 누가 처음 설계했고 이후 무엇이 어떻게 파생됐는지, 연결마다 출처를 붙여 기록합니다. 알고리즘 274개 · 기여자 465명 · 파생 관계 190개를 검색 · 계보 지도로 보여 주고, 저장소를 분석해 쓰인 알고리즘의 원작자 목록을 만들어 줍니다.</span></p>
+            <p class="more"><a href="/ciss/"><span class="en">CISS: how it works and status</span><span class="ko">CISS 작동 방식 · 현황</span> <span aria-hidden="true">→</span></a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="about">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow"><span class="en">About us</span><span class="ko">회사 소개</span></p>
+          <h2 class="section__title"><span class="en">Team PJ, short for <span class="grad-text">Pioneering Journey</span>.</span><span class="ko">Team PJ, <span class="grad-text">Pioneering Journey</span>의 약자.</span></h2>
+          <p class="section__lead"><span class="en">Team PJ is a software company from South Korea, started in 2026 by two student founders. We design, build and run software products, and we publish the method, limits and data behind every number we state.</span><span class="ko">Team PJ는 2026년에 두 학생 창업자가 시작한 한국의 소프트웨어 회사입니다. 소프트웨어를 중심으로 다양한 사업을 설계 · 운영하고, 우리가 내놓는 모든 수치의 방법 · 한계 · 데이터를 공개합니다.</span></p>
+        </div>
+        <ul class="points reveal">
+          <li><b><span class="en">Goal</span><span class="ko">목표</span></b><span class="en">We turn new possibilities into reality with innovative technology, and create real value for the world.</span><span class="ko">혁신적인 기술로 새로운 가능성을 현실로 만들고, 세상에 실질적인 가치를 창출한다.</span></li>
+          <li><b><span class="en">Approach</span><span class="ko">방식</span></b><span class="en">Build it, test it, and publish the results, limits included.</span><span class="ko">만들고, 검증하고, 한계까지 결과를 공개합니다.</span></li>
+          <li><b><span class="en">Name</span><span class="ko">이름</span></b><span class="en">PJ stands for Pioneering Journey. Our site and documentation are in English and Korean.</span><span class="ko">PJ는 Pioneering Journey(개척하는 여정)의 약자입니다. 사이트와 문서는 한국어와 영어로 제공합니다.</span></li>
+        </ul>
       </div>
     </section>
 
@@ -311,6 +329,7 @@ description: "Team PJ (PJ stands for Pioneering Journey) is a software company f
         </div>
       </div>
     </section>
+
     <section class="section" id="investors">
       <div class="container">
         <div class="section__head reveal">
@@ -339,4 +358,3 @@ description: "Team PJ (PJ stands for Pioneering Journey) is a software company f
         <button type="button" class="btn btn--ghost" data-copy="pj.southkorea@gmail.com"><span class="en">Copy</span><span class="ko">복사</span></button></p>
       </div>
     </section>
-

@@ -67,10 +67,13 @@
   /* ---------- Motion ---------- */
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Home hero: one load sequence (wordmark, lead, then the journey line draws) */
-  const hero = $('.hero--home');
+  /* Home hero: one load sequence (headline, lead, console lines, then the numbers) */
+  const hero = $('.hero--pw');
   if (hero) {
-    const go = () => requestAnimationFrame(() => hero.classList.add('is-ready'));
+    const go = () => requestAnimationFrame(() => {
+      hero.classList.add('is-ready');
+      setTimeout(() => countUp($('.metrics', hero)), calm ? 0 : 900);
+    });
     if (calm || !document.fonts) go();
     else Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 700))]).then(go);
   }
