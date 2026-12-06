@@ -1,0 +1,17 @@
+<figure class="bars bars--of reveal" aria-labelledby="chart-e11-{{ include.id | default: 'x' }}">
+  <figcaption>
+    <p class="bars__k"><span class="en">Experiment E11, set P · pre-registered</span><span class="ko">실험 E11 세트 P · 사전 등록</span></p>
+    <p class="bars__title" id="chart-e11-{{ include.id | default: 'x' }}"><span class="en">Runs that finished correctly, out of 60</span><span class="ko">60번 중 올바르게 끝난 실행</span></p>
+    <p class="bars__sub"><span class="en">Real Claude Code agents (Haiku 5.5) working in parallel on 6 scenarios × 10 runs. Higher is better.</span><span class="ko">실제 Claude Code 에이전트(Haiku 5.5)가 시나리오 6개 × 10번을 동시에 작업. 높을수록 좋습니다.</span></p>
+  </figcaption>
+  <div class="bars__body">
+  <ol class="bars__list">
+    <li class="bars__us" tabindex="0" data-tip-en="Interlock V3.18.0: 60 of 60 runs correct (100%)" data-tip-ko="Interlock V3.18.0: 60번 중 60번 성공 (100%)"><span class="bars__k">Interlock<small>V3.18.0</small></span><span class="bars__track"><i style="--w: 100%"></i></span><b data-count>60/60</b></li>
+    <li tabindex="0" data-tip-en="No tool: 39 of 60 runs correct (65%)" data-tip-ko="도구 없음: 60번 중 39번 성공 (65%)"><span class="bars__k"><span class="en">No tool</span><span class="ko">도구 없음</span><small><span class="en">Agents alone</span><span class="ko">에이전트만</span></small></span><span class="bars__track"><i style="--w: 65%"></i></span><b data-count>39/60</b></li>
+    <li tabindex="0" data-tip-en="Shepherd 0.11.4: 37 of 60 runs correct (62%)" data-tip-ko="Shepherd 0.11.4: 60번 중 37번 성공 (62%)"><span class="bars__k">Shepherd<small>0.11.4</small></span><span class="bars__track"><i style="--w: 61.67%"></i></span><b data-count>37/60</b></li>
+  </ol>
+  {%- if include.more %}
+  <p class="more"><a href="/interlock/experiments/e11/"><span class="en">E11 method and every run</span><span class="ko">E11 방법 · 전체 실행 기록</span> <span aria-hidden="true">→</span></a></p>
+  {%- endif %}
+  </div>
+</figure>

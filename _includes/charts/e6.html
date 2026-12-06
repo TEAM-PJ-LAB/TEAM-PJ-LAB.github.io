@@ -1,0 +1,16 @@
+<figure class="bars bars--of reveal" aria-labelledby="chart-e6-{{ include.id | default: 'x' }}">
+  <figcaption>
+    <p class="bars__k"><span class="en">Experiment E6, round 3 · Interlock V3.0.0</span><span class="ko">실험 E6 3라운드 · Interlock V3.0.0</span></p>
+    <p class="bars__title" id="chart-e6-{{ include.id | default: 'x' }}"><span class="en">Branches merged without a conflict, out of 12</span><span class="ko">충돌 없이 병합된 브랜치, 12개 중</span></p>
+    <p class="bars__sub"><span class="en">Three agents change one backend at the same time, 4 runs. Higher is better.</span><span class="ko">에이전트 셋이 한 백엔드를 동시에 고치는 실행 4번. 높을수록 좋습니다.</span></p>
+  </figcaption>
+  <div class="bars__body">
+  <ol class="bars__list">
+    <li class="bars__us" tabindex="0" data-tip-en="With Interlock V3: 12 of 12 branches merged" data-tip-ko="Interlock V3 사용: 12개 모두 병합"><span class="bars__k">Interlock V3</span><span class="bars__track"><i style="--w: 100%"></i></span><b data-count>12/12</b></li>
+    <li tabindex="0" data-tip-en="Without Interlock: 8 of 12 — the third agent's branch hit a merge conflict in every run" data-tip-ko="Interlock 없음: 12개 중 8개. 세 번째 에이전트의 브랜치가 매번 병합 충돌"><span class="bars__k"><span class="en">No Interlock</span><span class="ko">Interlock 없음</span></span><span class="bars__track"><i style="--w: 66.67%"></i></span><b data-count>8/12</b></li>
+  </ol>
+  {%- if include.more %}
+  <p class="more"><a href="/interlock/experiments/e6/"><span class="en">E6 method and data</span><span class="ko">E6 방법 · 데이터</span> <span aria-hidden="true">→</span></a></p>
+  {%- endif %}
+  </div>
+</figure>

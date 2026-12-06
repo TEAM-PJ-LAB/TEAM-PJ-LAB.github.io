@@ -1,0 +1,17 @@
+<figure class="bars bars--count reveal" aria-labelledby="chart-e4-{{ include.id | default: 'x' }}">
+  <figcaption>
+    <p class="bars__k"><span class="en">Experiment E4 · Interlock V3.0.0</span><span class="ko">실험 E4 · Interlock V3.0.0</span></p>
+    <p class="bars__title" id="chart-e4-{{ include.id | default: 'x' }}"><span class="en">Edits blocked for no reason, on 5,352 real commit pairs</span><span class="ko">실제 커밋 5,352쌍에서 이유 없이 막힌 편집</span></p>
+    <p class="bars__sub"><span class="en">Every one of these edits merges cleanly with git. Lower is better.</span><span class="ko">모두 git이 문제없이 합치는 편집입니다. 낮을수록 좋습니다.</span></p>
+  </figcaption>
+  <div class="bars__body">
+  <ol class="bars__list">
+    <li tabindex="0" data-tip-en="File lock: 3,535 of 5,352 pairs blocked needlessly" data-tip-ko="파일 잠금: 5,352쌍 중 3,535쌍을 이유 없이 막음"><span class="bars__k"><span class="en">File lock</span><span class="ko">파일 잠금</span><small><span class="en">One agent per file</span><span class="ko">파일당 에이전트 하나</span></small></span><span class="bars__track"><i style="--w: 100%"></i></span><b data-count>3,535</b></li>
+    <li tabindex="0" data-tip-en="Symbol lock (Interlock V2): 1,709 blocked needlessly" data-tip-ko="심볼 잠금(Interlock V2): 1,709쌍을 이유 없이 막음"><span class="bars__k"><span class="en">Symbol lock</span><span class="ko">심볼 잠금</span><small><span class="en">Our previous version (V2)</span><span class="ko">이전 버전 (V2)</span></small></span><span class="bars__track"><i style="--w: 48.35%"></i></span><b data-count>1,709</b></li>
+    <li class="bars__us" tabindex="0" data-tip-en="Interlock V3: 0 blocked needlessly" data-tip-ko="Interlock V3: 이유 없이 막은 편집 0"><span class="bars__k">Interlock V3<small><span class="en">Current version</span><span class="ko">현재 버전</span></small></span><span class="bars__track"><i style="--w: 0%"></i></span><b data-count>0</b></li>
+  </ol>
+  {%- if include.more %}
+  <p class="more"><a href="/interlock/experiments/"><span class="en">E4 method and data</span><span class="ko">E4 방법 · 데이터</span> <span aria-hidden="true">→</span></a></p>
+  {%- endif %}
+  </div>
+</figure>

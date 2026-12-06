@@ -2,6 +2,7 @@
    Team PJ — interactions
    ========================================================= */
 (() => {
+  window.__pjMain = true;
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const html = document.documentElement;
@@ -63,20 +64,69 @@
     addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
   });
 
-  /* ---------- Reveal on scroll ---------- */
+  /* ---------- Motion ---------- */
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Home hero: one load sequence (wordmark, lead, then the journey line draws) */
+  const hero = $('.hero--home');
+  if (hero) {
+    const go = () => requestAnimationFrame(() => hero.classList.add('is-ready'));
+    if (calm || !document.fonts) go();
+    else Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 700))]).then(go);
+  }
+
+  /* Chart values count up with their bars */
+  function countUp(root) {
+    $$('[data-count]', root).forEach((el) => {
+      const m = el.textContent.trim().match(/^([\d,]+)(.*)$/);
+      if (!m || calm) return;
+      const end = parseInt(m[1].replace(/,/g, ''), 10), rest = m[2], t0 = performance.now(), dur = 1200;
+      const fmt = (n) => n.toLocaleString('en-US') + rest;
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur);
+        el.textContent = fmt(Math.round(end * (1 - Math.pow(2, -10 * k))));
+        if (k < 1) requestAnimationFrame(step); else el.textContent = fmt(end);
+      };
+      el.textContent = fmt(0);
+      requestAnimationFrame(step);
+    });
+  }
+
+  /* Reveal on scroll */
   const reveals = $$('.reveal');
+  const show = (el) => { el.classList.add('is-in'); if (el.classList.contains('bars')) countUp(el); };
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
+        show(entry.target);
         io.unobserve(entry.target);
       });
-    }, { rootMargin: '0px 0px -8% 0px' });
+    }, { rootMargin: '0px 0px -10% 0px' });
     reveals.forEach((el) => io.observe(el));
   } else {
-    reveals.forEach((el) => el.classList.add('is-in'));
+    reveals.forEach(show);
   }
+
+  /* Chart tooltips: every value is also printed or in the table; this adds detail */
+  const tip = document.createElement('div');
+  tip.className = 'tip';
+  tip.setAttribute('role', 'tooltip');
+  document.body.appendChild(tip);
+  const tipText = (el) => el.dataset[currentLang() === 'ko' ? 'tipKo' : 'tipEn'] || '';
+  const place = (x, y) => {
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = `${Math.max(8, Math.min(x + 14, innerWidth - w - 8))}px`;
+    tip.style.top = `${y - h - 14 < 8 ? y + 18 : y - h - 14}px`;
+  };
+  $$('[data-tip-en]').forEach((el) => {
+    el.addEventListener('pointerenter', (e) => { tip.textContent = tipText(el); tip.classList.add('is-show'); place(e.clientX, e.clientY); });
+    el.addEventListener('pointermove', (e) => place(e.clientX, e.clientY));
+    el.addEventListener('pointerleave', () => tip.classList.remove('is-show'));
+    el.addEventListener('focus', () => { const r = el.getBoundingClientRect(); tip.textContent = tipText(el); tip.classList.add('is-show'); place(r.left + r.width / 2, r.top); });
+    el.addEventListener('blur', () => tip.classList.remove('is-show'));
+  });
+  addEventListener('scroll', () => tip.classList.remove('is-show'), { passive: true });
 
   /* ---------- Copy email ---------- */
   let toastTimer;
