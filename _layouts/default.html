@@ -12,7 +12,7 @@
   <meta name="description" content="{{ desc | escape }}">
   <meta name="robots" content="{% if page.admin %}noindex, nofollow{% else %}index, follow, max-image-preview:large{% endif %}">
   <meta name="author" content="Team PJ">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#050608">
   <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
 
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
@@ -42,7 +42,7 @@
 
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.css">
-  <link rel="stylesheet" href="/assets/css/style.css?v=40">
+  <link rel="stylesheet" href="/assets/css/style.css?v=41">
 
   <script>
     (function () {
@@ -72,13 +72,13 @@
         <span class="brand__name">Team PJ</span>
       </a>
       <nav class="nav__links" id="navLinks" aria-label="Main">
+        <a href="/portwright/"{% if page.nav == 'portwright' %} aria-current="page"{% endif %}>Portwright</a>
         <div class="nav__menu">
-          <button type="button" class="nav__menu-btn" aria-expanded="false" aria-controls="navServices"{% if page.nav == 'apps' or page.nav == 'frontling' or page.nav == 'ciss' or page.nav == 'portwright' %} data-current{% endif %}><span class="en">Services</span><span class="ko">서비스</span></button>
+          <button type="button" class="nav__menu-btn" aria-expanded="false" aria-controls="navServices"{% if page.nav == 'apps' or page.nav == 'frontling' or page.nav == 'ciss' %} data-current{% endif %}><span class="en">More products</span><span class="ko">다른 제품</span></button>
           <div class="nav__drop" id="navServices">
             <a href="/apps/"{% if page.nav == 'apps' %} aria-current="page"{% endif %}><b>Interlock</b><small><span class="en">For teams running AI coding agents</span><span class="ko">AI 코딩 에이전트를 함께 쓰는 팀을 위해</span></small></a>
-            <a href="/frontling/"{% if page.nav == 'frontling' %} aria-current="page"{% endif %}><b>Frontling</b><small><span class="en">Help for US college admissions</span><span class="ko">미국 대학 입시를 돕는 서비스</span></small></a>
             <a href="/ciss/"{% if page.nav == 'ciss' %} aria-current="page"{% endif %}><b>CISS</b><small><span class="en">Who first came up with the algorithms in your code</span><span class="ko">코드 속 알고리즘의 원작자와 계보 기록</span></small></a>
-            <a href="/portwright/"{% if page.nav == 'portwright' %} aria-current="page"{% endif %}><b>Portwright</b><small><span class="en">New security fixes for old device kernels</span><span class="ko">오래된 기기 커널에 새 보안 수정을</span></small></a>
+            <a href="/frontling/"{% if page.nav == 'frontling' %} aria-current="page"{% endif %}><b>Frontling</b><small><span class="en">Help for US college admissions</span><span class="ko">미국 대학 입시를 돕는 서비스</span></small></a>
           </div>
         </div>
         <a href="/track-record/"{% if page.nav == 'track' %} aria-current="page"{% endif %}><span class="en">Track record</span><span class="ko">실적</span></a>
@@ -115,10 +115,10 @@
         <p class="footer__tag">Pioneering Journey</p>
       </div>
       <nav class="footer__links" aria-label="Footer">
-        <a href="/apps/">Interlock</a>
-        <a href="/frontling/">Frontling</a>
-        <a href="/ciss/">CISS</a>
         <a href="/portwright/">Portwright</a>
+        <a href="/apps/">Interlock</a>
+        <a href="/ciss/">CISS</a>
+        <a href="/frontling/">Frontling</a>
         <a href="/track-record/"><span class="en">Track record</span><span class="ko">실적</span></a>
         <a href="/results/"><span class="en">Results</span><span class="ko">실험 결과</span></a>
         <a href="/board/"><span class="en">Board</span><span class="ko">게시판</span></a>
@@ -140,7 +140,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/assets/js/main.js?v=6" defer></script>
+  <script src="/assets/js/main.js?v=7" defer></script>
   {%- if page.admin %}
   <script src="/assets/js/admin.js?v=4" defer></script>
   {%- endif %}
