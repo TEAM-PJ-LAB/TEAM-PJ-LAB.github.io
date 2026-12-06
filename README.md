@@ -4,7 +4,7 @@ Team PJ 공식 웹사이트 · https://team-pj-lab.github.io (한국어 / Englis
 
 Team PJ는 소프트웨어를 중심으로 다양한 사업을 설계하고 운영하는 회사입니다.
 
-- **CEO** 정우진 (Jung Woojin) · **CTO** 박부건 (Park Bugeon) · **CCO** 이언석 (Lee Eonseok)
+- **CEO** 정우진 (Jung Woojin) · **CTO** 박부건 (Park Bugeon) · **CCO**(Chief Communications Officer) 이언석 (Lee Eonseok)
 - **Contact** — pj.southkorea@gmail.com (대외 연락: 박부건)
 
 ## Stack
