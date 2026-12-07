@@ -12,7 +12,7 @@
   <meta name="description" content="{{ desc | escape }}">
   <meta name="robots" content="{% if page.admin %}noindex, nofollow{% else %}index, follow, max-image-preview:large{% endif %}">
   <meta name="author" content="Team PJ">
-  <meta name="theme-color" content="#050608">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
 
   <meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
@@ -40,9 +40,12 @@
 {% include jsonld.html %}
   {%- endif %}
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/wanted-sans@1.0.3/fonts/webfonts/variable/split/WantedSansVariable.css">
-  <link rel="stylesheet" href="/assets/css/style.css?v=41">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v=42">
 
   <script>
     (function () {
