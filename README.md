@@ -19,6 +19,7 @@ GitHub Pages가 Jekyll로 빌드합니다. 공통 틀은 `_layouts/default.html`
 | `portwright/index.html` | Portwright 소개 (개발 중 · 왜 · 작동 방식 · 실험 결과 · 한계 · 현황 · 문의). 사례 그림은 `_includes/portwright-log.html` (홈 제품 카드와 공유). 제품 전용 사이트(`TEAM-PJ-LAB/portwright-site`, https://team-pj-lab.github.io/portwright-site/)로 가는 링크가 히어로와 문의 영역에 있음 |
 | `apps/index.html` | Interlock 섹션 (소개 · 작동 방식 · 실험 결과 · 현황 · 업데이트 기록 · 사용 문의) |
 | `_includes/charts/` | 실험 결과 막대그래프 (E4 · E11 · E11 시나리오별 · E8 · E6 · Portwright). 홈과 `/results/`에서 씀. 수치는 각 실험 페이지의 공개 값 그대로 |
+| `live/index.html` · `assets/js/live.js` | 실시간 평가 수치 (`/live/`). `live/data/*.json`(schema 1)을 모두 읽어 제품별 KPI · 막대 · 추이 · 표를 그립니다. 이 JSON은 손으로 고치지 않습니다: 각 제품 저장소의 워크플로가 결과가 바뀔 때 계산해 커밋합니다 (Portwright: `scripts/evidence_export.py` · `.github/workflows/live-results.yml`). 새 제품은 자기 JSON을 `live/data/`에 올리면 탭이 생깁니다 |
 | `board/index.html` | 게시판 목록 |
 | `_posts/` | 게시글 (마크다운) |
 | `admin/index.html` · `assets/js/admin.js` | 게시판 관리자 로그인 · 새 글 작성 (서버·DB·토큰 없음) |

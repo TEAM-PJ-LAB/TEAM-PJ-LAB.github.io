@@ -1,0 +1,95 @@
+---
+layout: default
+nav: results
+title: Live results
+description: "Evaluation numbers for Team PJ products, computed in each product's repository and published here automatically whenever its results change."
+---
+    <section class="page-head">
+      <div class="container container--narrow">
+        <p class="eyebrow"><span class="en">Live results</span><span class="ko">실시간 평가 수치</span></p>
+        <h1 class="page-head__title"><span class="en">Numbers that update themselves.</span><span class="ko">스스로 갱신되는 수치.</span></h1>
+        <p class="page-head__lead">
+          <span class="en">Each product's repository computes its own evaluation summary and publishes it here when its results change. Nothing on this page is typed in by hand, including the numbers we lose on.</span>
+          <span class="ko">각 제품 저장소가 평가 요약을 직접 계산해, 결과가 바뀔 때마다 이 페이지에 올립니다. 지는 수치를 포함해 이 페이지의 어떤 숫자도 손으로 적지 않습니다.</span>
+        </p>
+        <p class="more"><a href="/results/"><span class="en">Published experiments, with method and limits</span><span class="ko">공개 실험 · 방법 · 한계</span> <span aria-hidden="true">→</span></a></p>
+      </div>
+    </section>
+
+    <section class="section section--soft lv">
+      <div class="container">
+        <div class="lv-tabs" id="lvTabs" role="group" aria-label="Products" hidden></div>
+        <div id="lvBody"><p class="lv-wait"><span class="en">Loading the latest numbers…</span><span class="ko">최신 수치를 불러오는 중…</span></p></div>
+        <noscript><p class="lv-wait">This page needs JavaScript to draw the charts. The data files are under /live/data/.</p></noscript>
+      </div>
+    </section>
+
+    <style>
+      .lv { --lv-self: #0a0a0a; --lv-alt: #767676; --lv-ref: #a8a8a8; padding-top: clamp(40px, 6vw, 72px); }
+      .lv-wait { color: var(--muted); }
+      .lv-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
+      .lv-tabs button, .lv-seg button, .lv-more { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--bg); color: var(--ink-2); cursor: pointer; }
+      .lv-tabs button[aria-pressed="true"], .lv-seg button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+      .lv-meta { margin-top: 14px; font-size: 13px; line-height: 1.7; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .lv-scope { margin-top: 36px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+      .lv-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; margin-top: 16px; }
+      .lv-kpi { padding-top: 18px; border-top: 1px solid rgba(10, 10, 10, .2); }
+      .lv-kpi b { display: block; font-size: clamp(30px, 3.4vw, 44px); font-weight: 700; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+      .lv-kpi span { display: block; margin-top: 12px; font-size: 15px; font-weight: 600; }
+      .lv-kpi small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+      .lv-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 48px; align-items: start; }
+      .lv-card { margin: 0; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); min-width: 0; }
+      .lv-card--wide { grid-column: 1 / -1; }
+      .lv-card__title { font-size: 19px; font-weight: 700; line-height: 1.35; letter-spacing: -.02em; }
+      .lv-card__sub { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+      .lv-seg { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+      .lv-seg button { padding: 5px 12px; font-size: 13px; }
+      .lv-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 16px; font-size: 13px; color: var(--ink-2); }
+      .lv-legend span > span, .lv-legend span { display: inline-flex; align-items: center; gap: 6px; }
+      .lv-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+      .lv-bar--self { background: var(--lv-self); }
+      .lv-bar--alt { background: var(--lv-alt); }
+      .lv-bar--ref { background: repeating-linear-gradient(135deg, var(--lv-ref) 0 4px, #d9d9d9 4px 6px); }
+      .lv-groups { display: grid; gap: 18px; margin-top: 20px; }
+      .lv-fold .lv-group[data-extra] { display: none; }
+      .lv-group__k { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 6px; font-size: 14px; }
+      .lv-group__k small { font-size: 12px; color: var(--muted); }
+      .lv-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 76px; align-items: center; gap: 10px; padding: 2px 0; font-size: 13px; border-radius: 4px; }
+      .lv-row:focus-visible, .lv-hit:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+      .lv-row__n { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .lv-row b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+      .lv-track { height: 14px; border-left: 1px solid var(--line-2); }
+      .lv-bar { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+      .lv-more { margin-top: 18px; padding: 6px 12px; font-size: 13px; }
+      .lv-svg { display: block; width: 100%; height: auto; margin-top: 12px; overflow: visible; }
+      .lv-grid { stroke: var(--line); stroke-width: 1; }
+      .lv-tick { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+      .lv-line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+      .lv-line--self { stroke: var(--lv-self); }
+      .lv-line--alt { stroke: var(--lv-alt); stroke-dasharray: 5 4; }
+      .lv-dot { stroke: var(--bg); stroke-width: 2; }
+      .lv-dot--self { fill: var(--lv-self); }
+      .lv-dot--alt { fill: var(--lv-alt); }
+      .lv-hit { fill: transparent; cursor: default; }
+      .lv-details > summary { font-size: 16px; font-weight: 700; cursor: pointer; }
+      .lv-details > summary small { font-weight: 400; color: var(--muted); }
+      .lv-tablewrap { margin-top: 16px; overflow-x: auto; }
+      .lv-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+      .lv-table th, .lv-table td { padding: 8px 12px 8px 0; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+      .lv-table th { font-weight: 600; color: var(--muted); }
+      .lv-table .lv-num { text-align: right; }
+      .lv-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+      .lv-list { margin-top: 12px; padding-left: 18px; list-style: disc; font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+      .lv-list li + li { margin-top: 8px; }
+      .lv-product + .lv-product { margin-top: 96px; }
+      @media (max-width: 860px) {
+        .lv-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .lv-cards, .lv-notes { grid-template-columns: minmax(0, 1fr); }
+        .lv-row { grid-template-columns: 104px minmax(0, 1fr) 68px; }
+        .lv-row__n { white-space: normal; line-height: 1.25; }
+      }
+    </style>
+    <script>
+      window.PJ_LIVE = [{% for f in site.static_files %}{% if f.path contains '/live/data/' and f.extname == '.json' %}"{{ f.path }}?v={{ site.time | date: '%s' }}",{% endif %}{% endfor %}];
+    </script>
+    <script src="/assets/js/live.js?v=1" defer></script>
