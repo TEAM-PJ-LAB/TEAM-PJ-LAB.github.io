@@ -5,42 +5,25 @@ title: Team PJ
 description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, which ports new Linux security fixes into the old vendor kernels embedded devices ship with. We design, build and run software products, including Interlock for teams running AI coding agents and Frontling for US college admissions. Team PJ는 소프트웨어를 중심으로 다양한 사업을 설계하고 운영하는 한국의 소프트웨어 회사입니다."
 ---
     <section class="hero hero--pw" id="intro">
-      <div class="hero__glow" aria-hidden="true"></div>
-      <div class="hero__lines" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
       <div class="container">
         <div class="hero__inner">
           <div>
-            <p class="pill" data-step="1"><i class="dot dot--live"></i><span class="en">Portwright · in development</span><span class="ko">Portwright · 개발 중</span></p>
-            <h1 class="hero__xl">
-              <span class="sr-only">Team PJ — Portwright: </span>
-              <span class="hero__line en"><span>New security fixes</span></span>
-              <span class="hero__line en"><span class="grad-text">for frozen kernels.</span></span>
-              <span class="hero__line ko"><span>업데이트가 멈춘</span></span>
-              <span class="hero__line ko"><span>기기 커널에도</span></span>
-              <span class="hero__line ko"><span class="grad-text">새 보안 수정을.</span></span>
-            </h1>
-            <p class="hero__lead" data-step="2">
+            <p class="pill reveal"><i class="dot dot--live"></i><span class="en">Portwright · in development</span><span class="ko">Portwright · 개발 중</span></p>
+            <h1 class="hero__title reveal"><span class="sr-only">Team PJ — Portwright: </span><span class="en">New security fixes for frozen kernels.</span><span class="ko">업데이트가 멈춘 기기 커널에도 새 보안 수정을.</span></h1>
+            <p class="hero__lead reveal">
               <span class="en">Chip vendors freeze their Linux kernels at an old version, so every new security fix has to be ported by hand. Portwright uses AI to port each upstream fix to the vendor kernel, then checks it by building the patched kernel and booting it.</span>
               <span class="ko">칩 제조사는 리눅스 커널을 오래된 버전에 고정해 두기 때문에, 새 보안 수정이 나올 때마다 사람이 직접 옮겨야 합니다. Portwright는 AI로 upstream 수정을 벤더 커널에 맞게 옮기고, 패치한 커널을 빌드하고 부팅해 검증합니다.</span>
             </p>
-            <p class="hero__actions" data-step="3">
+            <p class="hero__actions reveal">
               <a class="btn btn--primary" href="/portwright/"><span class="en">Explore Portwright</span><span class="ko">Portwright 자세히 보기</span></a>
               <a class="btn btn--ghost" href="#evidence"><span class="en">See the results</span><span class="ko">실험 결과 보기</span></a>
             </p>
-            <p class="hero__by" data-step="3"><span class="en">Built by <b>Team PJ</b>. PJ stands for Pioneering Journey.</span><span class="ko"><b>Team PJ</b>가 만듭니다. PJ는 Pioneering Journey의 약자입니다.</span></p>
+            <p class="hero__by reveal"><span class="en">Built by Team PJ. PJ stands for Pioneering Journey.</span><span class="ko">Team PJ가 만듭니다. PJ는 Pioneering Journey의 약자입니다.</span></p>
           </div>
-          <figure class="console" aria-label="How Portwright handled CVE-2026-68467">
-            <div class="console__bar"><i></i><i></i><i></i><span>portwright · CVE-2026-68467</span><em>linux-imx lf-5.15.y</em></div>
-            <ol class="console__log">
-              <li><b class="s s--bad">✕ fail</b><span class="w">upstream</span><span class="m">does not compile: <code>spi_get_device_match_data()</code> is not in the vendor tree</span></li>
-              <li><b class="s s--ok">✓ pass</b><span class="w">port</span><span class="m">backport applies and builds for arm64</span></li>
-              <li><b class="s s--ok">✓ pass</b><span class="w">check</span><span class="m">judged equivalent to the upstream fix</span></li>
-              <li><b class="s s--ok">✓ pass</b><span class="w">boot</span><span class="m">kernel with all 40 R2 fixes boots in QEMU<i class="console__cursor" aria-hidden="true"></i></span></li>
-            </ol>
-            <figcaption><span class="en">A real case from Portwright round 2 (R2), NXP linux-imx lf-5.15.y, arm64</span><span class="ko">Portwright 2차 실험(R2)의 실제 사례, NXP linux-imx lf-5.15.y, arm64</span></figcaption>
-          </figure>
+          {% include portwright-log.html class="reveal" %}
         </div>
-        <ul class="metrics" aria-label="Portwright results">
+        <ul class="metrics reveal" aria-label="Portwright results">
           <li><b data-count>15/15</b><span class="en">R2: fixes the upstream patch could not handle, ported, built and judged equivalent</span><span class="ko">R2: upstream 패치로 안 되던 수정을 옮겨 빌드하고 동등 판정까지 통과</span></li>
           <li><b data-count>16/17</b><span class="en">R1: the same test on 2022–24 fixes the model may have seen in training</span><span class="ko">R1: 모델이 학습 중 봤을 수 있는 2022~24년 수정으로 한 같은 실험</span></li>
           <li><b data-count>40</b><span class="en">R2 fixes applied together; the patched kernel still boots in QEMU</span><span class="ko">R2 수정 40건을 한꺼번에 넣은 커널도 QEMU에서 부팅</span></li>
@@ -125,7 +108,7 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
             </div>
             <h3 class="prod__name">Interlock</h3>
             <p class="prod__desc"><span class="en">Lets a team run several AI coding agents on one repository at once. It tracks which function each agent is changing and holds the edits that would collide, at the edit, the commit and the merge. Our first product; pre-release, with user experiments ongoing to improve performance.</span><span class="ko">한 저장소에서 여러 AI 코딩 에이전트를 동시에 돌릴 수 있게 합니다. 에이전트마다 어떤 함수를 바꾸는지 추적하고, 부딪힐 편집은 편집 · 커밋 · 머지 단계에서 잡아 둡니다. Team PJ의 첫 제품으로, 정식 출시 전이며 성능 향상을 위한 사용자 실험을 계속하고 있습니다.</span></p>
-            <p class="more"><a href="/apps/"><span class="en">Interlock: overview, results and release notes</span><span class="ko">Interlock 소개 · 실험 결과 · 업데이트 기록</span> <span aria-hidden="true">→</span></a></p>
+            <p class="more"><a href="/apps/"><span class="en">Interlock: overview and results</span><span class="ko">Interlock 소개 · 실험 결과</span> <span aria-hidden="true">→</span></a></p>
           </article>
           <article class="prod reveal">
             <div class="prod__top">
@@ -153,7 +136,7 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">About us</span><span class="ko">회사 소개</span></p>
-          <h2 class="section__title"><span class="en">Team PJ, short for <span class="grad-text">Pioneering Journey</span>.</span><span class="ko">Team PJ, <span class="grad-text">Pioneering Journey</span>의 약자.</span></h2>
+          <h2 class="section__title"><span class="en">Team PJ, short for Pioneering Journey.</span><span class="ko">Team PJ, Pioneering Journey의 약자.</span></h2>
           <p class="section__lead"><span class="en">Team PJ is a software company from South Korea, started in 2026 by two student founders. We design, build and run software products, and we publish the method, limits and data behind every number we state.</span><span class="ko">Team PJ는 2026년에 두 학생 창업자가 시작한 한국의 소프트웨어 회사입니다. 소프트웨어를 중심으로 다양한 사업을 설계 · 운영하고, 우리가 내놓는 모든 수치의 방법 · 한계 · 데이터를 공개합니다.</span></p>
         </div>
         <ul class="points reveal">
@@ -347,7 +330,7 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
       </div>
     </section>
 
-    <section class="section section--ink" id="contact">
+    <section class="section section--soft" id="contact">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">Contact</span><span class="ko">문의</span></p>
