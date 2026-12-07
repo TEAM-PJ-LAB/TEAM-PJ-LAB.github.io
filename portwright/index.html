@@ -2,7 +2,7 @@
 layout: default
 nav: portwright
 title: Portwright
-description: "Portwright ports new Linux security fixes into the old, vendor-frozen kernels that embedded devices ship with, and checks each patch by building and booting the kernel. In development at Team PJ."
+description: "Portwright finds the Linux security fixes a vendor-frozen kernel is missing, ports each one to that kernel, checks that it applies and builds for the board, and writes the patches, a report and VEX. In development at Team PJ."
 og_alt: "Portwright by Team PJ: new Linux security fixes for the kernels devices actually ship."
 ---
     <!-- ============ HERO ============ -->
@@ -10,15 +10,15 @@ og_alt: "Portwright by Team PJ: new Linux security fixes for the kernels devices
       <div class="hero__grid" aria-hidden="true"></div>
       <div class="container hero__inner">
         <div>
-          <p class="pill reveal"><i class="dot dot--live"></i><span class="en">In development · not available yet</span><span class="ko">개발 중 · 아직 이용할 수 없음</span></p>
+          <p class="pill reveal"><i class="dot dot--live"></i><span class="en">In development · early access</span><span class="ko">개발 중 · 얼리 액세스</span></p>
           <h1 class="hero__title reveal">
             <span class="sr-only">Portwright by Team PJ — </span>
             <span class="en">New Linux security fixes, for the kernels your devices actually ship.</span>
             <span class="ko">기기에 실제로 들어간 오래된 리눅스 커널에, 새 보안 수정을.</span>
           </h1>
           <p class="hero__lead reveal">
-            <span class="en">Chip vendors freeze their Linux kernels at an old version, so every new security fix has to be ported by hand. Portwright uses AI to port each upstream fix to the vendor kernel, then checks it by building the patched kernel and booting it.</span>
-            <span class="ko">칩 제조사는 리눅스 커널을 오래된 버전에 고정해 두기 때문에, 새 보안 수정이 나올 때마다 사람이 직접 옮겨야 합니다. Portwright는 AI로 upstream 수정을 벤더 커널에 맞게 옮기고, 패치한 커널을 빌드하고 부팅해 검증합니다.</span>
+            <span class="en">Chip vendors freeze their Linux kernels at an old version, so every new security fix has to be ported by hand. Portwright finds the fixes a vendor kernel is missing, ports each one, using AI only where ordinary patch tools fail, and checks that it applies and builds for your board.</span>
+            <span class="ko">칩 제조사는 리눅스 커널을 오래된 버전에 고정해 두기 때문에, 새 보안 수정이 나올 때마다 사람이 직접 옮겨야 합니다. Portwright는 벤더 커널에 빠진 수정을 찾아 하나씩 옮기고, 일반 패치 도구로 안 되는 부분에만 AI를 쓰며, 보드 설정에서 적용되고 빌드되는지 확인합니다.</span>
           </p>
           <div class="fl-actions reveal">
             <a class="btn btn--primary" href="#contact-portwright"><span class="en">Talk to us</span><span class="ko">문의하기</span></a>
@@ -60,24 +60,24 @@ og_alt: "Portwright by Team PJ: new Linux security fixes for the kernels devices
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">How it works</span><span class="ko">작동 방식</span></p>
-          <h2 class="section__title"><span class="en">Find the missing fix, port it, prove it builds and boots.</span><span class="ko">빠진 수정을 찾고, 옮기고, 빌드 · 부팅으로 확인합니다.</span></h2>
+          <h2 class="section__title"><span class="en">Find the missing fix, port it, check that it builds.</span><span class="ko">빠진 수정을 찾고, 옮기고, 빌드로 확인합니다.</span></h2>
           <p class="section__lead"><span class="en">An upstream patch that applies and compiles as published is checked and used as is. The AI only writes a backport when it does not.</span><span class="ko">upstream 패치가 그대로 적용되고 컴파일되면 검사한 뒤 그대로 씁니다. 그렇지 않을 때만 AI가 백포트를 작성합니다.</span></p>
         </div>
         <ol class="steps">
           <li class="step reveal">
             <p class="step__tag"><span class="en">01 · Find</span><span class="ko">01 · 찾기</span></p>
             <h3><span class="en">List the fixes the vendor kernel is missing</span><span class="ko">벤더 커널에 빠진 수정 목록</span></h3>
-            <p><span class="en">Public kernel CVE data shows which security fixes reached the stable branch after the vendor froze its kernel.</span><span class="ko">공개된 커널 CVE 데이터로, 벤더가 커널을 고정한 뒤 stable 브랜치에 들어간 보안 수정을 찾습니다.</span></p>
+            <p><span class="en">Public kernel CVE data shows which security fixes reached the stable branch after the vendor froze its kernel. Fixes that cannot affect the board, such as files its configuration does not build, are set aside with a stated reason.</span><span class="ko">공개된 커널 CVE 데이터로, 벤더가 커널을 고정한 뒤 stable 브랜치에 들어간 보안 수정을 찾습니다. 보드 설정에서 빌드되지 않는 파일처럼 보드에 영향을 줄 수 없는 수정은 이유를 적어 제외합니다.</span></p>
           </li>
           <li class="step reveal">
             <p class="step__tag"><span class="en">02 · Port</span><span class="ko">02 · 옮기기</span></p>
             <h3><span class="en">Rewrite the fix for the vendor code</span><span class="ko">벤더 코드에 맞게 수정을 다시 작성</span></h3>
-            <p><span class="en">An AI agent rewrites the upstream fix against the vendor tree. A separate critic agent reviews the draft and sends it back once if the fix is incomplete.</span><span class="ko">AI 에이전트가 upstream 수정을 벤더 트리에 맞게 다시 작성합니다. 별도의 비판 에이전트가 초안을 검토하고, 수정이 불완전하면 한 번 되돌려 고치게 합니다.</span></p>
+            <p><span class="en">Ordinary patch tools go first: a three-way apply, patch, wiggle. An AI agent rewrites a hunk only where those fail. If the fix depends on an earlier upstream change the vendor tree skipped, that change is ported first.</span><span class="ko">일반 패치 도구가 먼저입니다. 3-way 적용, patch, wiggle 순으로 시도하고, 그래도 안 되는 hunk만 AI 에이전트가 다시 작성합니다. 수정이 벤더 트리에 빠진 이전 upstream 변경에 의존하면 그 변경을 먼저 옮깁니다.</span></p>
           </li>
           <li class="step reveal">
             <p class="step__tag"><span class="en">03 · Check</span><span class="ko">03 · 검증</span></p>
-            <h3><span class="en">Apply, build, compare, boot</span><span class="ko">적용 · 빌드 · 비교 · 부팅</span></h3>
-            <p><span class="en">Each patch must apply and cross-compile for arm64 with no new warnings, and is compared with the upstream fix. Then all patches go in together, and the kernel has to boot in QEMU.</span><span class="ko">패치마다 적용되고 arm64로 새 경고 없이 크로스 컴파일되어야 하며, upstream 수정과 비교합니다. 마지막으로 모든 패치를 함께 넣은 커널이 QEMU에서 부팅되어야 합니다.</span></p>
+            <h3><span class="en">Apply, build, compare, report</span><span class="ko">적용 · 빌드 · 비교 · 보고</span></h3>
+            <p><span class="en">Each patch must apply and cross-compile under the board's configuration with no new warnings, and is compared with the upstream fix. On request the patched kernel is also booted in QEMU. The result is a set of patches, a report for every CVE and a VEX file.</span><span class="ko">패치마다 적용되고 보드 설정에서 새 경고 없이 크로스 컴파일되어야 하며, upstream 수정과 비교합니다. 요청하면 패치한 커널을 QEMU에서 부팅까지 합니다. 결과로 패치 묶음, CVE별 보고서, VEX 파일이 나옵니다.</span></p>
           </li>
         </ol>
       </div>
@@ -88,8 +88,8 @@ og_alt: "Portwright by Team PJ: new Linux security fixes for the kernels devices
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">Results</span><span class="ko">실험 결과</span></p>
-          <h2 class="section__title"><span class="en">Two rounds on one vendor kernel.</span><span class="ko">벤더 커널 하나로 두 번 실험했습니다.</span></h2>
-          <p class="section__lead"><span class="en">NXP linux-imx lf-5.15.y (based on 5.15.71), arm64, 40 fixes per round. The deciding round, R2, used fixes committed upstream after June 2026, after the model's training cutoff. Both rounds were pre-registered, and every change to the plan is logged.</span><span class="ko">NXP linux-imx lf-5.15.y(5.15.71 기반), arm64, 라운드마다 수정 40건. 판정 라운드인 R2는 모델 학습 시점 이후인 2026년 6월 이후 upstream에 들어간 수정만 썼습니다. 두 라운드 모두 사전등록했고, 계획에서 바뀐 점은 모두 기록했습니다.</span></p>
+          <h2 class="section__title"><span class="en">The first two rounds, on one vendor kernel.</span><span class="ko">첫 두 번의 실험, 벤더 커널 하나.</span></h2>
+          <p class="section__lead"><span class="en">NXP linux-imx lf-5.15.y (based on 5.15.71), arm64, 40 fixes per round. The deciding round, R2, used fixes committed upstream after June 2026, after the model's training cutoff. Both rounds were pre-registered, and every change to the plan is logged. They used an earlier pipeline, in which a second AI agent, the critic, reviewed every draft.</span><span class="ko">NXP linux-imx lf-5.15.y(5.15.71 기반), arm64, 라운드마다 수정 40건. 판정 라운드인 R2는 모델 학습 시점 이후인 2026년 6월 이후 upstream에 들어간 수정만 썼습니다. 두 라운드 모두 사전등록했고, 계획에서 바뀐 점은 모두 기록했습니다. 이때는 두 번째 AI 에이전트(비판 에이전트)가 모든 초안을 검토하는 초기 파이프라인을 썼습니다.</span></p>
         </div>
         <ul class="facts reveal">
           <li><b>15 / 15</b><span class="en">R2: fixes the upstream patch could not handle, ported, compiled and judged equivalent (95% interval 80–100%)</span><span class="ko">R2: upstream 패치로 안 되던 수정을 옮겨 컴파일하고 동등 판정까지 통과 (95% 구간 80~100%)</span></li>
@@ -98,6 +98,7 @@ og_alt: "Portwright by Team PJ: new Linux security fixes for the kernels devices
           <li><b>~120k</b><span class="en">AI tokens per fix in R2, including the critic and the review</span><span class="ko">R2 수정 1건당 AI 토큰 (비판 · 검토 포함)</span></li>
         </ul>
         <p class="section__lead reveal" style="margin-top:28px"><span class="en">The critic was the most useful step: in R2 it caught two incomplete drafts before scoring, and both were fixed in one revision. One of them matched the human stable backport line for line, so matching the human backport is not proof that a fix is right.</span><span class="ko">가장 쓸모 있던 단계는 비판 에이전트였습니다. R2에서 채점 전에 불완전한 초안 2건을 잡아냈고, 두 건 모두 한 번의 수정으로 고쳐졌습니다. 그중 하나는 사람이 만든 stable 백포트와 한 줄도 다르지 않았습니다. 사람 백포트와 같다고 해서 맞는 수정이라는 증거가 되지는 않습니다.</span></p>
+        <p class="more reveal"><a href="/live/"><span class="en">Current numbers, on newer engine versions and more vendor kernels</span><span class="ko">최신 엔진 버전과 더 많은 벤더 커널에서의 현재 수치</span> <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
@@ -129,24 +130,26 @@ og_alt: "Portwright by Team PJ: new Linux security fixes for the kernels devices
             <span class="badge"><span class="en">In development</span><span class="ko">개발 중</span></span>
           </header>
           <p class="app__desc">
-            <span class="en">Portwright is a research pipeline today, not a product you can use. Two rounds are done on one vendor kernel; the next step is a blind check by a human kernel engineer.</span>
-            <span class="ko">Portwright는 지금 연구용 파이프라인 단계이며, 아직 쓸 수 있는 제품은 아닙니다. 벤더 커널 하나로 두 차례 실험을 마쳤고, 다음 단계는 사람 커널 엔지니어의 블라인드 검토입니다.</span>
+            <span class="en">Portwright runs today as a command-line tool: it scans a vendor kernel for missing CVE fixes, ports them, and writes patches, a report and VEX. It is pre-release. Nothing has been validated on a physical board yet, and no independent kernel engineer has reviewed its patches.</span>
+            <span class="ko">Portwright는 지금 명령줄 도구로 동작합니다. 벤더 커널에 빠진 CVE 수정을 찾아 옮기고, 패치와 보고서, VEX를 만듭니다. 아직 출시 전입니다. 실제 보드에서 검증한 적이 없고, 독립된 커널 엔지니어가 패치를 검토한 적도 없습니다.</span>
           </p>
           <div class="status">
             <div class="status__col">
               <h3><span class="en">Built</span><span class="ko">만든 것</span></h3>
               <ul>
-                <li><span class="en">A pipeline from a missing CVE fix to a patched kernel that boots, for NXP lf-5.15.y on arm64</span><span class="ko">빠진 CVE 수정에서 부팅되는 패치 커널까지 이어지는 파이프라인 (NXP lf-5.15.y, arm64)</span></li>
-                <li><span class="en">An independent critic step that reviews every AI backport before it is scored</span><span class="ko">채점 전에 모든 AI 백포트를 검토하는 독립 비판 단계</span></li>
-                <li><span class="en">Automatic gates: apply, arm64 compile with no new warnings, comparison with the upstream fix, QEMU boot</span><span class="ko">자동 검사: 적용 · 새 경고 없는 arm64 컴파일 · upstream 수정과 비교 · QEMU 부팅</span></li>
+                <li><span class="en">A command-line tool: scan, review, approve, vex, export, watch</span><span class="ko">명령줄 도구: scan, review, approve, vex, export, watch</span></li>
+                <li><span class="en">Kernel series 5.4 to 6.12 on arm64, run on public kernel trees from NXP, TI, Renesas, Marvell, ST, Rockchip, Raspberry Pi, Altera and AMD (Xilinx)</span><span class="ko">커널 5.4~6.12 시리즈(arm64), NXP · TI · Renesas · Marvell · ST · Rockchip · Raspberry Pi · Altera · AMD(Xilinx)의 공개 커널 트리에서 실행</span></li>
+                <li><span class="en">Patch, report and VEX output (OpenVEX 0.2.0 and CycloneDX 1.6)</span><span class="ko">패치 · 보고서 · VEX 출력 (OpenVEX 0.2.0, CycloneDX 1.6)</span></li>
+                <li><span class="en">Automatic checks: apply, compile under the board configuration with no new warnings, comparison with the upstream fix, QEMU boot on request</span><span class="ko">자동 검사: 적용 · 보드 설정에서 새 경고 없는 컴파일 · upstream 수정과 비교 · 요청 시 QEMU 부팅</span></li>
                 <li><span class="en">Pre-registered experiments whose numbers are all generated from committed files</span><span class="ko">사전등록한 실험, 모든 수치는 커밋된 파일에서 자동 생성</span></li>
               </ul>
             </div>
             <div class="status__col">
               <h3><span class="en">Next</span><span class="ko">다음 할 일</span></h3>
               <ul>
-                <li><span class="en">A blind review of sample patches by a human kernel engineer</span><span class="ko">사람 커널 엔지니어의 표본 패치 블라인드 검토</span></li>
-                <li><span class="en">A third round on a second vendor or kernel line, such as a 6.1 BSP</span><span class="ko">다른 벤더나 커널 버전(예: 6.1 BSP)으로 3차 실험</span></li>
+                <li><span class="en">Validation on physical boards</span><span class="ko">실제 보드에서의 검증</span></li>
+                <li><span class="en">A blind review of sample patches by independent kernel engineers</span><span class="ko">독립된 커널 엔지니어의 표본 패치 블라인드 검토</span></li>
+                <li><span class="en">32-bit ARM and other architectures</span><span class="ko">32비트 ARM 등 다른 아키텍처</span></li>
                 <li><span class="en">Runtime tests beyond compile and boot</span><span class="ko">컴파일 · 부팅을 넘어선 실행 시험</span></li>
               </ul>
             </div>
