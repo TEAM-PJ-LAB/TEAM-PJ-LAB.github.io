@@ -1129,3 +1129,24 @@ html[data-lang="ko"] .fl .hero__title { font-size: clamp(32px, 3.8vw, 48px); }
 .prod--main .prod__name { font-size: clamp(32px, 4vw, 44px); }
 .prod--main .prod__desc { max-width: 36em; margin-bottom: 24px; font-size: 18px; }
 .prod__links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Interlock dashboard excerpts (text copied from the demo video) */
+.dec li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 4px 12px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.dec li:first-child { padding-top: 0; }
+.dec li:last-child { border-bottom: 0; padding-bottom: 0; }
+.dec time { padding-top: 3px; font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+.dec__h { font-size: 14px; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+.dec__h code { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.dec__h small { font-size: 12.5px; color: var(--muted); }
+.dec__m { grid-column: 2; font: 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink-2); overflow-wrap: anywhere; }
+.tg { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 5px; border: 1px solid var(--line-2); font: 600 11.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; vertical-align: 1px; color: var(--ink-2); }
+.tg--stop { border-color: var(--ink); background: var(--ink); color: #fff; }
+.tg--caution { border-style: dashed; border-color: var(--ink); color: var(--ink); }
+.tg--clear { background: var(--bg-soft); }
+.dstat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.dstat li { padding: 16px; border: 1px solid var(--line); border-radius: 10px; }
+.dstat small { display: block; font-size: 12.5px; color: var(--muted); }
+.dstat b { display: block; margin-top: 6px; font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.dstat span { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); }
+.dstat + .dec { margin-top: 18px; }
+@media (max-width: 560px) { .dstat { grid-template-columns: minmax(0, 1fr); } .dec li { grid-template-columns: minmax(0, 1fr); } .dec__m { grid-column: 1; } }
