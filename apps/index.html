@@ -44,59 +44,98 @@ description: "Interlock lets many AI coding agents work on one codebase without 
       </div>
     </section>
 
-    <!-- ============ PROBLEM ============ -->
-    <section class="section section--soft stat" aria-label="The problem">
-      <div class="container stat__inner reveal">
-        <p class="stat__num">27.67%</p>
-        <div class="stat__text">
-          <p class="stat__lead"><span class="en">of pull requests opened by AI coding agents on GitHub had merge conflicts.</span><span class="ko">GitHub에서 AI 코딩 에이전트가 연 풀 리퀘스트 중 병합 충돌이 난 비율입니다.</span></p>
-          <p><span class="en">Agents are now good enough to run in parallel. They just can't see each other.</span><span class="ko">에이전트는 이제 동시에 돌릴 만큼 뛰어나지만, 서로를 보지 못합니다.</span></p>
-          <p class="stat__src"><span class="en">Source:</span><span class="ko">출처:</span> <a href="https://arxiv.org/abs/2604.03551" target="_blank" rel="noopener">AgenticFlict</a> (Ogenrwot &amp; Businge, 2026)<span class="en">, merge simulation of 107K+ agent PRs.</span><span class="ko">, 에이전트 PR 10.7만+ 건 병합 시뮬레이션.</span></p>
-        </div>
+    <!-- ============ NUMBER STRIP ============ -->
+    <section class="section section--tight" id="why" aria-label="Why Interlock">
+      <div class="container">
+        <ul class="pp-strip reveal">
+          <li>
+            <b class="pp-strip__n">27.67%</b>
+            <p class="pp-strip__k"><span class="en">of pull requests opened by AI coding agents on GitHub had merge conflicts</span><span class="ko">GitHub에서 AI 코딩 에이전트가 연 풀 리퀘스트 중 병합 충돌이 난 비율</span></p>
+            <p class="pp-strip__s"><a href="https://arxiv.org/abs/2604.03551" target="_blank" rel="noopener">AgenticFlict</a> (Ogenrwot &amp; Businge, 2026)<span class="en"> · 107K+ agent PRs</span><span class="ko"> · 에이전트 PR 10.7만+ 건</span></p>
+          </li>
+          <li>
+            <b class="pp-strip__n">0</b>
+            <p class="pp-strip__k"><span class="en">edits blocked for no reason on 5,352 real commit pairs (file locks: 3,535)</span><span class="ko">실제 커밋 5,352쌍에서 이유 없이 막힌 편집 (파일 잠금은 3,535)</span></p>
+            <p class="pp-strip__s"><span class="en">Experiment E4 · Interlock V3.0.0</span><span class="ko">실험 E4 · Interlock V3.0.0</span></p>
+          </li>
+          <li>
+            <b class="pp-strip__n">60/60</b>
+            <p class="pp-strip__k"><span class="en">runs correct with live Claude Code agents, vs Shepherd 37/60</span><span class="ko">실제 Claude Code 에이전트로 성공한 실행, Shepherd는 37/60</span></p>
+            <p class="pp-strip__s"><span class="en">Experiment E11 · pre-registered · Haiku 5.5</span><span class="ko">실험 E11 · 사전 등록 · Haiku 5.5</span></p>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- ============ HOW IT WORKS ============ -->
-    <section class="section" id="how">
-      <div class="container pp-split">
-        <div>
-          <div class="section__head reveal">
-            <p class="eyebrow"><span class="en">How it works</span><span class="ko">작동 방식</span></p>
-            <h2 class="section__title"><span class="en">A signal box for your agents.</span><span class="ko">에이전트를 위한 신호소.</span></h2>
-            <p class="section__lead"><span class="en">An MCP server and a GitHub App beside your agents. Every change passes three gates, so even an agent that never asks gets stopped.</span><span class="ko">쓰던 에이전트 옆에 MCP 서버와 GitHub App으로 붙습니다. 모든 변경이 세 관문을 지나므로, 묻지 않는 에이전트도 막힙니다.</span></p>
+    <!-- ============ FEATURES ============ -->
+    <section class="section pp-after-strip" id="how">
+      <div class="container pp-feats">
+
+        <div class="pp-feat">
+          <div class="pp-feat__text reveal">
+            <p class="pp-feat__n">01 · <span class="en">Edit</span><span class="ko">편집</span></p>
+            <h3><span class="en">Stopped before the edit lands.</span><span class="ko">편집이 들어가기 전에 막습니다.</span></h3>
+            <p><span class="en">Hooks for Claude Code, Codex and Cursor check every edit, even from an agent that never asks. Claims are per function, so two agents can share a file.</span><span class="ko">Claude Code · Codex · Cursor 훅이 모든 편집을 확인하므로, 묻지 않는 에이전트도 막힙니다. 점유는 함수 단위라 같은 파일을 함께 쓸 수 있습니다.</span></p>
           </div>
-          <ol class="pp-steps reveal">
-            <li><b><span class="en">Edit</span><span class="ko">편집</span></b><p><span class="en">Hooks for Claude Code, Codex and Cursor check every edit. Claims are per function, so two agents can share a file.</span><span class="ko">Claude Code · Codex · Cursor 훅이 모든 편집을 확인합니다. 점유는 함수 단위라 같은 파일을 함께 쓸 수 있습니다.</span></p></li>
-            <li><b><span class="en">Commit</span><span class="ko">커밋</span></b><p><span class="en">A git pre-commit hook catches what slipped past the editor.</span><span class="ko">편집 단계를 빠져나간 변경은 git pre-commit 훅이 잡습니다.</span></p></li>
-            <li><b><span class="en">Merge</span><span class="ko">병합</span></b><p><span class="en">A GitHub merge check keeps colliding branches out of main.</span><span class="ko">GitHub 머지 체크가 충돌하는 브랜치를 main 밖에 둡니다.</span></p></li>
-          </ol>
-          <ul class="points reveal">
-            <li><b><span class="en">No deadlocks</span><span class="ko">교착 없음</span></b><span class="en">A fair queue with cycle detection.</span><span class="ko">공정한 대기열과 순환 감지.</span></li>
-            <li><b><span class="en">No stale locks</span><span class="ko">남는 잠금 없음</span></b><span class="en">Claims expire when a session dies.</span><span class="ko">세션이 끝나면 점유가 자동 해제됩니다.</span></li>
-            <li><b><span class="en">Every verdict explained</span><span class="ko">모든 판단에 근거</span></b><span class="en">Who holds what, on which branch — and what's free instead.</span><span class="ko">누가 무엇을 어느 브랜치에서 잡고 있는지, 대신 쓸 수 있는 부분까지.</span></li>
-          </ul>
+          <figure class="win reveal" aria-label="Decisions panel from the Interlock demo">
+            <div class="win__bar"><i></i><i></i><i></i><span>interlock · decisions</span><em>team-pj-lab/shop-api</em></div>
+            <div class="win__body">
+              <ol class="dec">
+                <li><time>02:10:08</time><p class="dec__h"><span class="tg tg--stop">stop</span>claude-code-2 wants <code>src/auth/session.py::login</code> <small>· relies on 1 symbol · edit-hook</small></p><p class="dec__m">× src/auth/session.py::login refused: held by claude-code on feat/google-oauth for "Add Google OAuth to login"<br>→ free in the same file: src/auth/session.py::reset_password, src/auth/session.py::(module)</p></li>
+                <li><time>02:10:04</time><p class="dec__h"><span class="tg tg--caution">caution</span>codex wants <code>src/api/orders.py::create_order</code> <small>· relies on 1 symbol · mcp</small></p><p class="dec__m">△ relies on src/auth/session.py::login, which claude-code is changing for "Add Google OAuth to login"</p></li>
+                <li><time>02:10:01</time><p class="dec__h"><span class="tg tg--clear">clear</span>codex wants <code>src/auth/session.py::logout</code> <small>· relies on 1 symbol · mcp</small></p></li>
+                <li><time>02:09:58</time><p class="dec__h"><span class="tg tg--clear">clear</span>claude-code wants <code>src/auth/session.py::login</code> <small>· relies on 1 symbol · mcp</small></p></li>
+              </ol>
+            </div>
+            <p class="win__foot"><span class="en">From the demo video. The dashboard and hooks are real; the agents' decisions are scripted for the demo.</span><span class="ko">데모 영상 화면에서 옮겼습니다. 대시보드와 훅은 실제로 동작하고, 에이전트의 판단은 시연용 스크립트입니다.</span></p>
+          </figure>
         </div>
-        <div class="pp-split__fig reveal">
-          <div class="win">
-        <figure class="term" aria-label="Interlock decisions from the demo">
-          <div class="term__bar"><i></i><i></i><i></i><span>interlock · decisions</span></div>
-          <ol class="term__log">
-            <li><b class="v v--clear">clear</b><span class="a">claude-code</span><span class="m">claims <code>session.py::login</code></span></li>
-            <li><b class="v v--clear">clear</b><span class="a">codex</span><span class="m">claims <code>session.py::logout</code> — same file</span></li>
-            <li><b class="v v--caution">caution</b><span class="a">codex</span><span class="m"><code>create_order</code> calls <code>login</code></span></li>
-            <li><b class="v v--stop">stop</b><span class="a">cursor</span><span class="m">edit in <code>login</code> — held by claude-code</span></li>
-            <li><b class="v v--wait">wait</b><span class="a">codex</span><span class="m">queued for <code>login</code></span></li>
-            <li><b class="v v--stop">deadlock</b><span class="a">claude-code</span><span class="m">release <code>login</code> to break the cycle</span></li>
-            <li><b class="v v--clear">clear</b><span class="a">codex</span><span class="m"><code>login</code> handed off · PR #41 cleared</span></li>
-          </ol>
-          <figcaption><a href="#demo"><span class="en">From the demo video ↑</span><span class="ko">데모 영상 중 ↑</span></a></figcaption>
-        </figure>
+
+        <div class="pp-feat pp-feat--flip">
+          <div class="pp-feat__text reveal">
+            <p class="pp-feat__n">02 · <span class="en">Commit and merge</span><span class="ko">커밋 · 병합</span></p>
+            <h3><span class="en">Caught again at the commit and the merge.</span><span class="ko">커밋과 병합에서 한 번 더 잡습니다.</span></h3>
+            <p><span class="en">A git pre-commit hook catches what slipped past the editor, and a GitHub merge check keeps colliding branches out of main.</span><span class="ko">편집 단계를 빠져나간 변경은 git pre-commit 훅이, 충돌하는 브랜치는 GitHub 머지 체크가 main 밖에 둡니다.</span></p>
           </div>
+          <figure class="win reveal" aria-label="Interlock dashboard counters at the end of the demo">
+            <div class="win__bar"><i></i><i></i><i></i><span>interlock · team-pj-lab/shop-api</span><em>Live</em></div>
+            <div class="win__body">
+              <ul class="dstat">
+                <li><small>Conflicts prevented</small><b>6</b><span>at edit 4 · commit 1 · merge 1</span></li>
+                <li><small>Waiting in line</small><b>1</b><span>0 handoffs · 1 deadlock avoided</span></li>
+                <li><small>Pull requests held back</small><b>1</b><span>1 checked</span></li>
+              </ul>
+              <ol class="dec">
+                <li><time>routes</time><p class="dec__h"><code>src/auth/session.py::login</code></p><p class="dec__m">commit on feat/orders-v2 refused · claude-code Add Google OAuth to login · relied on by codex · codex waiting</p></li>
+              </ol>
+            </div>
+            <p class="win__foot"><span class="en">From the demo video. The dashboard and hooks are real; the agents' decisions are scripted for the demo.</span><span class="ko">데모 영상 화면에서 옮겼습니다. 대시보드와 훅은 실제로 동작하고, 에이전트의 판단은 시연용 스크립트입니다.</span></p>
+          </figure>
         </div>
+
+        <div class="pp-feat">
+          <div class="pp-feat__text reveal">
+            <p class="pp-feat__n">03 · <span class="en">Every decision explained</span><span class="ko">모든 판단에 근거</span></p>
+            <h3><span class="en">No deadlocks, no stale locks.</span><span class="ko">교착도, 남는 잠금도 없습니다.</span></h3>
+            <p><span class="en">A fair queue with cycle detection, and claims that expire when a session dies. Every verdict says who holds what, and what is free instead.</span><span class="ko">순환을 감지하는 공정한 대기열이 있고, 세션이 끝나면 점유가 풀립니다. 모든 판단은 누가 무엇을 잡고 있는지, 대신 쓸 수 있는 것까지 알려 줍니다.</span></p>
+          </div>
+          <figure class="win reveal" aria-label="Deadlock and handoff from the Interlock demo">
+            <div class="win__bar"><i></i><i></i><i></i><span>interlock · decisions</span><em>team-pj-lab/shop-api</em></div>
+            <div class="win__body">
+              <ol class="dec">
+                <li><time>02:10:51</time><p class="dec__h"><span class="tg tg--clear">clear</span>codex wants <code>src/auth/session.py::login</code> <small>· relies on 1 symbol · mcp</small></p></li>
+                <li><time>02:10:35</time><p class="dec__h"><span class="tg tg--stop">deadlock</span>claude-code wants <code>src/auth/session.py::logout</code> <small>· mcp</small></p><p class="dec__m">× cycle claude-code → codex; release src/auth/session.py::login to resolve</p></li>
+                <li><time>02:10:32</time><p class="dec__h"><span class="tg">wait</span>codex wants <code>src/auth/session.py::login</code> <small>· mcp</small></p><p class="dec__m">× src/auth/session.py::login refused: held by claude-code on feat/google-oauth for "Add Google OAuth to login"</p></li>
+                <li><time>queue</time><p class="dec__h">1 · codex for <code>src/auth/session.py::login</code></p><p class="dec__m">waiting 0s for "Attach the Stripe customer to the session"</p></li>
+              </ol>
+            </div>
+            <p class="win__foot"><span class="en">From the demo video. The dashboard and hooks are real; the agents' decisions are scripted for the demo.</span><span class="ko">데모 영상 화면에서 옮겼습니다. 대시보드와 훅은 실제로 동작하고, 에이전트의 판단은 시연용 스크립트입니다.</span></p>
+          </figure>
+        </div>
+
       </div>
     </section>
 
-    <!-- ============ RESULTS ============ -->
     <section class="rule" id="results">
       <div class="container">
         <div class="section__head reveal">
@@ -123,7 +162,9 @@ description: "Interlock lets many AI coding agents work on one codebase without 
           <p class="more"><a href="/interlock/experiments/"><span class="en">Method, table and data</span><span class="ko">방법 · 결과표 · 데이터</span> <span aria-hidden="true">→</span></a></p>
         </figure>
 
-        <div class="rule__more reveal">
+        <details class="pp-more reveal">
+          <summary><span class="en">All eleven experiments</span><span class="ko">실험 11종 전체 보기</span></summary>
+        <div class="rule__more">
           <p class="eyebrow"><span class="en">1 · Detection accuracy</span><span class="ko">1 · 충돌 탐지 정확도</span></p>
           <div class="rule-grid">
             <a href="/interlock/experiments/e1/"><b>20/20</b><span class="en">E1 · calls that fit a teammate's new signature, in real Claude Code sessions (0/20 without)</span><span class="ko">E1 · 실제 Claude Code 세션에서 동료의 새 시그니처에 맞은 호출 (없으면 0/20)</span></a>
@@ -134,7 +175,7 @@ description: "Interlock lets many AI coding agents work on one codebase without 
           </div>
         </div>
 
-        <div class="rule__more reveal">
+        <div class="rule__more">
           <p class="eyebrow"><span class="en">2 · Many agents, one codebase</span><span class="ko">2 · 여러 에이전트가 한 코드를</span></p>
           <div class="rule-grid">
             <a href="/interlock/experiments/e6/"><b>12/12</b><span class="en">E6 · branches merged when three agents change one backend (8/12 without)</span><span class="ko">E6 · 세 에이전트가 한 백엔드를 고칠 때 병합된 브랜치 (없으면 8/12)</span></a>
@@ -143,7 +184,7 @@ description: "Interlock lets many AI coding agents work on one codebase without 
           </div>
         </div>
 
-        <div class="rule__more reveal">
+        <div class="rule__more">
           <p class="eyebrow"><span class="en">3 · Against other tools</span><span class="ko">3 · 경쟁 도구와 비교</span></p>
           <div class="rule-grid">
             <a href="/interlock/experiments/e8/"><b>12 vs 0</b><span class="en">E8 · branches merged out of 12, Interlock vs Shepherd and Foremerge (both 0/12)</span><span class="ko">E8 · 12개 중 병합된 브랜치, Interlock 대 Shepherd·Foremerge (둘 다 0/12)</span></a>
@@ -152,17 +193,19 @@ description: "Interlock lets many AI coding agents work on one codebase without 
           </div>
         </div>
 
-        <div class="rule__more reveal">
+        <div class="rule__more">
           <p class="eyebrow"><span class="en">4 · Speed</span><span class="ko">4 · 속도</span></p>
           <div class="rule-grid">
             <a href="/interlock/experiments/e7/"><b>3–6 ms</b><span class="en">E7 · median hook time on a 2,000-line file (V3.0.0)</span><span class="ko">E7 · 2,000줄 파일에서 훅 응답 시간 중앙값 (V3.0.0)</span></a>
             <a href="/interlock/experiments/e7/"><b>36.5 ms</b><span class="en">E7 · p95 before an edit with every check on (V3.0.0)</span><span class="ko">E7 · 모든 검사를 켠 편집 전 훅 p95 (V3.0.0)</span></a>
           </div>
         </div>
+        </details>
+        <p class="more reveal"><a href="/interlock/experiments/"><span class="en">Method, limits and data for every experiment</span><span class="ko">실험별 방법 · 한계 · 데이터</span> <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
-    <section class="section section--tight">
+    <section class="section">
       <div class="container apps">
 
         <article class="app reveal" id="status">
