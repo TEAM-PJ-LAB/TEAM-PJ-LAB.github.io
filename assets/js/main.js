@@ -97,7 +97,7 @@
 
   /* Reveal on scroll */
   const reveals = $$('.reveal');
-  const show = (el) => { el.classList.add('is-in'); if (el.classList.contains('bars')) countUp(el); };
+  const show = (el) => { el.classList.add('is-in'); if (el.classList.contains('bars') || el.classList.contains('rep')) countUp(el); };
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
