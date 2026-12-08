@@ -1124,3 +1124,8 @@ html[data-lang="ko"] .fl .hero__title { font-size: clamp(32px, 3.8vw, 48px); }
   .funnel li.funnel__sub .funnel__k { padding-left: 14px; }
   .funnel li.funnel__sub2 .funnel__k { padding-left: 28px; }
 }
+/* Home: the main product card above the others */
+.prod--main { margin-bottom: 20px; padding: clamp(28px, 4vw, 44px); border-color: var(--ink); }
+.prod--main .prod__name { font-size: clamp(32px, 4vw, 44px); }
+.prod--main .prod__desc { max-width: 36em; margin-bottom: 24px; font-size: 18px; }
+.prod__links { display: flex; flex-wrap: wrap; gap: 10px; }
