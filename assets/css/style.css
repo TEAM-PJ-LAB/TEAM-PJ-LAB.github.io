@@ -1096,6 +1096,10 @@ html[data-lang="ko"] .fl .hero__title { font-size: clamp(32px, 3.8vw, 48px); }
 
 .status--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .status__note { margin-top: 10px; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.app__goal { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line-2); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 40px; align-items: baseline; }
+.app__goal h3 { font-size: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.app__goal p { grid-column: span 2; font-size: 17px; line-height: 1.6; font-weight: 500; color: var(--ink); }
+@media (max-width: 960px) { .app__goal { grid-template-columns: minmax(0, 1fr); } .app__goal p { grid-column: auto; } }
 
 @media (max-width: 960px) {
   .pp-feat, .pp-res { grid-template-columns: minmax(0, 1fr); }
