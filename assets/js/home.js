@@ -87,7 +87,7 @@
     el.classList.add('sw-root');
   };
   if (motion) {
-    $$('.hm-display, .hm .section__title').forEach((el) => split(el, 'w'));
+    $$('.hm-display, .hm .section__title, .hm-cap h3').forEach((el) => split(el, 'w'));
     $$('.hm-stage__title, .hm-contact__title').forEach((el) => split(el, 'c'));
     $$('.hm .tech, .hm .timeline, .hm .posts, .hm .decks, .hm-points').forEach((el) => el.classList.add('hm-stagger'));
   }
