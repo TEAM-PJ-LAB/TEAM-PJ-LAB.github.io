@@ -328,6 +328,7 @@ o=vec4(vC.rgb*vC.a*a,1.0);}`);
   const frame = (now) => {
     raf = 0;
     if (dead || !running || frozen) return;
+    if (!frames) t0 = now;                    // the mark assembles when the page is first actually shown
     try { draw(now); } catch (e) { console.warn('[film]', e); stop(); return; }
     raf = requestAnimationFrame(frame);
   };
