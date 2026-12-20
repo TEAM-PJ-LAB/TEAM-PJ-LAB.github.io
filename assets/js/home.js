@@ -92,141 +92,18 @@
     $$('.hm .tech, .hm .timeline, .hm .posts, .hm .decks, .hm-points').forEach((el) => el.classList.add('hm-stagger'));
   }
 
-  /* ---------- Hero emblem: scattered points assemble into the PJ mark ---------- */
-  const emblem = $('.hm-emblem');
-  if (emblem && motion) {
-    const ctx = emblem.getContext('2d');
-    const img = new Image();
-    const P = [];
-    let W = 0, H = 0, dpr = 1, size = 3, born = 0, ready = false;
-    const pointer = { x: -999, y: -999, live: false };
-    const sample = () => {
-      const G = 56, off = document.createElement('canvas');
-      off.width = off.height = G;
-      const o = off.getContext('2d', { willReadFrequently: true });
-      o.drawImage(img, 0, 0, G, G);
-      const d = o.getImageData(0, 0, G, G).data, pts = [];
-      for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
-        const k = (y * G + x) * 4;
-        if (d[k + 3] > 120) pts.push({ gx: x / G, gy: y / G, hot: d[k] - d[k + 2] > 90 });
-      }
-      return { pts, G };
-    };
-    let model = null;
-    const layout = () => {
-      const r = emblem.getBoundingClientRect();
-      if (!r.width || !model) return false;
-      dpr = Math.min(2, window.devicePixelRatio || 1);
-      W = r.width; H = r.height;
-      emblem.width = Math.round(W * dpr); emblem.height = Math.round(H * dpr);
-      const L = Math.min(W, H) * 0.86, ox = (W - L) / 2, oy = (H - L) / 2;
-      size = Math.max(1.5, Math.round((L / model.G) * 0.74 * dpr) / dpr);
-      model.pts.forEach((p, i) => {
-        const q = P[i] || (P[i] = { x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 30, vy: (Math.random() - 0.5) * 30, wait: 0.25 + Math.random() * 0.9 });
-        q.tx = ox + p.gx * L; q.ty = oy + p.gy * L; q.hot = p.hot;
-      });
-      return true;
-    };
-    const draw = (now, dt) => {
-      const t = (now - born) / 1000;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      const wave = (t % 7) / 7;                    // a slow diagonal ripple every 7 s
-      ctx.globalAlpha = clamp(t / 0.6);
-      const near = pointer.live;
-      for (let pass = 0; pass < 2; pass++) {
-        ctx.fillStyle = pass ? '#FE682A' : '#242423';
-        ctx.beginPath();
-        for (let i = 0; i < P.length; i++) {
-          const p = P[i];
-          if (p.hot !== !!pass) continue;
-          if (t > p.wait) {
-            const dw = (p.tx + p.ty) / (W + H) - wave * 1.6 + 0.3;
-            const lift = Math.exp(-dw * dw * 90) * 5;
-            p.vx = (p.vx + (p.tx - p.x) * 70 * dt) * 0.84;
-            p.vy = (p.vy + (p.ty - lift - p.y) * 70 * dt) * 0.84;
-          } else { p.vx *= 0.995; p.vy *= 0.995; }
-          if (near) {
-            const dx = p.x - pointer.x, dy = p.y - pointer.y, d2 = dx * dx + dy * dy;
-            if (d2 < 6400) { const f = (1 - d2 / 6400) * 900 * dt / (Math.sqrt(d2) + 8); p.vx += dx * f; p.vy += dy * f; }
-          }
-          p.x += p.vx * dt; p.y += p.vy * dt;
-          // snap to the device pixel grid so settled points stay crisp; one path per colour keeps this cheap
-          ctx.rect(Math.round((p.x - size / 2) * dpr) / dpr, Math.round((p.y - size / 2) * dpr) / dpr, size, size);
-        }
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    };
-    const init = () => {
-      if (ready || !model || !layout()) return;
-      ready = true;
-      born = performance.now() + 250;
-      whileVisible(emblem, (now, dt) => draw(Math.max(now, born), dt));
-      wake();
-    };
-    img.onload = () => { model = sample(); init(); };
-    img.src = '/assets/brand/pj-logo.svg';
-    emblem.addEventListener('pointermove', (e) => { const r = emblem.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; pointer.live = true; });
-    emblem.addEventListener('pointerleave', () => { pointer.live = false; });
-    emblem.addEventListener('click', () => { P.forEach((p) => { const a = Math.random() * 6.28, s = 260 + Math.random() * 520; p.vx += Math.cos(a) * s; p.vy += Math.sin(a) * s; }); });
-    let rz = 0;
-    addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (ready) layout(); else init(); }, 150); });
-  }
-
-  /* ---------- Stage backdrop: lanes with pulses travelling down, like fixes being carried across ---------- */
-  const flow = $('.hm-flow');
-  if (flow && motion) {
-    const ctx = flow.getContext('2d');
-    let W = 0, H = 0, dpr = 1, lanes = [], pulses = [];
-    const layout = () => {
-      const r = flow.getBoundingClientRect();
-      dpr = 1;                                   // thin lines: 1x keeps this large canvas cheap
-      W = r.width; H = r.height;
-      flow.width = Math.round(W * dpr); flow.height = Math.round(H * dpr);
-      const gap = W < 700 ? 56 : 88, n = Math.ceil(W / gap);
-      lanes = Array.from({ length: n }, (_, i) => Math.round((i + 0.5) * (W / n)) + 0.5);
-      pulses = Array.from({ length: Math.max(6, Math.round(n * 0.7)) }, () => spawn(true));
-    };
-    const spawn = (anywhere) => ({
-      x: lanes[Math.floor(Math.random() * lanes.length)], y: anywhere ? Math.random() * H : -160,
-      len: 70 + Math.random() * 130, v: 90 + Math.random() * 210, hot: Math.random() < 0.38,
-    });
-    layout();
-    whileVisible(flow, (now, dt) => {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = 'rgba(255,255,255,.055)';
-      lanes.forEach((x) => ctx.fillRect(x, 0, 1, H));
-      pulses.forEach((p, i) => {
-        p.y += p.v * dt;
-        if (p.y - p.len > H) pulses[i] = spawn(false);
-        const g = ctx.createLinearGradient(0, p.y - p.len, 0, p.y);
-        const c = p.hot ? '254,104,42' : '255,255,255';
-        g.addColorStop(0, `rgba(${c},0)`);
-        g.addColorStop(1, `rgba(${c},${p.hot ? 0.7 : 0.3})`);
-        ctx.fillStyle = g;
-        ctx.fillRect(p.x - 0.5, p.y - p.len, 2, p.len);
-        ctx.fillStyle = `rgba(${c},${p.hot ? 0.95 : 0.5})`;
-        ctx.fillRect(p.x - 2, p.y - 2, 5, 5);
-      });
-    }, '0px');
-    let rz = 0;
-    addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 150); });
-  }
-
   /* ---------- Live product numbers and the comparison chart, read from the file /live/ renders ---------- */
   const kpiBox = $('[data-kpis]'), race = $('[data-race]');
   if (kpiBox) {
     fetch(kpiBox.dataset.kpis, { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
       .then((d) => {
-        $('.hm-kpis__grid', kpiBox).innerHTML = d.kpis.slice(0, 4).map((k) =>
-          `<li><b class="hm-kpi__v">${esc(k.value)}</b><p class="hm-kpi__k">${two(k.label)}</p><p class="hm-kpi__s">${two(k.note)}</p></li>`).join('');
+        $('.hm-kpis__grid', kpiBox).innerHTML = d.kpis.slice(0, 4).map((k, i) =>
+          `<li style="--i:${i}"><b class="hm-kpi__v">${esc(k.value)}</b><p class="hm-kpi__k">${two(k.label)}</p><p class="hm-kpi__s">${two(k.note)}</p></li>`).join('');
         const scope = $('[data-kpis-scope]', kpiBox), day = String(d.updated || '').slice(0, 10);
         if (scope) scope.innerHTML = `${two(d.kpi_scope)}${day ? ` · <span class="en">updated ${esc(day)}</span><span class="ko">${esc(day)} 갱신</span>` : ''}`;
         kpiBox.dataset.state = 'ready';
-        onceVisible(kpiBox, () => $$('.hm-kpi__v', kpiBox).forEach((el) => tick(el)), { threshold: 0.35 });
+        onceVisible(kpiBox, () => { kpiBox.classList.add('is-run'); $$('.hm-kpi__v', kpiBox).forEach((el, i) => setTimeout(() => tick(el, 1700), i * 110)); }, { threshold: 0.35 });
 
         const bars = (d.blocks || []).find((b) => b.type === 'bars' && b.variants && b.variants[0] && b.variants[0].groups);
         if (race && bars) {
@@ -256,6 +133,8 @@
     const title = $('.win__bar span', shot), full = title ? title.textContent : '';
     if (title) { title.textContent = '\u00a0'; title.dataset.full = full; }
     onceVisible(shot, () => {
+      const rows = $('.scan__rows', shot);
+      if (rows) rows.style.setProperty('--rows-h', `${rows.offsetHeight}px`);
       shot.classList.add('is-run');
       if (title) {
         let i = 0;
@@ -265,30 +144,6 @@
       }
       $$('.scan__sum b', shot).forEach((el, i) => setTimeout(() => tick(el, 1100), 250 + i * 110));
     }, { threshold: 0.3 });
-  }
-
-  /* ---------- One real fix travels the rail: fail upstream, ported, checked, booted ---------- */
-  const pipe = $('.hm-pipe');
-  if (pipe) {
-    const items = $$('.hm-pipe__steps li', pipe), token = $('.hm-pipe__token', pipe);
-    const hold = [700, 1900, 1500, 1300, 1300, 3200];   // ms spent before each step, then on the stamp
-    let step = -1, timer = 0, live = false;
-    const place = (i) => { if (token && items[i]) token.style.setProperty('--x', items[i].offsetLeft); };
-    const go = () => {
-      if (!live) return;
-      step += 1;
-      if (step > 5) { step = 0; items.forEach((li) => li.classList.remove('is-on')); pipe.removeAttribute('data-step'); place(0); timer = setTimeout(go, 600); step = 0; return; }
-      if (step === 0) { place(0); timer = setTimeout(go, hold[0]); return; }
-      pipe.dataset.step = step;
-      if (step <= 4) { place(step - 1); setTimeout(() => { if (items[step - 1] && Number(pipe.dataset.step) >= step) items[step - 1].classList.add('is-on'); }, 820); }
-      timer = setTimeout(go, hold[step]);
-    };
-    new IntersectionObserver((es) => {
-      live = es[es.length - 1].isIntersecting;
-      clearTimeout(timer);
-      if (live) timer = setTimeout(go, 200);
-    }, { threshold: 0.35 }).observe(pipe);
-    addEventListener('resize', () => place(Math.max(0, Math.min(3, step - 1))));
   }
 
   /* ---------- Card loops ---------- */
@@ -312,6 +167,15 @@
     feed.style.transform = `translateY(${-step}px)`;
     setTimeout(() => { first.remove(); feed.style.transition = 'none'; feed.style.transform = 'none'; delete feed.dataset.busy; }, 740);
   }, feed);
+  /* cards lean toward the pointer */
+  $$('.hm-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * 13).toFixed(2)}deg`);
+      card.style.setProperty('--rx', `${((0.5 - (e.clientY - r.top) / r.height) * 11).toFixed(2)}deg`);
+    });
+    card.addEventListener('pointerleave', () => { card.style.setProperty('--ry', '0deg'); card.style.setProperty('--rx', '0deg'); });
+  });
   const stats = $('.hm-vis--stats');
   if (stats) onceVisible(stats, () => $$('b', stats).forEach((el, i) => setTimeout(() => tick(el, 1500), i * 140)), { threshold: 0.5 });
   const steps = $$('.hm-vis--flow li');
@@ -351,9 +215,11 @@
   bar.setAttribute('aria-hidden', 'true');
   document.body.append(bar);
   const win = shot && $('.win', shot);
-  const track = $('.hm-marquee__track');
-  let mx = 0, lastY = window.scrollY, vel = 0, half = 0;
-  if (track) { track.classList.add('is-driven'); half = track.scrollWidth / 2; addEventListener('resize', () => { half = track.scrollWidth / 2; }); }
+  const tracks = $$('.hm-marquee__track').map((el, i) => ({ el, dir: i % 2 ? -1 : 1, x: 0, half: 0 }));
+  let lastY = window.scrollY, vel = 0;
+  const sizeTracks = () => tracks.forEach((k) => { k.half = k.el.scrollWidth / 2; });
+  tracks.forEach((k) => k.el.classList.add('is-driven'));
+  sizeTracks(); addEventListener('resize', sizeTracks);
   const always = { on: true, fn: (now, dt) => {
     const y = window.scrollY, vh = window.innerHeight;
     const max = document.documentElement.scrollHeight - vh;
@@ -373,14 +239,14 @@
         for (let i = 0; i < glyphs.length; i++) glyphs[i].style.opacity = (0.16 + 0.84 * clamp(p - i)).toFixed(2);
       }
     }
-    if (track && half) {
-      const r = track.parentNode.getBoundingClientRect();
-      if (r.top < vh && r.bottom > 0) {
-        mx -= (64 + clamp(Math.abs(vel) * 0.35, 0, 900)) * (vel < -40 ? -1 : 1) * dt;
-        if (mx <= -half) mx += half;
-        if (mx > 0) mx -= half;
-        track.style.transform = `translate3d(${mx.toFixed(1)}px,0,0)`;
-      }
+    if (tracks.length && tracks[0].half) {
+      const r = tracks[0].el.parentNode.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) tracks.forEach((k) => {
+        k.x -= (70 + clamp(Math.abs(vel) * 0.4, 0, 1100)) * (vel < -40 ? -1 : 1) * k.dir * dt;
+        if (k.x <= -k.half) k.x += k.half;
+        if (k.x > 0) k.x -= k.half;
+        k.el.style.transform = `translate3d(${k.x.toFixed(1)}px,0,0)`;
+      });
     }
   } };
   tasks.add(always);

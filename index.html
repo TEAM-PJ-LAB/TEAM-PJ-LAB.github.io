@@ -6,13 +6,51 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
 ---
     <div class="hm">
 
+    <!-- ============ FILM: one 3D canvas behind the hero and the Portwright story (assets/js/film.js).
+         Without WebGL2, or with reduced motion, .hm-film__view and .hm-film__track are not shown and the page reads as before. ============ -->
+    <div class="hm-film" data-film>
+    <div class="hm-film__view">
+      <canvas class="hm-film__canvas" aria-hidden="true"></canvas>
+      <div class="hm-film__tags" aria-hidden="true"></div>
+      <div class="container hm-film__stage">
+        <ol class="hm-film__caps">
+          <li class="hm-cap hm-cap--title" data-a="1.62" data-b="2.5"></li>
+          <li class="hm-cap" data-a="2.62" data-b="3.3">
+            <p class="hm-cap__n">01 <i>/ 04</i></p>
+            <h3><span class="en">Fixes land upstream. Devices stay on an old vendor kernel.</span><span class="ko">수정은 upstream에 들어가고, 기기는 예전 벤더 커널에 머뭅니다.</span></h3>
+            <p class="hm-cap__d"><span class="en">Portwright looks through public kernel CVE data for the fixes a vendor kernel is missing.</span><span class="ko">Portwright는 공개 커널 CVE 데이터에서 벤더 커널에 빠진 수정을 찾습니다.</span></p>
+            <ul class="hm-cap__log"><li data-v="info"><span>CVE-2026-68467 · NXP lf-5.15.y</span></li></ul>
+          </li>
+          <li class="hm-cap" data-a="3.4" data-b="4.1">
+            <p class="hm-cap__n">02 <i>/ 04</i></p>
+            <h3><span class="en">Taken as it is, the fix does not fit.</span><span class="ko">그대로 가져오면 맞지 않습니다.</span></h3>
+            <ul class="hm-cap__log"><li data-v="fail"><span>does not compile: <code>spi_get_device_match_data()</code> is not in the vendor tree</span></li></ul>
+          </li>
+          <li class="hm-cap" data-a="4.2" data-b="5.08">
+            <p class="hm-cap__n">03 <i>/ 04</i></p>
+            <h3><span class="en">Portwright ports it to the vendor kernel.</span><span class="ko">Portwright가 벤더 커널에 맞게 옮깁니다.</span></h3>
+            <p class="hm-cap__d"><span class="en">Patch tools first. AI only where they fail.</span><span class="ko">패치 도구가 먼저, 안 되는 곳만 AI가.</span></p>
+            <ul class="hm-cap__log"><li data-v="pass"><span>backport applies and builds for arm64</span></li></ul>
+          </li>
+          <li class="hm-cap" data-a="5.2" data-b="6.7">
+            <p class="hm-cap__n">04 <i>/ 04</i><em class="hm-cap__stamp">verified</em></p>
+            <h3><span class="en">Built, compared with upstream, booted.</span><span class="ko">빌드하고, upstream 수정과 비교하고, 부팅합니다.</span></h3>
+            <ul class="hm-cap__log"><li data-v="pass"><span>judged equivalent to the upstream fix</span></li><li data-v="pass"><span>kernel with all 40 R2 fixes boots in QEMU</span></li></ul>
+            <p class="hm-cap__f"><span class="en">A real case from Portwright round 2 (R2), NXP lf-5.15.y</span><span class="ko">Portwright 2차 실험(R2)의 실제 사례, NXP lf-5.15.y</span></p>
+          </li>
+        </ol>
+        <p class="hm-film__rail" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
+        <a class="hm-film__skip" href="#results"><span class="en">Skip to the results</span><span class="ko">결과로 건너뛰기</span> <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="hm-film__hint" aria-hidden="true"><span class="en">Scroll</span><span class="ko">스크롤</span></p>
+    </div>
+
     <!-- ============ HERO: the company, said large ============ -->
     <section class="hm-hero" id="intro">
       <div class="container">
         <div class="hm-hero__head">
           <p class="hm-kicker reveal"><b>Team PJ</b><span>Pioneering Journey</span><i aria-hidden="true"></i><span class="en">South Korea · since 2026</span><span class="ko">대한민국 · 2026년 시작</span></p>
           <h1 class="hm-display reveal"><span class="sr-only">Team PJ — </span><span class="en">Turning new possibilities into <em>reality</em> with technology.</span><span class="ko">기술로 새로운 가능성을 <em>현실로.</em></span></h1>
-          <canvas class="hm-emblem" aria-hidden="true"></canvas>
         </div>
         <div class="hm-hero__row">
           <p class="hm-lead reveal">
@@ -26,10 +64,11 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
         </div>
       </div>
     </section>
+    <div class="hm-film__track" aria-hidden="true"></div>
+    </div>
 
     <!-- ============ STAGE: the main product, its live numbers and one real scan ============ -->
     <section class="hm-stage" id="products" aria-label="Portwright">
-      <canvas class="hm-flow" aria-hidden="true"></canvas>
       <div class="container">
         <div class="hm-stage__head">
           <div class="hm-stage__name reveal">
@@ -45,7 +84,7 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
           </div>
           <figure class="hm-pipe reveal" aria-label="How Portwright handled CVE-2026-68467">
             <p class="hm-pipe__top"><b>CVE-2026-68467</b><span class="en">one fix, step by step</span><span class="ko">수정 하나가 지나가는 과정</span><em class="hm-pipe__stamp">verified</em></p>
-            <div class="hm-pipe__rail"><i class="hm-pipe__token" aria-hidden="true"></i>
+            <div class="hm-pipe__rail">
               <ol class="hm-pipe__steps">
                 <li data-v="fail"><i aria-hidden="true"></i><b>upstream</b><span>does not compile: <code>spi_get_device_match_data()</code> is not in the vendor tree</span></li>
                 <li data-v="pass"><i aria-hidden="true"></i><b>portwright</b><span>backport applies and builds for arm64</span></li>
@@ -55,7 +94,7 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
             </div>
             <figcaption><span class="en">A real case from Portwright round 2 (R2), NXP lf-5.15.y</span><span class="ko">Portwright 2차 실험(R2)의 실제 사례, NXP lf-5.15.y</span></figcaption>
           </figure>
-          <div class="hm-kpis reveal" data-kpis="/live/data/portwright.json">
+          <div class="hm-kpis reveal" id="results" data-kpis="/live/data/portwright.json">
             <p class="hm-kpis__head"><span class="en">Live results</span><span class="ko">실시간 평가 수치</span></p>
             <ul class="hm-kpis__grid" aria-live="polite"><li class="hm-kpis__wait"><span class="en">Loading the latest numbers…</span><span class="ko">최신 수치를 불러오는 중…</span></li></ul>
             <p class="hm-kpis__src"><span data-kpis-scope></span> <a href="/live/"><span class="en">Method and limits</span><span class="ko">측정 방법과 한계</span> <span aria-hidden="true">→</span></a></p>
@@ -162,6 +201,10 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
       <div class="hm-marquee__track">
         <span>AI Agent Systems</span><span>Multi-Agent Orchestration</span><span>Local AI &amp; LLM</span><span>Security Engineering</span><span>Infrastructure &amp; Backend</span><span>Automation &amp; Developer Tools</span><span>Robotics &amp; Embedded Systems</span><span>Application Engineering</span>
         <span>AI Agent Systems</span><span>Multi-Agent Orchestration</span><span>Local AI &amp; LLM</span><span>Security Engineering</span><span>Infrastructure &amp; Backend</span><span>Automation &amp; Developer Tools</span><span>Robotics &amp; Embedded Systems</span><span>Application Engineering</span>
+      </div>
+      <div class="hm-marquee__track hm-marquee__track--b">
+        <span>Infrastructure &amp; Backend</span><span>Automation &amp; Developer Tools</span><span>Robotics &amp; Embedded Systems</span><span>Application Engineering</span><span>AI Agent Systems</span><span>Multi-Agent Orchestration</span><span>Local AI &amp; LLM</span><span>Security Engineering</span>
+        <span>Infrastructure &amp; Backend</span><span>Automation &amp; Developer Tools</span><span>Robotics &amp; Embedded Systems</span><span>Application Engineering</span><span>AI Agent Systems</span><span>Multi-Agent Orchestration</span><span>Local AI &amp; LLM</span><span>Security Engineering</span>
       </div>
     </div>
     <section class="section hm-tech" id="technology">
