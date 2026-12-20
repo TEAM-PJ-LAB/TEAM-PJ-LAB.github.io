@@ -1378,7 +1378,7 @@ html:not(.js) .hm-kpis__grid { display: none; }
 /* ---------- Technology: a moving band, then the list ---------- */
 .hm-marquee { overflow: hidden; padding: 18px 0; border-block: 1.5px solid var(--night); background: #fff; }
 .hm-marquee__track { display: flex; width: max-content; animation: hm-marquee 48s linear infinite; }
-.hm-marquee span { display: inline-flex; align-items: center; padding-right: .5em; font-size: clamp(26px, 3.6vw, 52px); font-weight: 800; letter-spacing: -.04em; white-space: nowrap; }
+.hm-marquee span { display: inline-flex; align-items: center; padding-right: .5em; font-size: clamp(30px, 4.6vw, 68px); font-weight: 800; letter-spacing: -.04em; white-space: nowrap; }
 .hm-marquee span::after { content: ""; width: .3em; height: .3em; margin-left: .5em; border-radius: 50%; background: var(--brand); }
 .hm-marquee span:nth-child(even) { color: #fff; -webkit-text-stroke: 3px var(--night); paint-order: stroke fill; }
 .hm-marquee:hover .hm-marquee__track { animation-play-state: paused; }
@@ -1438,14 +1438,8 @@ html:not(.js) .hm-kpis__grid { display: none; }
 
 /* ---------- Layout for the motion pieces ---------- */
 .hm-hero__head { position: relative; }
-.hm-emblem { display: none; position: absolute; top: 0; right: 0; height: 100%; max-width: 30%; aspect-ratio: 1; cursor: pointer; }
-.hm-motion .hm-emblem { display: block; }
-.hm-motion .hm-hero__head .hm-display { max-width: 70%; }
-html[data-lang="en"].hm-motion .hm-hero__head .hm-display { font-size: clamp(38px, 5.8vw, 84px); }
 .hm-stage { position: relative; }
 .hm-stage > .container { position: relative; z-index: 1; }
-.hm-flow { display: none; position: absolute; top: 0; left: 0; width: 100%; height: calc(100% - var(--lap)); }
-.hm-motion .hm-flow { display: block; }
 .hm-vis__clip { height: 138px; overflow: hidden; }
 .hm-vis--log li { height: 40px; }
 
@@ -1467,7 +1461,6 @@ html[data-lang="en"].hm-motion .hm-hero__head .hm-display { font-size: clamp(38p
 .hm-pipe__steps span { font: 13.5px/1.55 var(--mono); color: rgba(255, 255, 255, .74); overflow-wrap: anywhere; }
 .hm-pipe__steps code { font: inherit; color: #fff; }
 .hm-pipe figcaption { margin-top: 18px; font-size: 14px; color: rgba(255, 255, 255, .56); }
-.hm-pipe__token { display: none; }
 
 .hm-race { margin-top: clamp(36px, 5vw, 64px); padding-top: 28px; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); gap: clamp(24px, 5vw, 72px); border-top: 1px solid rgba(255, 255, 255, .26); }
 .hm-race__title { font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; line-height: 1.25; letter-spacing: -.03em; }
@@ -1480,11 +1473,82 @@ html[data-lang="en"].hm-motion .hm-hero__head .hm-display { font-size: clamp(38p
 .hm-race__k { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font: 14px/1.5 var(--mono); color: rgba(255, 255, 255, .62); }
 .hm-race__k b { font-size: 15px; font-weight: 700; color: #fff; }
 .hm-bar { display: grid; grid-template-columns: minmax(0, 1fr) 68px; align-items: center; gap: 14px; }
-.hm-bar__track { display: block; height: 14px; overflow: hidden; border-radius: 3px; background: rgba(255, 255, 255, .08); }
-.hm-bar__fill { display: block; width: calc(var(--v) * 1%); height: 100%; border-radius: 3px; background: rgba(255, 255, 255, .4); transform-origin: left; }
+.hm-bar__track { display: block; height: 20px; overflow: hidden; border-radius: 4px; background: rgba(255, 255, 255, .08); }
+.hm-bar__fill { display: block; width: calc(var(--v) * 1%); height: 100%; border-radius: 4px; background: rgba(255, 255, 255, .4); transform-origin: left; }
 .hm-bar[data-role="self"] .hm-bar__fill { background: var(--brand); }
-.hm-bar__v { font: 600 14px/1 var(--mono); text-align: right; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .72); }
+.hm-bar__v { font: 700 15px/1 var(--mono); text-align: right; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, .72); }
 .hm-bar[data-role="self"] .hm-bar__v { color: #fff; }
+
+/* ---------- Film: one WebGL canvas behind the hero and the Portwright story.
+   html.hm-film-on is set in <head> when WebGL2 and motion are available; film.js removes it if it cannot start. ---------- */
+.hm-film__view, .hm-film__track { display: none; }
+.hm-film-on .hm-film { position: relative; }
+.hm-film-on .hm-film__view { --pad: clamp(20px, 4vw, 32px); display: block; position: sticky; top: 0; z-index: 0; height: 100vh; height: 100lvh; margin-bottom: -100vh; margin-bottom: -100lvh; overflow: hidden; background: var(--film-bg, #fff); }
+.hm-film__canvas { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; }
+.hm-film-on .hm-film__view::before { content: ""; position: absolute; inset: 0 42% 0 0; z-index: 1; background: linear-gradient(90deg, rgba(10, 10, 10, .86), rgba(10, 10, 10, .6) 58%, rgba(10, 10, 10, 0)); opacity: 0; transition: opacity .5s; pointer-events: none; }
+.hm-film-on .hm-film__view.is-story::before { opacity: 1; }
+.hm-film-on .hm-film__track { display: block; position: relative; z-index: 1; height: 650vh; pointer-events: none; }
+.hm-film-on .hm-hero { position: relative; z-index: 1; display: flex; align-items: center; min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h)); padding-block: 24px 88px; }
+.hm-film-on .hm-hero > .container { pointer-events: none; }
+.hm-film-on .hm-hero a { pointer-events: auto; }
+.hm-film-on .hm-hero__head .hm-display { max-width: 9.4em; font-size: clamp(44px, 6.9vw, 104px); }
+html[data-lang="en"].hm-film-on .hm-hero__head .hm-display { max-width: 11em; font-size: clamp(38px, 5.6vw, 84px); }
+.hm-film-on .hm-hero__row { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+.hm-film-on .hm-lead { max-width: min(30em, 40vw); }
+.hm-film-on .hm-stage { padding-top: clamp(28px, 4vw, 48px); }
+.hm-film-on .hm-stage .hm-pipe { display: none; }
+.hm-film-on .hm-stage .hm-kpis { margin-top: 0; }
+
+.hm-film__stage, .hm-film__caps, .hm-film__tags { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.hm-cap { position: absolute; left: var(--pad); top: 50%; width: min(460px, 35vw); opacity: 0; visibility: hidden; color: #fff; transform: translateY(calc(-50% + var(--y, 0px))); will-change: opacity, transform; }
+.hm-cap.is-on { pointer-events: auto; }
+.hm-cap__n { display: flex; align-items: center; gap: 8px; font: 700 14px/1 var(--mono); letter-spacing: .08em; color: var(--brand); }
+.hm-cap__n i { font-style: normal; font-weight: 500; color: rgba(255, 255, 255, .5); }
+.hm-cap h3 { margin-top: 16px; font-size: clamp(28px, 3.4vw, 52px); font-weight: 800; line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; }
+.hm-cap__d { margin-top: 14px; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; color: rgba(255, 255, 255, .78); }
+.hm-cap__log { margin-top: 20px; display: grid; gap: 8px; font: 13.5px/1.55 var(--mono); }
+.hm-cap__log li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; padding: 11px 14px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 10px; background: rgba(10, 10, 10, .62); color: rgba(255, 255, 255, .86); overflow-wrap: anywhere; }
+.hm-cap__log li::before { content: "✓"; font-weight: 700; color: var(--brand); }
+.hm-cap__log li[data-v="fail"] { border-style: dashed; }
+.hm-cap__log li[data-v="fail"]::before { content: "×"; color: #fff; }
+.hm-cap__log li[data-v="info"]::before { content: "›"; color: rgba(255, 255, 255, .6); }
+.hm-cap__log code { font: inherit; color: #fff; }
+.hm-cap__f { margin-top: 16px; font-size: 14px; color: rgba(255, 255, 255, .56); }
+.hm-cap__stamp { margin-left: 6px; padding: 5px 10px; border-radius: 6px; background: var(--brand); color: var(--night); font-style: normal; letter-spacing: 0; opacity: 0; transform: scale(1.7) rotate(-7deg); transition: opacity .2s, transform .5s cubic-bezier(.3, 1.7, .5, 1); }
+.hm-cap__stamp.is-on { opacity: 1; transform: none; }
+.hm-cap--title { top: auto; right: var(--pad); bottom: clamp(36px, 8vh, 88px); width: auto; transform: translateY(var(--y, 0px)); }
+.hm-cap--title .hm-stage__title { font-size: clamp(56px, 12.4vw, 168px); }
+.hm-film-on .hm-cap .sw__i { transform: translateY(120%); }
+.hm-film-on .hm-cap.is-on .sw__i { transform: none; }
+.hm-film__tag { position: absolute; top: -16px; left: 0; padding: 4px 9px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 6px; background: rgba(10, 10, 10, .66); font: 600 12.5px/1.3 var(--mono); color: #fff; white-space: nowrap; opacity: 0; will-change: transform, opacity; }
+.hm-film__tag::after { content: ""; position: absolute; top: 100%; left: 50%; width: 1px; height: 14px; background: rgba(255, 255, 255, .45); }
+.hm-film__tag--side { top: 0; border-color: var(--brand); }
+.hm-film__tag--side::after { top: 50%; left: auto; right: 100%; width: 14px; height: 1px; background: var(--brand); }
+.hm-film__rail { position: absolute; top: 50%; right: var(--pad); display: grid; gap: 8px; justify-items: center; opacity: 0; transform: translateY(-50%); transition: opacity .4s; }
+.is-story .hm-film__rail { opacity: 1; }
+.hm-film__rail i { width: 3px; height: 26px; border-radius: 2px; background: rgba(255, 255, 255, .24); transition: background-color .3s, height .3s; }
+.hm-film__rail i.is-on { height: 46px; background: var(--brand); }
+.hm-film__skip { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 8px 12px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; background: rgba(10, 10, 10, .5); font: 500 13px/1 var(--mono); color: rgba(255, 255, 255, .82); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s, border-color .2s; }
+.hm-film__skip.is-on { opacity: 1; visibility: visible; pointer-events: auto; }
+.hm-film__skip:hover { border-color: #fff; color: #fff; }
+.hm-film__hint { position: absolute; left: 50%; bottom: 22px; z-index: 2; display: grid; justify-items: center; gap: 8px; font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); transform: translateX(-50%); pointer-events: none; }
+.hm-film__hint::after { content: ""; width: 1px; height: 34px; background: linear-gradient(var(--night), var(--night)) no-repeat top / 100% 40%; animation: hm-hint 1.6s cubic-bezier(.6, 0, .3, 1) infinite; }
+@keyframes hm-hint { from { background-position: 0 -14px; } to { background-position: 0 34px; } }
+@media (max-width: 820px) {
+  .hm-film-on .hm-hero { align-items: flex-start; padding-block: 20px 0; }
+  .hm-film-on .hm-hero__head .hm-display, html[data-lang="en"].hm-film-on .hm-hero__head .hm-display { max-width: none; }
+  .hm-film-on .hm-lead { max-width: 30em; }
+  .hm-film-on .hm-film__view::before { display: none; }
+  .hm-film-on .hm-film__view::after { content: ""; position: absolute; inset: 42% 0 0; z-index: 1; background: linear-gradient(rgba(10, 10, 10, 0), rgba(10, 10, 10, .88) 46%); opacity: 0; transition: opacity .4s; pointer-events: none; }
+  .hm-film-on .hm-film__view.is-dark::after { opacity: 1; }
+  .hm-cap { top: auto; bottom: 64px; right: var(--pad); width: auto; transform: translateY(var(--y, 0px)); }
+  .hm-cap--title { bottom: 64px; }
+  .hm-film__rail { top: calc(var(--nav-h) + 14px); right: auto; left: var(--pad); grid-auto-flow: column; transform: none; }
+  .hm-film__rail i { width: 26px; height: 3px; }
+  .hm-film__rail i.is-on { width: 46px; height: 3px; }
+  .hm-film__skip { bottom: 16px; }
+  .hm-film__tag { font-size: 11px; }
+}
 
 /* ---------- Motion (html.hm-motion is set by home.js; without it everything above is static) ---------- */
 .hm-progress { position: fixed; top: 0; left: 0; z-index: 60; width: 100%; height: 3px; background: var(--brand); transform: scaleX(0); transform-origin: left; pointer-events: none; }
@@ -1508,14 +1572,19 @@ html[data-lang="en"].hm-motion .hm-hero__head .hm-display { font-size: clamp(38p
 .hm-stagger.is-in > :nth-child(6) { animation-delay: .35s; }
 .hm-stagger.is-in > :nth-child(7) { animation-delay: .42s; }
 .hm-stagger.is-in > :nth-child(8) { animation-delay: .49s; }
-@keyframes hm-rise { from { opacity: 0; transform: translateY(18px); } }
+@keyframes hm-rise { from { opacity: 0; transform: translateY(46px); } }
 .hm-motion .hm-cards > .hm-card.reveal, .hm-motion .hm-team .card.reveal { opacity: 1; transform: none; transition: transform .25s cubic-bezier(.2, .7, .2, 1), box-shadow .25s; }
 .hm-motion .hm-cards > .hm-card.reveal:not(.is-in), .hm-motion .hm-team .card.reveal:not(.is-in) { opacity: 0; }
-.hm-motion .hm-cards > .hm-card.is-in, .hm-motion .hm-team .card.is-in { animation: hm-rise .8s cubic-bezier(.2, .7, .2, 1) backwards; }
+.hm-motion .hm-team .card.is-in { animation: hm-rise .8s cubic-bezier(.2, .7, .2, 1) backwards; }
+.hm-motion .hm-cards > .hm-card.is-in { animation: hm-card-in 1.1s cubic-bezier(.19, 1, .22, 1) backwards; }
+@keyframes hm-card-in { from { opacity: 0; transform: translateY(80px) rotateY(-26deg) rotateX(12deg) translateZ(-220px); } }
 .hm-motion .hm-cards > .hm-card:nth-child(2), .hm-motion .hm-team .card:nth-child(2) { animation-delay: .1s; }
 .hm-motion .hm-cards > .hm-card:nth-child(3), .hm-motion .hm-team .card:nth-child(3) { animation-delay: .2s; }
 
-.hm-motion .hm-shot .win { transform: perspective(1600px) rotateX(calc((1 - var(--p, 1)) * 15deg)) scale(calc(.9 + var(--p, 1) * .1)); transform-origin: 50% 0; will-change: transform; }
+.hm-motion .hm-shot .win { transform: perspective(1500px) translateY(calc((1 - var(--p, 1)) * 70px)) rotateX(calc((1 - var(--p, 1)) * 36deg)) rotateY(calc((1 - var(--p, 1)) * -9deg)) scale(calc(.8 + var(--p, 1) * .2)); transform-origin: 50% 0; will-change: transform; }
+.hm-shot .scan__rows { position: relative; }
+.hm-motion .hm-shot.is-run .scan__rows::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 56px; background: linear-gradient(rgba(254, 104, 42, 0), rgba(254, 104, 42, .22)); border-bottom: 2px solid var(--brand); opacity: 0; pointer-events: none; animation: hm-beam 1.5s cubic-bezier(.4, 0, .2, 1) .5s; }
+@keyframes hm-beam { 0% { opacity: 1; transform: translateY(-56px); } 85% { opacity: 1; } 100% { opacity: 0; transform: translateY(calc(var(--rows-h, 320px))); } }
 .hm-motion .hm-shot.is-in:not(.is-run) .scan__rows li { opacity: 0; transform: translateY(6px); }
 .hm-motion .hm-shot.is-in:not(.is-run) .scan__bar i { transform: scaleX(0); }
 .hm-motion .hm-shot .scan__sum > div { opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s cubic-bezier(.2, .7, .2, 1); }
@@ -1537,23 +1606,25 @@ html[data-lang="en"].hm-motion .hm-hero__head .hm-display { font-size: clamp(38p
 .hm-shot .win__bar span.is-typing::after { content: ""; display: inline-block; width: .55em; height: 1em; margin-left: 2px; background: var(--brand); vertical-align: -2px; animation: hm-blink .8s steps(1) infinite; }
 @keyframes hm-blink { 50% { opacity: 0; } }
 
-/* one fix travelling the rail: data-step on the figure is advanced by home.js */
-.hm-motion .hm-pipe__token { display: block; position: absolute; top: -3px; left: 0; z-index: 1; width: 26px; height: 26px; margin-left: -3px; border-radius: 6px; border: 2px dashed #fff; background: var(--night); transform: translateX(calc(var(--x, 0) * 1px)); transition: transform .9s cubic-bezier(.65, 0, .35, 1), background-color .4s, border-color .4s, opacity .4s; opacity: 0; }
-.hm-motion .hm-pipe__token::after { content: ""; position: absolute; inset: 5px 4px; background: repeating-linear-gradient(#fff 0 2px, transparent 2px 5px); opacity: .7; }
-.hm-motion .hm-pipe[data-step] .hm-pipe__token { opacity: 1; }
-.hm-motion .hm-pipe[data-step="1"] .hm-pipe__token { animation: hm-shake .45s .9s; }
-.hm-motion .hm-pipe:is([data-step="2"], [data-step="3"], [data-step="4"], [data-step="5"]) .hm-pipe__token { border: 2px solid var(--brand); background: var(--brand); }
-.hm-motion .hm-pipe:is([data-step="2"], [data-step="3"], [data-step="4"], [data-step="5"]) .hm-pipe__token::after { background: repeating-linear-gradient(var(--night) 0 2px, transparent 2px 5px); }
-.hm-motion .hm-pipe[data-step="5"] .hm-pipe__token { opacity: 0; }
-@keyframes hm-shake { 20% { margin-left: -9px; } 40% { margin-left: 3px; } 60% { margin-left: -7px; } 80% { margin-left: 0; } }
-.hm-motion .hm-pipe__steps li > i { transform: scale(.4); opacity: .35; transition: transform .45s cubic-bezier(.3, 1.7, .5, 1), opacity .3s; }
-.hm-motion .hm-pipe__steps li > b, .hm-motion .hm-pipe__steps li > span { opacity: .22; transition: opacity .5s; }
-.hm-motion .hm-pipe__steps li.is-on > i { transform: none; opacity: 1; }
-.hm-motion .hm-pipe__steps li.is-on > b, .hm-motion .hm-pipe__steps li.is-on > span { opacity: 1; }
-.hm-motion .hm-pipe__stamp { opacity: 0; transform: scale(1.5) rotate(-6deg); transition: opacity .25s, transform .5s cubic-bezier(.3, 1.7, .5, 1); }
-.hm-motion .hm-pipe[data-step="5"] .hm-pipe__stamp { opacity: 1; transform: none; }
+.hm-motion .hm-race .hm-bar__fill { transform: scaleX(0); transition: transform 1.5s cubic-bezier(.19, 1, .22, 1); transition-delay: calc(var(--i) * 90ms + .15s); }
+.hm-motion .hm-race__g { opacity: 0; transform: translateX(-44px); transition: opacity .6s ease, transform .9s cubic-bezier(.19, 1, .22, 1); }
+.hm-motion .hm-race.is-run .hm-race__g { opacity: 1; transform: none; }
+.hm-race.is-run .hm-race__g:nth-child(2) { transition-delay: .12s; }
+.hm-race.is-run .hm-race__g:nth-child(3) { transition-delay: .24s; }
+.hm-race.is-run .hm-race__g:nth-child(4) { transition-delay: .36s; }
+.hm-race.is-run .hm-race__g:nth-child(5) { transition-delay: .48s; }
+.hm-motion .hm-bar[data-role="self"] .hm-bar__track { overflow: visible; }
+.hm-motion .hm-race.is-run .hm-bar[data-role="self"] .hm-bar__fill { box-shadow: 0 0 22px rgba(254, 104, 42, .55); }
 
-.hm-motion .hm-race .hm-bar__fill { transform: scaleX(0); transition: transform 1.3s cubic-bezier(.19, 1, .22, 1); transition-delay: calc(var(--i) * 90ms); }
+/* numbers tip up out of the page; cards lean toward the pointer */
+.hm-motion .hm-kpis[data-state="ready"] .hm-kpis__grid li { opacity: 0; transform: perspective(900px) rotateX(-72deg) translateY(40px); transform-origin: 50% 0; transition: opacity .5s ease, transform 1s cubic-bezier(.19, 1, .22, 1); transition-delay: calc(var(--i, 0) * 110ms); }
+.hm-motion .hm-kpis.is-run .hm-kpis__grid li { opacity: 1; transform: none; }
+.hm-motion .hm-cards { perspective: 1400px; }
+.hm-motion .hm-cards > .hm-card.reveal { transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s; }
+.hm-motion .hm-cards > .hm-card.reveal:hover, .hm-motion .hm-cards > .hm-card.reveal:focus-within { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(20px); box-shadow: 0 34px 60px -26px rgba(0, 0, 0, .4); }
+.hm-motion .hm-card__vis { transform: translateZ(36px); }
+.hm-motion .hm-card .prod__name { transform: translateZ(22px); }
+.hm-motion .hm-card__link { transform: translateZ(60px); }
 .hm-motion .hm-race.is-run .hm-bar__fill { transform: none; }
 
 .hm-vis--log li.is-new .tg { animation: hm-pop .5s cubic-bezier(.3, 1.7, .5, 1) .25s backwards; }
@@ -1564,6 +1635,8 @@ html[data-lang="en"].hm-motion .hm-hero__head .hm-display { font-size: clamp(38p
 .hm-motion .hm-statement .fw { display: inline-block; white-space: nowrap; }
 .hm-motion .hm-statement .fw__c { transition: opacity .3s linear; }
 .hm-marquee__track.is-driven { animation: none; will-change: transform; }
+.hm-marquee__track--b { display: none; }
+.hm-motion .hm-marquee__track--b { display: flex; margin-top: 6px; }
 
 @media (max-width: 960px) {
   .hm-about__grid, .hm-cards { grid-template-columns: minmax(0, 1fr); }
@@ -1578,15 +1651,11 @@ html[data-lang="en"].hm-motion .hm-hero__head .hm-display { font-size: clamp(38p
 }
 @media (max-width: 820px) {
   .hm-hero__row, .hm-stage__row { grid-template-columns: minmax(0, 1fr); }
-  .hm-emblem { display: none !important; }
-  .hm-motion .hm-hero__head .hm-display { max-width: none; }
-  html[data-lang="en"].hm-motion .hm-hero__head .hm-display { font-size: clamp(38px, 6.6vw, 96px); }
 }
 @media (max-width: 720px) {
   .hm-pipe__steps { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .hm-pipe__steps::before { top: 0; bottom: 0; left: 9px; right: auto; width: 2px; height: auto; }
   .hm-pipe__steps li { padding: 0 0 0 36px; gap: 4px; }
-  .hm-motion .hm-pipe__token { display: none; }
   .hm-points li { grid-template-columns: 34px minmax(0, 1fr); }
   .hm-points p { grid-column: 2; }
   .hm-kicker i { display: none; }
@@ -1610,6 +1679,16 @@ html[data-lang="en"].hm-motion .hm-hero__head .hm-display { font-size: clamp(38p
       try { if (sessionStorage.getItem('pj-admin') === '1') d.classList.add('is-admin'); } catch (e) {}
       /* If main.js never runs, show everything instead of leaving motion-hidden content invisible. */
       setTimeout(function () { if (!window.__pjMain) d.classList.remove('js'); }, 3000);
+    })();
+  </script>
+  <script>
+    /* Home film (assets/js/film.js): decided before first paint so the layout does not jump.
+       The class comes off again if the script never starts or WebGL2 turns out to be unusable. */
+    (function () {
+      var d = document.documentElement, m = window.matchMedia;
+      if (!window.WebGL2RenderingContext || (m && m('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData)) return;
+      d.classList.add('hm-film-on');
+      document.addEventListener('DOMContentLoaded', function () { if (!window.__pjFilm) d.classList.remove('hm-film-on'); });
     })();
   </script>
 </head>
@@ -1654,13 +1733,51 @@ html[data-lang="en"].hm-motion .hm-hero__head .hm-display { font-size: clamp(38p
   <main id="top">
     <div class="hm">
 
+    <!-- ============ FILM: one 3D canvas behind the hero and the Portwright story (assets/js/film.js).
+         Without WebGL2, or with reduced motion, .hm-film__view and .hm-film__track are not shown and the page reads as before. ============ -->
+    <div class="hm-film" data-film>
+    <div class="hm-film__view">
+      <canvas class="hm-film__canvas" aria-hidden="true"></canvas>
+      <div class="hm-film__tags" aria-hidden="true"></div>
+      <div class="container hm-film__stage">
+        <ol class="hm-film__caps">
+          <li class="hm-cap hm-cap--title" data-a="1.62" data-b="2.5"></li>
+          <li class="hm-cap" data-a="2.62" data-b="3.3">
+            <p class="hm-cap__n">01 <i>/ 04</i></p>
+            <h3><span class="en">Fixes land upstream. Devices stay on an old vendor kernel.</span><span class="ko">수정은 upstream에 들어가고, 기기는 예전 벤더 커널에 머뭅니다.</span></h3>
+            <p class="hm-cap__d"><span class="en">Portwright looks through public kernel CVE data for the fixes a vendor kernel is missing.</span><span class="ko">Portwright는 공개 커널 CVE 데이터에서 벤더 커널에 빠진 수정을 찾습니다.</span></p>
+            <ul class="hm-cap__log"><li data-v="info"><span>CVE-2026-68467 · NXP lf-5.15.y</span></li></ul>
+          </li>
+          <li class="hm-cap" data-a="3.4" data-b="4.1">
+            <p class="hm-cap__n">02 <i>/ 04</i></p>
+            <h3><span class="en">Taken as it is, the fix does not fit.</span><span class="ko">그대로 가져오면 맞지 않습니다.</span></h3>
+            <ul class="hm-cap__log"><li data-v="fail"><span>does not compile: <code>spi_get_device_match_data()</code> is not in the vendor tree</span></li></ul>
+          </li>
+          <li class="hm-cap" data-a="4.2" data-b="5.08">
+            <p class="hm-cap__n">03 <i>/ 04</i></p>
+            <h3><span class="en">Portwright ports it to the vendor kernel.</span><span class="ko">Portwright가 벤더 커널에 맞게 옮깁니다.</span></h3>
+            <p class="hm-cap__d"><span class="en">Patch tools first. AI only where they fail.</span><span class="ko">패치 도구가 먼저, 안 되는 곳만 AI가.</span></p>
+            <ul class="hm-cap__log"><li data-v="pass"><span>backport applies and builds for arm64</span></li></ul>
+          </li>
+          <li class="hm-cap" data-a="5.2" data-b="6.7">
+            <p class="hm-cap__n">04 <i>/ 04</i><em class="hm-cap__stamp">verified</em></p>
+            <h3><span class="en">Built, compared with upstream, booted.</span><span class="ko">빌드하고, upstream 수정과 비교하고, 부팅합니다.</span></h3>
+            <ul class="hm-cap__log"><li data-v="pass"><span>judged equivalent to the upstream fix</span></li><li data-v="pass"><span>kernel with all 40 R2 fixes boots in QEMU</span></li></ul>
+            <p class="hm-cap__f"><span class="en">A real case from Portwright round 2 (R2), NXP lf-5.15.y</span><span class="ko">Portwright 2차 실험(R2)의 실제 사례, NXP lf-5.15.y</span></p>
+          </li>
+        </ol>
+        <p class="hm-film__rail" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
+        <a class="hm-film__skip" href="#results"><span class="en">Skip to the results</span><span class="ko">결과로 건너뛰기</span> <span aria-hidden="true">↓</span></a>
+      </div>
+      <p class="hm-film__hint" aria-hidden="true"><span class="en">Scroll</span><span class="ko">스크롤</span></p>
+    </div>
+
     <!-- ============ HERO: the company, said large ============ -->
     <section class="hm-hero" id="intro">
       <div class="container">
         <div class="hm-hero__head">
           <p class="hm-kicker reveal"><b>Team PJ</b><span>Pioneering Journey</span><i aria-hidden="true"></i><span class="en">South Korea · since 2026</span><span class="ko">대한민국 · 2026년 시작</span></p>
           <h1 class="hm-display reveal"><span class="sr-only">Team PJ — </span><span class="en">Turning new possibilities into <em>reality</em> with technology.</span><span class="ko">기술로 새로운 가능성을 <em>현실로.</em></span></h1>
-          <canvas class="hm-emblem" aria-hidden="true"></canvas>
         </div>
         <div class="hm-hero__row">
           <p class="hm-lead reveal">
@@ -1674,10 +1791,11 @@ html[data-lang="en"].hm-motion .hm-hero__head .hm-display { font-size: clamp(38p
         </div>
       </div>
     </section>
+    <div class="hm-film__track" aria-hidden="true"></div>
+    </div>
 
     <!-- ============ STAGE: the main product, its live numbers and one real scan ============ -->
     <section class="hm-stage" id="products" aria-label="Portwright">
-      <canvas class="hm-flow" aria-hidden="true"></canvas>
       <div class="container">
         <div class="hm-stage__head">
           <div class="hm-stage__name reveal">
@@ -1693,7 +1811,7 @@ html[data-lang="en"].hm-motion .hm-hero__head .hm-display { font-size: clamp(38p
           </div>
           <figure class="hm-pipe reveal" aria-label="How Portwright handled CVE-2026-68467">
             <p class="hm-pipe__top"><b>CVE-2026-68467</b><span class="en">one fix, step by step</span><span class="ko">수정 하나가 지나가는 과정</span><em class="hm-pipe__stamp">verified</em></p>
-            <div class="hm-pipe__rail"><i class="hm-pipe__token" aria-hidden="true"></i>
+            <div class="hm-pipe__rail">
               <ol class="hm-pipe__steps">
                 <li data-v="fail"><i aria-hidden="true"></i><b>upstream</b><span>does not compile: <code>spi_get_device_match_data()</code> is not in the vendor tree</span></li>
                 <li data-v="pass"><i aria-hidden="true"></i><b>portwright</b><span>backport applies and builds for arm64</span></li>
@@ -1703,7 +1821,7 @@ html[data-lang="en"].hm-motion .hm-hero__head .hm-display { font-size: clamp(38p
             </div>
             <figcaption><span class="en">A real case from Portwright round 2 (R2), NXP lf-5.15.y</span><span class="ko">Portwright 2차 실험(R2)의 실제 사례, NXP lf-5.15.y</span></figcaption>
           </figure>
-          <div class="hm-kpis reveal" data-kpis="/live/data/portwright.json">
+          <div class="hm-kpis reveal" id="results" data-kpis="/live/data/portwright.json">
             <p class="hm-kpis__head"><span class="en">Live results</span><span class="ko">실시간 평가 수치</span></p>
             <ul class="hm-kpis__grid" aria-live="polite"><li class="hm-kpis__wait"><span class="en">Loading the latest numbers…</span><span class="ko">최신 수치를 불러오는 중…</span></li></ul>
             <p class="hm-kpis__src"><span data-kpis-scope></span> <a href="/live/"><span class="en">Method and limits</span><span class="ko">측정 방법과 한계</span> <span aria-hidden="true">→</span></a></p>
@@ -1836,6 +1954,10 @@ Frontling</h3>
       <div class="hm-marquee__track">
         <span>AI Agent Systems</span><span>Multi-Agent Orchestration</span><span>Local AI &amp; LLM</span><span>Security Engineering</span><span>Infrastructure &amp; Backend</span><span>Automation &amp; Developer Tools</span><span>Robotics &amp; Embedded Systems</span><span>Application Engineering</span>
         <span>AI Agent Systems</span><span>Multi-Agent Orchestration</span><span>Local AI &amp; LLM</span><span>Security Engineering</span><span>Infrastructure &amp; Backend</span><span>Automation &amp; Developer Tools</span><span>Robotics &amp; Embedded Systems</span><span>Application Engineering</span>
+      </div>
+      <div class="hm-marquee__track hm-marquee__track--b">
+        <span>Infrastructure &amp; Backend</span><span>Automation &amp; Developer Tools</span><span>Robotics &amp; Embedded Systems</span><span>Application Engineering</span><span>AI Agent Systems</span><span>Multi-Agent Orchestration</span><span>Local AI &amp; LLM</span><span>Security Engineering</span>
+        <span>Infrastructure &amp; Backend</span><span>Automation &amp; Developer Tools</span><span>Robotics &amp; Embedded Systems</span><span>Application Engineering</span><span>AI Agent Systems</span><span>Multi-Agent Orchestration</span><span>Local AI &amp; LLM</span><span>Security Engineering</span>
       </div>
     </div>
     <section class="section hm-tech" id="technology">
@@ -2058,7 +2180,564 @@ Frontling</h3>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="/assets/js/main.js?v=8" defer></script>
-  <script data-preview="home.js">(function(){var done=false;function run(){if(done)return;done=true;
+  <script data-preview="film.js">
+/* =========================================================
+   Team PJ — home film
+   One WebGL2 canvas behind the hero and the Portwright story,
+   driven by scroll: the PJ mark in 3D, then one real fix
+   carried from upstream into a vendor kernel.
+   No libraries. If WebGL2 is missing, html.hm-film-on is
+   removed and the static layout in style.css takes over.
+   ========================================================= */
+(() => {
+  'use strict';
+  const html = document.documentElement, root = document.querySelector('[data-film]');
+  if (!root || !html.classList.contains('hm-film-on')) return;
+  const $ = (s, c = root) => c.querySelector(s), $$ = (s, c = root) => [...c.querySelectorAll(s)];
+  const view = $('.hm-film__view'), canvas = $('canvas', view);
+  const titleCap = $('.hm-cap--title'), stageHead = document.querySelector('.hm-stage__head');
+  const moved = stageHead ? [$('.hm-stage__name', stageHead), $('.hm-stage__row', stageHead)].filter(Boolean) : [];
+  let dead = false;
+  const stop = () => {                       // back to the static page
+    dead = true;
+    html.classList.remove('hm-film-on');
+    moved.forEach((el) => stageHead.insertBefore(el, stageHead.querySelector('.hm-pipe')));
+  };
+  let gl = null;
+  try { gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' }); } catch (e) { /* no WebGL2 */ }
+  if (!gl) { html.classList.remove('hm-film-on'); return; }
+
+  /* ---------- Small maths ---------- */
+  const { sin, cos, min, max, abs, PI, exp, sqrt, round } = Math;
+  const sat = (v) => min(1, max(0, v));
+  const seg = (v, a, b) => sat((v - a) / (b - a));
+  const ss = (t) => t * t * (3 - 2 * t);
+  const out3 = (t) => 1 - (1 - t) ** 3;
+  const back = (t) => 1 + 2.9 * (t - 1) ** 3 + 1.9 * (t - 1) ** 2;
+  const mix = (a, b, t) => a + (b - a) * t;
+  const mix3 = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
+  const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const mulS = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm = (a) => mulS(a, 1 / (sqrt(dot(a, a)) || 1));
+  const qAxis = (x, y, z, a) => { const s = sin(a / 2); return [x * s, y * s, z * s, cos(a / 2)]; };
+  const qMul = (a, b) => [
+    a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
+    a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+  const qRot = (q, v) => { const t = add(cross(q, v), mulS(v, q[3])); return add(v, mulS(cross(q, t), 2)); };
+  const Q0 = [0, 0, 0, 1], QY90 = qAxis(0, 1, 0, PI / 2);
+  const perspective = (fovy, asp, n, f) => { const t = 1 / Math.tan(fovy / 2), k = 1 / (n - f); return [t / asp, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) * k, -1, 0, 0, 2 * f * n * k, 0]; };
+  const ortho = (r, n, f) => [1 / r, 0, 0, 0, 0, 1 / r, 0, 0, 0, 0, -2 / (f - n), 0, 0, 0, -(f + n) / (f - n), 1];
+  const lookAt = (e, c, u) => { const z = norm(sub(e, c)), x = norm(cross(u, z)), y = cross(z, x); return [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -dot(x, e), -dot(y, e), -dot(z, e), 1]; };
+  const mul4 = (a, b) => { const o = new Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; };
+  const hex = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255].map((c) => (c / 255) ** 2.2); };
+  let seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+
+  /* ---------- Colours (linear), and the two backgrounds (display space) ---------- */
+  const ORANGE = hex('#FE682A'), INK = hex('#161617'), WHITE = [1, 1, 1], PCB = hex('#101113'), CHIP = hex('#1d1f23'), LID = hex('#3a3d43'),
+    STEEL = hex('#5f646b'), ASH = hex('#6b625c'), LED = hex('#2a2a2a'), CAP = hex('#26282c'), COIL = hex('#3c4046'), RAIL = hex('#0b0b0c'), GOLD = hex('#d9a441'), TAN = hex('#b89c6c'), COPPER = hex('#4a2a17');
+  const PAPER = [1, 1, 1], NIGHT = [10 / 255, 10 / 255, 10 / 255], HOT = [1, 0.36, 0.1];   // HOT: the orange, lifted, for light that is added on top
+
+  /* ---------- GL plumbing ---------- */
+  const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  const program = (vs, fs) => {
+    const p = gl.createProgram();
+    gl.attachShader(p, shader(gl.VERTEX_SHADER, vs)); gl.attachShader(p, shader(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const loc = {};
+    return { p, u: (k) => (k in loc ? loc[k] : (loc[k] = gl.getUniformLocation(p, k))) };
+  };
+  const mesh = (verts, idx) => {
+    const vbo = gl.createBuffer(), ibo = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(verts), gl.STATIC_DRAW);
+    gl.bindVertexArray(null); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+    return { vbo, ibo, count: idx.length };
+  };
+  /* instanced batch: a mesh (position + normal) drawn n times; six vec4 per instance */
+  const FL = 24;
+  const batch = (m, cap) => {
+    const vao = gl.createVertexArray(), buf = gl.createBuffer(), data = new Float32Array(cap * FL);
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, m.vbo);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ibo);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW);
+    for (let k = 0; k < 6; k++) { gl.enableVertexAttribArray(2 + k); gl.vertexAttribPointer(2 + k, 4, gl.FLOAT, false, FL * 4, k * 16); gl.vertexAttribDivisor(2 + k, 1); }
+    gl.bindVertexArray(null);
+    const b = {
+      n: 0,
+      /* p position, q rotation, s size, c colour; o: a alpha, e emissive, ed edge strength, eh edge hue (0 white, 1 orange), r roughness, m metal, k kind, x/y extra */
+      put(p, q, s, c, o = {}) {
+        if (b.n >= cap) return;
+        const e = o.e || [0, 0, 0], i = b.n++ * FL;
+        data[i] = p[0]; data[i + 1] = p[1]; data[i + 2] = p[2]; data[i + 3] = o.a == null ? 1 : o.a;
+        data[i + 4] = q[0]; data[i + 5] = q[1]; data[i + 6] = q[2]; data[i + 7] = q[3];
+        data[i + 8] = s[0]; data[i + 9] = s[1]; data[i + 10] = s[2]; data[i + 11] = o.ed || 0;
+        data[i + 12] = c[0]; data[i + 13] = c[1]; data[i + 14] = c[2]; data[i + 15] = o.r == null ? 0.5 : o.r;
+        data[i + 16] = e[0]; data[i + 17] = e[1]; data[i + 18] = e[2]; data[i + 19] = o.m || 0;
+        data[i + 20] = o.k || 0; data[i + 21] = o.eh || 0; data[i + 22] = o.x || 0; data[i + 23] = o.y || 0;
+      },
+      flush() { if (b.n) { gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data, 0, b.n * FL); } },
+      draw() { if (b.n) { gl.bindVertexArray(vao); gl.drawElementsInstanced(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0, b.n); } },
+    };
+    return b;
+  };
+
+  /* ---------- Meshes ---------- */
+  const cube = (() => {
+    const v = [], ix = [];
+    [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]].forEach((n, f) => {
+      const u = [n[1], n[2], n[0]], w = cross(n, u);
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([a, b]) => v.push((n[0] + u[0] * a + w[0] * b) / 2, (n[1] + u[1] * a + w[1] * b) / 2, (n[2] + u[2] * a + w[2] * b) / 2, n[0], n[1], n[2]));
+      ix.push(f * 4, f * 4 + 1, f * 4 + 2, f * 4, f * 4 + 2, f * 4 + 3);
+    });
+    return mesh(v, ix);
+  })();
+  /* the two letters of the mark: outline loops (1/2000 of the mark's height) and cap triangles, traced from /assets/brand/pj-logo.svg */
+  const MARK = [{loops:[[-943,-980,-897,-980,-832,-981,-757,-981,-683,-981,-618,-980,-571,-980,-554,-979,-553,-972,-553,-954,-553,-926,-553,-888,-553,-843,-553,-791,-553,-734,-553,-673,-553,-611,-552,-554,-552,-502,-552,-457,-552,-420,-552,-392,-552,-374,-552,-368,-548,-368,-540,-367,-527,-367,-509,-367,-488,-367,-463,-367,-437,-367,-408,-367,-357,-367,-315,-367,-281,-366,-254,-366,-232,-365,-214,-364,-200,-362,-186,-360,-127,-349,-71,-332,-17,-310,34,-283,81,-252,126,-215,167,-173,205,-127,216,-112,227,-95,238,-78,249,-60,259,-41,269,-22,277,-4,285,14,286,17,288,20,289,22,290,25,291,27,292,29,292,31,294,34,295,38,297,43,299,49,302,55,304,62,306,68,308,75,310,83,313,92,315,100,318,109,320,118,322,128,325,139,327,150,332,176,336,204,338,233,340,264,340,295,340,325,338,354,335,381,324,440,307,497,287,553,261,606,231,657,197,705,159,751,117,792,91,815,64,835,35,855,5,872,-26,888,-57,902,-89,915,-122,925,-136,929,-149,932,-161,935,-174,937,-187,940,-201,942,-217,944,-235,946,-242,947,-252,948,-269,948,-297,948,-341,949,-404,949,-491,949,-607,949,-698,949,-773,949,-834,949,-882,949,-917,949,-942,949,-956,948,-960,948,-961,865,-961,647,-962,339,-962,-15,-962,-368,-962,-677,-961,-895,-961,-979],[-303,22,-335,21,-378,21,-426,21,-473,21,-513,21,-542,22,-553,22,-553,102,-553,191,-553,282,-553,370,-552,449,-552,513,-552,555,-551,571,-539,572,-510,572,-470,572,-423,572,-376,572,-334,571,-304,571,-290,570,-279,568,-268,565,-259,563,-251,560,-243,558,-235,555,-227,551,-218,547,-208,542,-196,535,-184,527,-173,518,-161,508,-150,498,-140,488,-131,478,-125,470,-118,460,-111,450,-104,439,-98,428,-93,419,-89,410,-85,400,-85,399,-84,398,-84,396,-83,395,-83,393,-76,374,-71,353,-67,331,-66,310,-65,288,-66,267,-69,246,-74,226,-75,220,-77,215,-79,209,-81,202,-83,196,-85,191,-87,186,-88,183,-105,151,-124,122,-146,97,-170,75,-197,56,-225,41,-255,30,-287,23]],tris:[130,144,145,182,183,184,184,185,186,143,144,130,130,131,132,132,133,134,134,0,1,1,2,3,3,4,5,5,6,7,7,8,9,9,10,11,11,12,13,13,14,15,30,31,32,32,33,34,34,35,36,36,37,38,38,39,40,40,41,42,42,43,44,44,45,46,46,47,48,48,49,50,50,51,52,52,53,54,54,55,56,61,62,63,63,64,65,65,66,67,67,68,69,69,70,71,71,72,73,73,74,75,75,76,77,77,78,79,79,80,81,81,82,83,83,84,85,85,86,87,87,88,89,89,90,91,91,92,93,93,94,95,95,96,97,97,98,99,99,100,101,101,102,103,103,104,105,105,106,107,107,108,109,109,110,111,111,112,113,113,114,115,115,116,117,117,118,119,119,120,121,121,122,123,123,124,125,125,126,127,127,128,129,129,130,145,182,184,186,142,143,130,130,132,134,134,1,3,3,5,7,7,9,11,11,13,15,30,32,34,34,36,38,38,40,42,42,44,46,46,48,50,50,52,54,54,56,57,61,63,65,65,67,69,69,71,73,73,75,77,77,79,81,81,83,85,85,87,89,89,91,93,93,95,97,97,99,101,101,103,105,105,107,109,109,111,113,113,115,117,117,119,121,121,123,125,125,127,129,129,145,146,182,186,187,141,142,130,130,134,3,3,7,11,11,15,16,29,30,34,34,38,42,42,46,50,50,54,57,60,61,65,65,69,73,73,77,81,81,85,89,89,93,97,97,101,105,105,109,113,113,117,121,121,125,129,129,146,147,140,141,130,130,3,11,11,16,17,28,29,34,34,42,50,50,57,58,59,60,65,65,73,81,81,89,97,97,105,113,113,121,129,129,147,148,139,140,130,130,11,17,28,34,50,50,58,59,59,65,81,81,97,113,129,148,149,138,139,130,130,17,18,27,28,50,50,59,81,129,149,150,137,138,130,130,18,19,26,27,50,50,81,113,113,129,150,136,137,130,130,19,20,25,26,50,113,150,151,135,136,130,130,20,21,24,25,50,113,151,152,211,135,130,130,21,22,23,24,50,113,152,153,130,22,23,113,153,154,211,130,23,113,154,155,210,211,23,113,155,156,209,210,23,113,156,157,208,209,23,113,157,158,207,208,23,113,158,159,206,207,23,113,159,160,206,23,50,113,160,161,205,206,50,113,161,162,204,205,50,113,162,163,203,204,50,113,163,164,202,203,50,113,164,165,201,202,50,113,165,166,200,201,50,113,166,167,199,200,50,113,167,168,198,199,50,113,168,169,197,198,50,113,169,170,196,197,50,113,170,171,195,196,50,113,171,172,194,195,50,113,172,173,193,194,50,113,173,174,192,193,50,113,174,175,191,192,50,113,175,176,190,191,50,113,176,177,189,190,50,50,113,177,188,189,50,50,177,178,187,188,50,50,178,179,182,187,50,50,179,180,181,182,50,50,180,181]},{loops:[[-372,-981,-284,-981,-159,-982,-16,-981,128,-981,256,-981,350,-980,392,-979,417,-976,441,-972,465,-967,489,-962,512,-956,534,-949,554,-941,573,-933,575,-933,577,-932,579,-931,581,-930,583,-929,586,-928,588,-927,591,-926,602,-921,613,-916,624,-910,635,-904,647,-897,660,-889,674,-880,689,-870,708,-857,727,-842,746,-826,764,-809,783,-791,800,-773,816,-754,830,-736,836,-728,842,-720,848,-711,854,-703,859,-695,864,-687,868,-680,879,-663,879,-662,880,-660,881,-659,886,-650,892,-638,898,-625,905,-611,911,-596,917,-582,922,-568,927,-556,931,-541,936,-527,940,-513,943,-500,946,-488,949,-477,951,-466,952,-456,953,-455,953,-453,953,-451,953,-449,954,-447,954,-446,955,-443,955,-439,956,-434,957,-427,958,-419,959,-411,960,-402,961,-392,961,-383,962,-317,962,-160,962,59,962,307,962,554,962,769,961,921,961,979,956,980,943,980,922,980,895,980,862,980,824,980,782,980,737,980,514,980,514,587,515,326,515,116,515,-48,515,-172,515,-260,514,-318,514,-352,513,-365,509,-381,505,-396,500,-411,494,-425,487,-438,479,-451,470,-463,460,-476,449,-487,438,-497,426,-507,413,-515,399,-523,386,-530,372,-535,359,-539,357,-539,355,-540,353,-540,351,-541,349,-541,347,-542,345,-543,338,-544,328,-545,311,-546,282,-547,236,-547,169,-547,76,-547,-47,-547,-146,-547,-226,-547,-288,-547,-335,-548,-369,-548,-390,-548,-402,-548,-406,-549,-406,-568,-407,-617,-407,-686,-407,-764,-407,-843,-407,-912,-406,-961,-406,-980]],tris:[153,154,0,0,1,2,2,3,4,4,5,6,6,7,8,8,9,10,10,11,12,12,13,14,14,15,16,22,23,24,24,25,26,26,27,28,28,29,30,30,31,32,32,33,34,34,35,36,36,37,38,38,39,40,40,41,42,42,43,44,44,45,46,46,47,48,49,50,51,51,52,53,53,54,55,55,56,57,57,58,59,59,60,61,61,62,63,63,64,65,65,66,67,72,73,74,74,75,76,76,77,78,78,79,80,80,81,82,82,83,84,84,85,86,86,87,88,88,89,90,90,91,92,92,93,94,94,95,96,96,97,98,123,124,125,125,126,127,127,128,129,137,138,139,139,140,141,141,142,143,143,144,145,145,146,147,147,148,149,149,150,151,151,152,153,153,0,2,2,4,6,6,8,10,10,12,14,14,16,17,21,22,24,24,26,28,28,30,32,32,34,36,36,38,40,40,42,44,44,46,48,48,49,51,51,53,55,55,57,59,59,61,63,63,65,67,72,74,76,76,78,80,80,82,84,84,86,88,88,90,92,92,94,96,96,98,99,123,125,127,127,129,130,137,139,141,141,143,145,145,147,149,149,151,153,153,2,6,6,10,14,14,17,18,20,21,24,24,28,32,32,36,40,40,44,48,48,51,55,55,59,63,63,67,68,71,72,76,76,80,84,84,88,92,92,96,99,123,127,130,137,141,145,145,149,153,153,6,14,14,18,19,19,20,24,24,32,40,40,48,55,55,63,68,70,71,76,76,84,92,92,99,100,136,137,145,145,153,14,14,19,24,24,40,55,55,68,69,69,70,76,76,92,100,136,145,14,14,24,55,55,69,76,76,100,101,135,136,14,14,55,76,76,101,102,134,135,14,14,76,102,133,134,14,14,102,103,132,133,14,14,103,104,131,132,14,14,104,105,130,131,14,14,105,106,123,130,14,14,106,107,122,123,14,14,107,108,121,122,14,14,108,109,120,121,14,14,109,110,119,120,14,14,110,111,118,119,14,14,111,112,117,118,14,14,112,113,116,117,14,14,113,114,115,116,14,14,114,115]}];
+  const letter = (L, depth, bev) => {
+    const loops = L.loops.map((l) => { const p = []; for (let i = 0; i < l.length; i += 2) p.push([l[i] / 2000, l[i + 1] / 2000]); return p; });
+    const pts = loops.flat(), N = pts.length, v = [], ix = [];
+    const n2 = (x, y) => { const k = 1 / (sqrt(x * x + y * y) || 1); return [x * k, y * k]; };
+    const nor = loops.flatMap((p) => p.map((b, i) => {
+      const a = p[(i + p.length - 1) % p.length], c = p[(i + 1) % p.length], e1 = n2(b[1] - a[1], a[0] - b[0]), e2 = n2(c[1] - b[1], b[0] - c[0]);
+      return n2(e1[0] + e2[0], e1[1] + e2[1]);
+    }));
+    const zf = depth / 2, zb = -depth / 2;
+    /* eight rings of N vertices: cap, bevel, wall, wall, bevel, cap */
+    const ring = (inset, z, nxy, nz) => pts.forEach((p, i) => { const n = nor[i], k = 1 / sqrt(nxy * nxy + nz * nz); v.push(p[0] - n[0] * inset, p[1] - n[1] * inset, z, n[0] * nxy * k, n[1] * nxy * k, nz * k); });
+    ring(bev, zf, 0, 1); ring(bev, zf, 0.4, 0.92); ring(0, zf - bev, 0.92, 0.4); ring(0, zf - bev, 1, 0);
+    ring(0, zb + bev, 1, 0); ring(0, zb + bev, 0.92, -0.4); ring(bev, zb, 0.4, -0.92); ring(bev, zb, 0, -1);
+    for (let i = 0; i < L.tris.length; i += 3) {
+      let [a, b, c] = [L.tris[i], L.tris[i + 1], L.tris[i + 2]];
+      if ((pts[b][0] - pts[a][0]) * (pts[c][1] - pts[a][1]) - (pts[c][0] - pts[a][0]) * (pts[b][1] - pts[a][1]) < 0) [b, c] = [c, b];
+      ix.push(a, b, c, 7 * N + a, 7 * N + c, 7 * N + b);
+    }
+    let o = 0;
+    loops.forEach((p) => {
+      for (let i = 0; i < p.length; i++) {
+        const a = o + i, b = o + (i + 1) % p.length;
+        [[1, 2], [3, 4], [5, 6]].forEach(([X, Y]) => ix.push(X * N + a, Y * N + b, X * N + b, X * N + a, Y * N + a, Y * N + b));
+      }
+      o += p.length;
+    });
+    return mesh(v, ix);
+  };
+
+  /* ---------- Shaders ---------- */
+  const HEAD = '#version 300 es\nprecision highp float;precision highp sampler2DShadow;\n';
+  const INST = `layout(location=0) in vec3 aPos;layout(location=1) in vec3 aNor;
+layout(location=2) in vec4 i0;layout(location=3) in vec4 i1;layout(location=4) in vec4 i2;layout(location=5) in vec4 i3;layout(location=6) in vec4 i4;layout(location=7) in vec4 i5;
+vec3 rot(vec4 q,vec3 v){return v+2.0*cross(q.xyz,cross(q.xyz,v)+q.w*v);}`;
+  const COMMON = `uniform vec3 uBg,uEye;uniform float uFog;uniform sampler2DShadow uSh;uniform float uShOn;
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float shade(vec4 ls,float r){vec3 p=ls.xyz*0.5+0.5;if(uShOn<0.5||p.z>1.0||p.x<0.0||p.x>1.0||p.y<0.0||p.y>1.0)return 1.0;float s=0.0,t=r/2048.0;
+for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)s+=texture(uSh,vec3(p.xy+vec2(x,y)*t,p.z-0.0016));return s/9.0;}
+vec3 finish(vec3 c,vec3 w){float f=exp(-uFog*distance(uEye,w));return mix(uBg,c,f)+(hash(gl_FragCoord.xy)-0.5)/255.0;}`;
+  const main = program(`${HEAD}${INST}
+uniform mat4 uVP,uLVP;out vec3 vW,vN,vLoc,vScl;out vec4 vCol,vEmi,vMat,vX,vLS;
+void main(){vec3 w=rot(i1,aPos*i2.xyz)+i0.xyz;vW=w;vN=rot(i1,aNor);vLoc=aPos;vScl=i2.xyz;vCol=vec4(i3.rgb,i0.w);vEmi=vec4(i4.rgb,i2.w);vMat=vec4(i3.w,i4.w,i5.x,i5.y);vX=i5;
+vLS=uLVP*vec4(w+vN*0.03,1.0);gl_Position=uVP*vec4(w,1.0);}`,
+  `${HEAD}${COMMON}
+in vec3 vW,vN,vLoc,vScl;in vec4 vCol,vEmi,vMat,vX,vLS;out vec4 o;
+uniform vec3 uL,uSky,uGnd,uRim,uEnvHi,uEnvLo,uBoxA,uBoxB;uniform float uKey,uTime,uScanY,uScanOn,uTrace;
+const vec3 OR=vec3(0.991,0.139,0.023);
+vec3 env(vec3 r,float ro){float up=r.y*0.5+0.5;vec3 c=mix(uEnvLo,uEnvHi,up*up);float w=mix(0.07,0.5,ro);
+c+=uBoxA*smoothstep(1.0-w-0.02,1.0-w*0.25,dot(r,normalize(vec3(-0.45,0.72,0.52))));
+c+=uBoxB*smoothstep(1.0-w*1.3-0.04,1.0-w*0.3,dot(r,normalize(vec3(0.86,0.18,0.48))));
+c+=uBoxA*0.45*smoothstep(0.93-w,0.995,dot(r,normalize(vec3(0.1,0.35,-0.93))));return c;}
+vec3 aces(vec3 x){return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0);}
+void main(){vec3 N=normalize(vN),V=normalize(uEye-vW);float ro=vMat.x,me=vMat.y,kind=vMat.z;vec3 base=vCol.rgb;float a=vCol.a;
+float sh=shade(vLS,2.0),ndl=max(dot(N,uL),0.0),fr=pow(1.0-max(dot(N,V),0.0),5.0);
+vec3 F0=mix(vec3(0.04),base,me),F=F0+(1.0-F0)*fr;
+vec3 c=base*(uKey*ndl*sh+mix(uGnd,uSky,N.y*0.5+0.5))*(1.0-me);
+float gloss=kind>0.5&&kind<1.5?1.6:1.0;
+c+=env(reflect(-V,N),ro)*F*mix(1.0,0.3,ro)*gloss;
+c+=uKey*sh*pow(max(dot(N,normalize(uL+V)),0.0),mix(220.0,14.0,ro))*(0.05+me*0.6)*(1.0-ro)*5.0;
+c+=uRim*fr*0.7+vEmi.rgb;
+if(kind>1.5&&kind<2.5){float u=mix(vX.z,vX.w,vLoc.x+0.5),ph=fract(u*0.22-uTime*0.42);c+=OR*uTrace*(smoothstep(0.0,0.035,ph)*smoothstep(0.14,0.035,ph)*3.0+0.05);}
+if(kind>2.5){vec3 ec=mix(vec3(1.0),OR*2.4,vX.y);
+ if(abs(N.y)>0.5){vec2 q=vLoc.xz+0.5;float row=floor(q.y*26.0),h=hash(vec2(row,vX.w)),len=0.18+h*0.66,ind=0.08+floor(hash(vec2(vX.w,row))*3.0)*0.06;
+  float on=step(ind,q.x)*step(q.x,len)*step(abs(fract(q.y*26.0)-0.5),0.2)*step(0.14,h);c+=ec*on*0.22*vX.z;a=max(a,on*0.5*vX.z);}
+ float sc=uScanOn*exp(-pow((vW.y-uScanY)*7.0,2.0));c+=OR*sc*2.5;a=max(a,sc*0.6);}
+if(vEmi.a>0.0){vec3 d=(0.5-abs(vLoc))*vScl;float e=d.x+d.y+d.z-min(d.x,min(d.y,d.z))-max(d.x,max(d.y,d.z));float k=(1.0-smoothstep(0.011,0.011+fwidth(e)*1.5,e))*vEmi.a;
+ c+=mix(vec3(1.0),OR*2.4,vX.y)*k;a=max(a,k);}
+c=pow(aces(c),vec3(0.4545));o=vec4(finish(c,vW),a);}`);
+  const depth = program(`${HEAD}${INST}
+uniform mat4 uLVP;void main(){gl_Position=uLVP*vec4(rot(i1,aPos*i2.xyz)+i0.xyz,1.0);}`, `${HEAD}out vec4 o;void main(){o=vec4(1.0);}`);
+  const floor = program(`${HEAD}layout(location=0) in vec2 aQ;uniform mat4 uVP,uLVP;uniform vec3 uC;out vec3 vW;out vec4 vLS;
+void main(){vW=vec3(uC.x+aQ.x*70.0,uC.y,uC.z+aQ.y*70.0);vLS=uLVP*vec4(vW,1.0);gl_Position=uVP*vec4(vW,1.0);}`,
+  `${HEAD}${COMMON}
+in vec3 vW;in vec4 vLS;out vec4 o;uniform vec3 uC,uPool;uniform float uGrid,uShK,uSoft,uRing,uRingA,uBlob;
+float soft(vec4 ls){vec3 p=ls.xyz*0.5+0.5;if(uShOn<0.5||p.z>1.0||p.x<0.0||p.x>1.0||p.y<0.0||p.y>1.0)return 1.0;float s=0.0,t=uSoft/2048.0;
+for(int x=-2;x<=2;x++)for(int y=-2;y<=2;y++)s+=texture(uSh,vec3(p.xy+vec2(x,y)*t,p.z-0.0016));return s/25.0;}
+void main(){float r=length(vW.xz-uC.xz),sh=1.0-soft(vLS);vec3 c=uBg;
+vec2 g=vW.xz,fw=fwidth(g),l=abs(fract(g-0.5)-0.5)/fw;float line=1.0-min(min(l.x,l.y),1.0);
+c+=vec3(line*0.085*uGrid*exp(-r*r/150.0));c+=uPool*exp(-r*r/20.0);
+c+=vec3(0.991,0.139,0.023)*uRingA*smoothstep(0.22,0.0,abs(r-uRing))*1.4;
+c*=1.0-sh*uShK*exp(-r*r/90.0);vec2 e=(vW.xz-uC.xz)/vec2(2.0,0.62);c*=1.0-uBlob*exp(-dot(e,e));o=vec4(finish(c,vW),1.0);}`);
+  const glow = program(`${HEAD}layout(location=0) in vec2 aQ;layout(location=1) in vec4 s0;layout(location=2) in vec4 s1;layout(location=3) in vec4 s2;
+uniform mat4 uVP;uniform vec3 uR,uU;out vec2 vUV;out vec4 vC;out float vT;
+void main(){vec2 z=vec2(s0.w,s0.w*s2.y);vec3 w=s2.w<0.5?s0.xyz+uR*aQ.x*z.x+uU*aQ.y*z.y:s2.w<1.5?s0.xyz+vec3(aQ.x*z.x,0.0,aQ.y*z.y):s0.xyz+uR*aQ.x*z.x+vec3(0.0,aQ.y*z.y,0.0);
+vUV=aQ;vC=s1;vT=s2.x;gl_Position=uVP*vec4(w,1.0);}`,
+  `${HEAD}in vec2 vUV;in vec4 vC;in float vT;out vec4 o;
+void main(){float d=length(vUV),a;
+if(vT<0.5)a=pow(max(1.0-d,0.0),2.4);
+else if(vT<1.5)a=smoothstep(0.07,0.0,abs(d-0.9));
+else a=pow(max(1.0-abs(vUV.x),0.0),1.6)*smoothstep(1.0,0.0,abs(vUV.y));
+o=vec4(vC.rgb*vC.a*a,1.0);}`);
+
+  /* ---------- Buffers ---------- */
+  const quad = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]), gl.STATIC_DRAW);
+  const floorVao = gl.createVertexArray();
+  gl.bindVertexArray(floorVao); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const SMAX = 420, sprData = new Float32Array(SMAX * 12), sprBuf = gl.createBuffer(), sprVao = gl.createVertexArray();
+  gl.bindVertexArray(sprVao); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.bindBuffer(gl.ARRAY_BUFFER, sprBuf); gl.bufferData(gl.ARRAY_BUFFER, sprData.byteLength, gl.DYNAMIC_DRAW);
+  for (let k = 0; k < 3; k++) { gl.enableVertexAttribArray(1 + k); gl.vertexAttribPointer(1 + k, 4, gl.FLOAT, false, 48, k * 16); gl.vertexAttribDivisor(1 + k, 1); }
+  gl.bindVertexArray(null);
+  let sprN = 0;
+  /* type 0 soft dot, 1 ring, 2 beam; mode 0 faces the camera, 1 lies flat, 2 stands upright */
+  const spr = (p, size, c, a, type = 0, mode = 0, tall = 1) => {
+    if (sprN >= SMAX || a <= 0.002) return;
+    const i = sprN++ * 12;
+    sprData[i] = p[0]; sprData[i + 1] = p[1]; sprData[i + 2] = p[2]; sprData[i + 3] = size;
+    sprData[i + 4] = c[0]; sprData[i + 5] = c[1]; sprData[i + 6] = c[2]; sprData[i + 7] = a;
+    sprData[i + 8] = type; sprData[i + 9] = tall; sprData[i + 10] = 0; sprData[i + 11] = mode;
+  };
+  const solid = batch(cube, 640), glass = batch(cube, 48);
+  const DEPTH = 0.2, letP = batch(letter(MARK[0], DEPTH, 0.012), 1), letJ = batch(letter(MARK[1], DEPTH, 0.012), 1);
+  const SH = 2048, shTex = gl.createTexture(), shFbo = gl.createFramebuffer();
+  gl.bindTexture(gl.TEXTURE_2D, shTex);
+  gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SH, SH);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, shFbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shTex, 0);
+  gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+  /* ---------- The set: a board, two stacks of kernel layers, one fix ---------- */
+  const TOP = 0.16, LOGO = [0, 12, 0], LOGO_FLOOR = 10.12;
+  /* [x, y, z, sx, sy, sz, colour, roughness, metal, order] — order staggers the drop onto the board */
+  const PARTS = [
+    [0, TOP + 0.09, 0, 1.5, 0.18, 1.5, CHIP, 0.5, 0.2, 0], [0, TOP + 0.2, 0, 1.22, 0.05, 1.22, LID, 0.3, 0.9, 1],
+    [1.78, TOP + 0.06, -0.52, 0.95, 0.12, 0.56, CHIP, 0.5, 0.1, 2], [1.78, TOP + 0.06, 0.28, 0.95, 0.12, 0.56, CHIP, 0.5, 0.1, 3],
+    [-1.72, TOP + 0.05, -0.95, 0.72, 0.1, 0.5, CHIP, 0.5, 0.1, 4], [-1.55, TOP + 0.05, 0.92, 0.52, 0.1, 0.52, CHIP, 0.5, 0.1, 5],
+    [-3.08, TOP + 0.26, -1.5, 0.96, 0.52, 0.86, STEEL, 0.38, 0.5, 6], [-3.14, TOP + 0.17, -0.42, 0.78, 0.34, 0.62, STEEL, 0.38, 0.5, 7], [-3.14, TOP + 0.17, 0.4, 0.78, 0.34, 0.62, STEEL, 0.38, 0.5, 8],
+    [1.3, TOP + 0.06, 2.02, 2.7, 0.12, 0.28, RAIL, 0.6, 0, 9], [3.0, TOP + 0.035, -1.55, 0.74, 0.07, 0.95, STEEL, 0.35, 1, 10],
+    [0.92, TOP + 0.06, 1.28, 0.42, 0.12, 0.17, STEEL, 0.3, 1, 11], [-0.4, TOP + 0.05, -1.75, 0.6, 0.1, 0.36, CHIP, 0.5, 0.1, 12],
+  ];
+  for (let i = 0; i < 3; i++) PARTS.push([-2.3 + i * 0.44, TOP + 0.1, 1.72, 0.32, 0.2, 0.32, COIL, 0.6, 0.2, 13 + i]);
+  for (let i = 0; i < 26; i++) PARTS.push([0.02 + i * 0.1, TOP + 0.2, 1.96 + (i % 2) * 0.12, 0.034, 0.3, 0.034, GOLD, 0.3, 1, 16]);
+  for (let i = 0; i < 4; i++) PARTS.push([(i % 2 ? 1 : -1) * 3.3, TOP + 0.007, (i < 2 ? 1 : -1) * 2.0, 0.34, 0.014, 0.34, GOLD, 0.35, 1, 17]);
+  for (let i = 0; i < 34; i++) {            // passives in loose rows
+    const x = -2.6 + rnd() * 5.6, z = -1.9 + rnd() * 3.6, tall = rnd() < 0.5;
+    if (abs(x) < 1.0 && abs(z) < 1.0) continue;
+    if (x > 1.2 && x < 2.4 && z > -0.9 && z < 0.7) continue;
+    PARTS.push([x, TOP + 0.035, z, tall ? 0.07 : 0.13, 0.07, tall ? 0.13 : 0.07, rnd() < 0.6 ? TAN : CAP, 0.6, 0, 18 + (i % 6)]);
+  }
+  /* copper: right-angle runs leaving the SoC, each ending in a via */
+  const TRACES = [], VIAS = [];
+  for (let i = 0; i < 46; i++) {
+    const side = i % 4, k = ((i >> 2) - 5.5) * 0.115;
+    let x = side === 0 ? 0.75 : side === 1 ? -0.75 : k, z = side === 2 ? 0.75 : side === 3 ? -0.75 : k, dx = side === 0 ? 1 : side === 1 ? -1 : 0, dz = side === 2 ? 1 : side === 3 ? -1 : 0, u = i * 7.3;
+    for (let j = 0; j < 3; j++) {
+      const len = (j === 0 ? 0.25 + abs(k) * 1.6 : 0.3 + rnd() * 1.1), nx = max(-3.4, min(3.4, x + dx * len)), nz = max(-2.1, min(2.1, z + dz * len)), l = abs(nx - x) + abs(nz - z);
+      if (l > 0.05) TRACES.push({ p: [(x + nx) / 2, TOP + 0.004, (z + nz) / 2], q: dx ? Q0 : QY90, l, u0: dx + dz > 0 ? u : u + l, u1: dx + dz > 0 ? u + l : u });
+      u += l; x = nx; z = nz;
+      const turn = (rnd() < 0.5 ? 1 : -1) * ((i + j) % 2 ? 1 : -1);
+      [dx, dz] = dx ? [0, k >= 0 ? 1 : -1] : [side < 2 ? (side === 0 ? 1 : -1) : turn, 0];
+    }
+    VIAS.push([x, TOP + 0.006, z]);
+  }
+  const VEND = [0, 0, 0], UPST = [-4.6, 0, -0.6], GATE = [-2.3, 2.32, 0.38];
+  const vy = (k) => 1.18 + k * 0.36, uy = (k) => 0.92 + k * 0.36;
+  const VT = 2, UT = 7, CELL = 0.24;                       // the layer the fix lands on, the layer it comes from
+  /* six cells per shape: what the upstream layer expects, and what the vendor layer can take */
+  const SHAPE_U = [[0, 0], [1, 0], [2, 0], [0, 1], [0, 2], [1, 2]], SHAPE_V = [[0, 0], [1, 0], [1, 1], [2, 1], [2, 2], [1, 2]];
+  const cell = (c) => [(c[0] - 1) * CELL, 0, (c[1] - 1) * CELL];
+  const outline = (shape) => {                             // the footprint drawn on a layer: one thin bar per open side
+    const has = (x, z) => shape.some((c) => c[0] === x && c[1] === z), bars = [];
+    shape.forEach(([x, z]) => {
+      const p = cell([x, z]);
+      if (!has(x + 1, z)) bars.push([p[0] + CELL / 2, p[2], 0]); if (!has(x - 1, z)) bars.push([p[0] - CELL / 2, p[2], 0]);
+      if (!has(x, z + 1)) bars.push([p[0], p[2] + CELL / 2, 1]); if (!has(x, z - 1)) bars.push([p[0], p[2] - CELL / 2, 1]);
+    });
+    return bars;
+  };
+  const OUT_U = outline(SHAPE_U), OUT_V = outline(SHAPE_V);
+  const DUST = Array.from({ length: 150 }, () => [-13 + rnd() * 26, -1 + rnd() * 30, -12 + rnd() * 17, 0.02 + rnd() * 0.05, rnd()]);
+
+  /* ---------- Camera: keys on the scroll axis (target, distance, yaw, pitch, where the target sits on screen) ---------- */
+  const KEYS = [
+    [0.00, 0, 12.0, 0, 10.4, 0.16, 0.03, 0.46, -0.06], [0.85, 0, 12.2, 0, 8.4, -0.3, 0.08, 0.4, -0.04],
+    [1.70, 0, 0.9, 0, 12.6, 0.62, 0.44, 0.16, 0.34], [2.45, -0.3, 1.0, 0, 13.0, 0.36, 0.38, 0.16, 0.34],
+    [3.05, -2.3, 2.0, -0.2, 13.6, 0.14, 0.25, 0.44, 0.0], [3.85, -0.1, 1.95, 0, 8.2, 0.52, 0.25, 0.4, 0.0],
+    [4.50, -2.25, 2.3, 0.35, 7.0, 0.12, 0.15, 0.38, 0.0], [5.08, -0.2, 1.95, 0, 7.6, 0.42, 0.22, 0.38, 0.0],
+    [5.70, 0, 1.75, 0, 9.2, 0.72, 0.09, 0.36, 0.0], [6.45, -0.6, 1.3, 0, 16.5, 0.24, 0.52, 0.34, 0.0],
+  ];
+  const rig = (s) => {
+    let i = 0;
+    while (i < KEYS.length - 2 && s > KEYS[i + 1][0]) i++;
+    const a = KEYS[i], b = KEYS[i + 1], t = ss(seg(s, a[0], b[0]));
+    return a.map((v, k) => mix(v, b[k], t));
+  };
+
+  /* ---------- Labels pinned to things in the scene, captions, chapter rail ---------- */
+  const tagBox = $('.hm-film__tags'), caps = $$('.hm-cap').map((el) => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
+  const TAGS = [
+    ['upstream Linux', () => add(UPST, [0, uy(7) + 0.75, 0]), 2.75, 6.3], ['vendor kernel · NXP lf-5.15.y', () => add(VEND, [0, vy(4) + 0.6, 0]), 2.6, 6.3],
+    ['CVE-2026-68467', () => add(fix.p, [0, 0.12, 0]), 3.15, 5.05, 1], ['Portwright', () => add(GATE, [0, 1.15, 0]), 4.2, 5.05], ['QEMU', () => add(VEND, [1.5, vy(0) - 0.2, 1.0]), 5.72, 6.3],
+  ].map(([text, at, a, b, side]) => { const el = document.createElement('span'); el.className = `hm-film__tag${side ? ' hm-film__tag--side' : ''}`; el.textContent = text; tagBox.append(el); return { el, at, a, b, side }; });
+  const rail = $$('.hm-film__rail i'), hint = $('.hm-film__hint'), stamp = $('.hm-cap__stamp'), skip = $('.hm-film__skip');
+
+  /* ---------- State ---------- */
+  let W = 1, H = 1, dpr = 1, top0 = 0, quality = 1, shadows = true, s = 0, sd = -1, t0 = 0, running = false, raf = 0, last = 0, frames = 0, probe = 0, slow = 0;
+  const ptr = { x: 0, y: 0, sx: 0, sy: 0 }, fix = { p: [0, 0, 0] };
+  const fit = () => {
+    W = view.clientWidth; H = view.clientHeight;
+    dpr = min(window.devicePixelRatio || 1, W < 820 ? 1.5 : 1.75) * quality;
+    canvas.width = max(2, round(W * dpr)); canvas.height = max(2, round(H * dpr));
+    top0 = root.getBoundingClientRect().top + window.scrollY;
+  };
+  const goTo = (at, smooth) => window.scrollTo({ top: top0 + at * H, behavior: smooth ? 'smooth' : 'auto' });
+
+  /* ---------- One frame ---------- */
+  const frame = (now) => { try { draw(now); } catch (e) { console.warn('[film]', e); stop(); } };
+  const draw = (now) => {
+    raf = 0;
+    if (dead || !running) return;
+    const dt = min(0.05, (now - last) / 1000 || 0.016), t = (now - t0) / 1000;
+    last = now;
+    s = (window.scrollY - top0) / H;
+    sd = sd < 0 ? s : sd + (s - sd) * (1 - exp(-dt * 9));
+    ptr.sx += (ptr.x - ptr.sx) * (1 - exp(-dt * 5)); ptr.sy += (ptr.y - ptr.sy) * (1 - exp(-dt * 5));
+    const S = sd, asp = W / H, tall = asp < 0.9, dk = ss(seg(S, 0.82, 1.14));
+    const bg = mix3(PAPER, NIGHT, dk);
+    view.style.setProperty('--film-bg', `rgb(${bg.map((c) => round(c * 255)).join(',')})`);
+    view.classList.toggle('is-dark', dk > 0.5);
+
+    /* camera */
+    const k = rig(S), far = tall ? mix(1, min(2.0, 1.02 / asp), 0.82) : 1;
+    const tg = [k[1], k[2], k[3]], d = k[4] * far, yaw = k[5] + ptr.sx * 0.05 * dk, pit = k[6] - ptr.sy * 0.03 * dk;
+    const eye = add(tg, [d * sin(yaw) * cos(pit), d * sin(pit), d * cos(yaw) * cos(pit)]);
+    const P = perspective((tall ? 40 : 32) * PI / 180, asp, 0.5, 120);
+    P[8] = -(tall ? 0 : k[7]); P[9] = -(tall ? mix(-0.42, 0.34, seg(S, 0.9, 1.7)) : k[8]);
+    const Vw = lookAt(eye, tg, [0, 1, 0]), VP = mul4(P, Vw);
+    const camR = [Vw[0], Vw[4], Vw[8]], camU = [Vw[1], Vw[5], Vw[9]];
+    const Ld = norm([-0.5, 0.78, 0.42]), LVP = mul4(ortho(11.5, 1, 90), lookAt(add(tg, mulS(Ld, 42)), tg, [0, 1, 0]));
+
+    solid.n = glass.n = letP.n = letJ.n = sprN = 0;
+
+    /* ----- the mark: assembles on load, leans toward the pointer, leaves as the camera dives ----- */
+    if (S < 1.7) {
+      const inP = out3(seg(t, 0.15, 1.35)), inJ = back(seg(t, 0.4, 1.5)), away = ss(seg(S, 0.12, 1.35));
+      const gq = qMul(qAxis(0, 1, 0, sin(t * 0.5) * 0.16 + ptr.sx * 0.42 + away * 0.9), qAxis(1, 0, 0, -ptr.sy * 0.22 + sin(t * 0.37) * 0.04));
+      const sc = 3.0, bob = sin(t * 0.9) * 0.05;
+      const pP = add(LOGO, qRot(gq, [mix(-2.4, 0, inP) - away * 2.6, bob + away * 1.6, -0.12 - away * 3.5]));
+      const pJ = add(LOGO, qRot(gq, [away * 2.8, mix(3.4, 0, inJ) + sin(t * 0.9 + 1) * 0.07 + away * 3.2, 0.12 + away * 2.4]));
+      letP.put(pP, qMul(gq, qAxis(0, 1, 0, mix(-1.5, 0, inP) - away * 1.3)), mulS([1, 1, 1], sc * inP * (1 - seg(S, 1.02, 1.32))), INK, { r: 0.24, k: 1 });
+      letJ.put(pJ, qMul(gq, qMul(qAxis(0, 0, 1, mix(0.7, 0, inJ)), qAxis(1, 0, 0, away * 2.2))), mulS([1, 1, 1], sc * min(1, inJ * 1.2) * (1 - seg(S, 1.02, 1.32))), ORANGE, { r: 0.32, k: 1, e: mulS(ORANGE, 0.06) });
+    }
+
+    /* ----- the board: parts drop into place as it comes into view ----- */
+    if (S > 0.9) {
+      const rise = out3(seg(S, 1.0, 1.5));
+      solid.put([0, 0.08 - (1 - rise) * 1.4, 0], Q0, [7.2, 0.16, 4.6], PCB, { r: 0.5, m: 0.1, ed: 0.1 * dk });
+      PARTS.forEach((p) => {
+        const on = back(seg(S, 1.3 + p[9] * 0.02, 1.64 + p[9] * 0.02));
+        if (on <= 0) return;
+        solid.put([p[0], p[1] + (1 - on) * 1.1 - (1 - rise) * 1.4, p[2]], Q0, [p[3] * min(1, on), p[4] * min(1, on), p[5] * min(1, on)], p[6], { r: p[7], m: p[8] });
+      });
+      const cu = seg(S, 1.55, 1.95);
+      if (cu > 0) {
+        TRACES.forEach((tr) => solid.put(tr.p, tr.q, [tr.l, 0.008, 0.026], COPPER, { r: 0.4, m: 0.8, k: 2, x: tr.u0, y: tr.u1 }));
+        VIAS.forEach((v) => solid.put(v, Q0, [0.07, 0.012, 0.07], GOLD, { r: 0.3, m: 1 }));
+      }
+      for (let i = 0; i < 3; i++) { const on = (sin(t * 2.2 + i * 2.1) > 0.2 ? 1 : 0.15) * cu; solid.put([2.95, TOP + 0.03, 0.9 + i * 0.24], Q0, [0.09, 0.05, 0.13], LED, { e: mulS(ORANGE, on * 1.6) }); }
+    }
+
+    /* ----- kernel layers: the vendor stack over the SoC, upstream beside it and still growing ----- */
+    const build = seg(S, 5.22, 5.52), same = seg(S, 5.5, 5.78), boot = seg(S, 5.76, 5.98), done = ss(boot);
+    const vIn = seg(S, 2.42, 2.9), uIn = seg(S, 2.55, 3.0), seat = seg(S, 5.0, 5.12);
+    const scanY = mix(vy(0) - 0.4, vy(4) + 0.4, build);
+    if (vIn > 0) for (let i = 0; i < 5; i++) {
+      const on = out3(seg(vIn, i * 0.13, i * 0.13 + 0.45)), lit = max(seg(build, i / 5, i / 5 + 0.25), 0) * 0.9 + (i === VT ? out3(seat) * 0.5 : 0);
+      glass.put(add(VEND, [0, vy(i) - (1 - on) * 0.5 - done * (i - 2) * 0.1 + sin(t * 0.8 + i) * 0.012, 0]), Q0, [2.1, 0.07, 2.1], WHITE,
+        { a: 0.09 * on, ed: on * (0.55 + lit * 0.6), eh: sat(lit + done), r: 0.2, k: 3, x: on * (0.7 + lit), y: i + 3 });
+    }
+    if (uIn > 0) for (let i = 0; i < 8; i++) {
+      const fresh = i > 4, on = fresh ? back(seg(S, 2.88 + (i - 5) * 0.1, 3.08 + (i - 5) * 0.1)) : out3(seg(uIn, i * 0.1, i * 0.1 + 0.45));
+      if (on <= 0) continue;
+      glass.put(add(UPST, [0, uy(i) + (fresh ? (1 - on) * 1.5 : -(1 - on) * 0.5) + sin(t * 0.7 + i * 1.7) * 0.012, 0]), Q0, [2.1, 0.07, 2.1], WHITE,
+        { a: 0.09 * min(1, on), ed: min(1, on) * (fresh ? 0.95 : 0.5), eh: i === UT ? 0.25 + same * 0.75 : 0, r: 0.2, k: 3, x: min(1, on) * (fresh ? 1.1 : 0.6), y: i + 11 });
+    }
+    if (vIn > 0.2) spr([0, 0.78, 0], 0.62, HOT, 0.14 * vIn * dk, 2, 2, 1.1);
+
+    /* ----- the fix: six cells that fit upstream, bounce off the vendor layer, are re-cut, then seat ----- */
+    const born = back(seg(S, 3.06, 3.24)), fly1 = ss(seg(S, 3.34, 3.74)), drop1 = seg(S, 3.74, 3.86), kick = seg(S, 3.86, 4.12), toGate = ss(seg(S, 4.16, 4.42)),
+      morph = seg(S, 4.42, 4.82), fly2 = ss(seg(S, 4.82, 5.0)), gateOn = out3(seg(S, 4.06, 4.3)) * (1 - seg(S, 4.98, 5.16));
+    const uTop = add(UPST, [0, uy(UT) + 0.035 + CELL / 2 - 0.02, 0]), vTop = add(VEND, [0, vy(VT) + 0.035 + CELL / 2 - 0.02, 0]);
+    const hover = add(vTop, [0, 0.5, 0]), wait = add(vTop, [-1.0, 0.95, 0.5]);
+    let fp = uTop, shake = 0, cold = 0;
+    if (fly1 > 0) fp = add(mix3(uTop, hover, fly1), [0, sin(fly1 * PI) * 1.5, sin(fly1 * PI) * 0.6]);
+    if (drop1 > 0) { fp = mix3(hover, add(vTop, [0, 0.13, 0]), ss(drop1)); }
+    if (kick > 0) { shake = sin(kick * 60) * 0.07 * (1 - kick) * (kick < 0.5 ? 1 : 0.4); cold = 1; fp = mix3(add(vTop, [0, 0.13, 0]), wait, out3(seg(kick, 0.12, 1))); fp[0] += shake; }
+    if (toGate > 0) fp = mix3(wait, GATE, toGate);
+    if (fly2 > 0) fp = add(mix3(GATE, hover, fly2), [0, sin(fly2 * PI) * 0.5, 0]);
+    if (seat > 0) fp = mix3(hover, vTop, out3(seat));
+    cold *= 1 - seg(S, 4.3, 4.5);
+    fix.p = fp;
+    if (born > 0 && uIn > 0) {
+      const hot = sin(sat(morph) * PI), tumble = kick > 0 && toGate < 1 ? (1 - toGate) * out3(kick) : 0;
+      const cq = qMul(qAxis(0, 1, 0, tumble * 0.7), qAxis(1, 0, 0.3, tumble * 0.5));
+      const col = mix3(ORANGE, ASH, cold * 0.85), em = mix3(mulS(ORANGE, 0.55 + done * 0.5), [0.02, 0.02, 0.02], cold);
+      for (let i = 0; i < 6; i++) {
+        const a = cell(SHAPE_U[i]), b = cell(SHAPE_V[i]), m = ss(seg(morph, 0.25 + i * 0.03, 0.8 + i * 0.03));
+        let lp = mix3(a, b, m);
+        const burst = hot * 1.25, dir = norm([lp[0] + 0.01 * (i - 2.5), 0.4 * ((i % 3) - 1), lp[2] + 0.02]);
+        lp = add(lp, mulS(dir, burst * 0.42));
+        const q = qMul(cq, qMul(qAxis(0.3, 1, 0.2, m * PI * 2 * (i % 2 ? 1 : -1)), qAxis(1, 0, 0, hot * (i - 2.5) * 0.5)));
+        solid.put(add(fp, qRot(cq, lp)), q, mulS([1, 1, 1], (CELL - 0.035) * min(1, born)), mix3(col, WHITE, hot * 0.4), { r: 0.3, e: add(em, mulS([1, 0.6, 0.32], hot * 0.9)), ed: 0.35 });
+      }
+      spr(fp, 1.1 + hot * 0.8, HOT, (0.32 * (1 - cold) + hot * 0.3) * min(1, born));
+      if (drop1 > 0.9 && kick < 0.35) spr(add(vTop, [0, 0.05, 0]), 1.6, WHITE, (1 - kick / 0.35) * 0.55);
+      if (seat > 0.6) spr(vTop, 1.2 + seat * 1.6, HOT, (1 - seg(S, 5.1, 5.3)) * 0.6);
+    }
+    /* footprints on the two layers */
+    const foot = (base, bars, hot, hue) => bars.forEach((b) => solid.put(add(base, [b[0], 0.04, b[1]]), Q0, b[2] ? [CELL + 0.02, 0.012, 0.02] : [0.02, 0.012, CELL + 0.02], WHITE,
+      { e: mix3(mulS(WHITE, 0.25 + hot), mulS(ORANGE, 1.2 + hot), hue), a: 1, r: 0.4 }));
+    if (S > 3.0 && uIn > 0) foot(add(UPST, [0, uy(UT), 0]), OUT_U, fly1 > 0 ? 0 : 0.2, same);
+    if (vIn > 0.6) foot(add(VEND, [0, vy(VT), 0]), OUT_V, kick > 0 && kick < 0.4 ? 1.8 * (1 - kick / 0.4) : 0, out3(seat));
+
+    /* ----- Portwright: three frames turning inside each other, spinning up while the fix is re-cut ----- */
+    if (gateOn > 0.01) {
+      const spin = t * 0.5 + ss(seg(S, 4.38, 4.86)) * 9;
+      [[1.75, [0, 1, 0], 1], [1.4, [1, 0, 0], -1.3], [1.05, [0, 0, 1], 1.7]].forEach(([size, ax, sp], n) => {
+        const q = qMul(qAxis(ax[0], ax[1], ax[2], spin * sp), qAxis(0.2, 0.1, 1, n * 0.5)), z = size * gateOn, th = 0.04;
+        [[0, z / 2, z, th], [0, -z / 2, z, th], [z / 2, 0, th, z], [-z / 2, 0, th, z]].forEach(([x, y, w, h]) =>
+          solid.put(add(GATE, qRot(q, [x, y, 0])), q, [w + th, h + (h === th ? 0 : th), th], ORANGE, { e: mulS(ORANGE, 0.7 + sin(sat(morph) * PI) * 0.5), r: 0.3 }));
+      });
+      spr(GATE, 2.3, HOT, 0.12 * gateOn + sin(sat(morph) * PI) * 0.2);
+    }
+
+    /* ----- checks: the build sweeps up the stack, the two fixes are compared, the kernel boots ----- */
+    if (same > 0 && same < 1 || (same >= 1 && boot < 1)) {
+      const A = add(UPST, [0, uy(UT) + 0.2, 0]), B = add(VEND, [0, vy(VT) + 0.2, 0]), vis = sin(seg(S, 5.5, 5.86) * PI);
+      for (let i = 0; i <= 22; i++) { const u = i / 22, p = add(mix3(A, B, u), [0, sin(u * PI) * 1.5, 0]); spr(p, 0.1 + 0.16 * exp(-((u - same) ** 2) * 60), mix3(WHITE, ORANGE, 0.5), vis * (0.35 + exp(-((u - same) ** 2) * 60))); }
+    }
+    if (done > 0) spr(add(VEND, [0, vy(2), 0]), 3.4 + done * 1.5, HOT, 0.22 * done * (0.8 + sin(t * 2) * 0.1));
+    if (uIn > 0) spr(add(UPST, [0, 0.03, 0]), 2.3, WHITE, 0.06 * uIn, 0, 1);
+
+    /* ----- dust, and streaks while the camera falls ----- */
+    const fall = sin(seg(S, 0.86, 1.6) * PI) * 0.5 + min(0.5, abs(s - sd)) * (S > 0.7 && S < 2 ? 1 : 0);
+    if (dk > 0.02) DUST.forEach((p) => {
+      const y = ((p[1] + t * 0.12 * (0.4 + p[4])) % 30) - 1;
+      spr([p[0] + sin(t * 0.3 + p[4] * 9) * 0.3, y, p[2]], p[3] * (1 + fall * 2), WHITE, (0.12 + p[4] * 0.28) * dk, fall > 0.02 ? 2 : 0, fall > 0.02 ? 2 : 0, 1 + fall * 60);
+    });
+
+    /* ----- draw: shadow map, then floors, solids, glass, light ----- */
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.enable(gl.CULL_FACE); gl.disable(gl.BLEND); gl.depthMask(true);
+    solid.flush(); glass.flush(); letP.flush(); letJ.flush();
+    if (shadows) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, shFbo); gl.viewport(0, 0, SH, SH); gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(depth.p); gl.uniformMatrix4fv(depth.u('uLVP'), false, LVP);
+      gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(2, 4);
+      solid.draw(); letP.draw(); letJ.draw();
+      gl.disable(gl.POLYGON_OFFSET_FILL); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shTex);
+    const shared = (pr) => {
+      gl.useProgram(pr.p); gl.uniformMatrix4fv(pr.u('uVP'), false, VP); gl.uniformMatrix4fv(pr.u('uLVP'), false, LVP);
+      gl.uniform3fv(pr.u('uBg'), bg); gl.uniform3fv(pr.u('uEye'), eye); gl.uniform1f(pr.u('uFog'), mix(0, 0.021, dk)); gl.uniform1i(pr.u('uSh'), 0); gl.uniform1f(pr.u('uShOn'), shadows ? 1 : 0);
+    };
+    shared(floor); gl.bindVertexArray(floorVao);
+    const ring = seg(S, 5.84, 6.3);
+    [[LOGO[0], LOGO_FLOOR, LOGO[2], 0, 0.2 * (1 - dk), 6, [0, 0, 0], 0, 0.2 * (1 - seg(S, 0.1, 0.7))], [0, 0, 0, dk, 0.8, 2.5, mulS(ORANGE, 0.03 * dk * (1 + done * 2)), (1 - ring) * (ring > 0 ? 1 : 0), 0]].forEach((f, i) => {
+      if (i === 0 ? S > 0.98 : S < 0.6) return;
+      gl.uniform3f(floor.u('uC'), f[0], f[1], f[2]); gl.uniform1f(floor.u('uGrid'), f[3]); gl.uniform1f(floor.u('uShK'), f[4]); gl.uniform1f(floor.u('uSoft'), f[5]);
+      gl.uniform3fv(floor.u('uPool'), f[6]); gl.uniform1f(floor.u('uRing'), ring * 9); gl.uniform1f(floor.u('uRingA'), f[7]); gl.uniform1f(floor.u('uBlob'), f[8]);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    });
+    shared(main);
+    gl.uniform3fv(main.u('uL'), Ld); gl.uniform1f(main.u('uKey'), mix(1.55, 2.3, dk)); gl.uniform1f(main.u('uTime'), t);
+    gl.uniform3fv(main.u('uSky'), mix3([0.3, 0.3, 0.31], [0.03, 0.034, 0.042], dk)); gl.uniform3fv(main.u('uGnd'), mix3([0.2, 0.2, 0.2], [0.01, 0.01, 0.012], dk));
+    gl.uniform3fv(main.u('uEnvHi'), mix3([0.7, 0.7, 0.7], [0.1, 0.11, 0.13], dk)); gl.uniform3fv(main.u('uEnvLo'), mix3([0.15, 0.15, 0.15], [0, 0, 0], dk));
+    gl.uniform3fv(main.u('uBoxA'), mix3([2.6, 2.6, 2.6], [1.5, 1.5, 1.6], dk)); gl.uniform3fv(main.u('uBoxB'), mix3([1.2, 1.2, 1.2], [1.5, 0.5, 0.16], dk));
+    gl.uniform3fv(main.u('uRim'), mix3([0, 0, 0], [0.42, 0.15, 0.05], dk));
+    gl.uniform1f(main.u('uScanY'), scanY); gl.uniform1f(main.u('uScanOn'), build > 0 && build < 1 ? 1 : 0); gl.uniform1f(main.u('uTrace'), seg(S, 1.6, 2.05) * (0.55 + done * 1.2));
+    solid.draw(); letP.draw(); letJ.draw();
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.disable(gl.CULL_FACE);
+    glass.draw();
+    gl.blendFunc(gl.ONE, gl.ONE);
+    gl.useProgram(glow.p); gl.uniformMatrix4fv(glow.u('uVP'), false, VP); gl.uniform3fv(glow.u('uR'), camR); gl.uniform3fv(glow.u('uU'), camU);
+    gl.bindBuffer(gl.ARRAY_BUFFER, sprBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, sprData, 0, sprN * 12);
+    gl.bindVertexArray(sprVao); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, sprN);
+    gl.bindVertexArray(null); gl.depthMask(true); gl.disable(gl.BLEND);
+
+    /* ----- HTML on top: pinned labels, captions, rail ----- */
+    TAGS.forEach((g) => {
+      const o = sat((S - g.a) / 0.1) * sat((g.b - S) / 0.1);
+      if (o <= 0) { if (g.on) { g.el.style.opacity = 0; g.on = false; } return; }
+      const p = g.at(), cw = VP[3] * p[0] + VP[7] * p[1] + VP[11] * p[2] + VP[15];
+      const x = (VP[0] * p[0] + VP[4] * p[1] + VP[8] * p[2] + VP[12]) / cw, y = (VP[1] * p[0] + VP[5] * p[1] + VP[9] * p[2] + VP[13]) / cw;
+      const px = (x * 0.5 + 0.5) * W, py = (0.5 - y * 0.5) * H;
+      g.on = true; g.el.style.opacity = cw > 0 ? (o * sat((W - px - 70) / 50) * sat((px - 50) / 50) * sat((py - 96) / 30)).toFixed(3) : 0;
+      g.el.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(${g.side ? '26px,-50%' : '-50%,-100%'})`;
+    });
+    let chapter = -1;
+    caps.forEach((c, i) => {
+      const o = sat((S - c.a) / 0.14) * sat((c.b - S) / 0.14), on = o > 0.5;
+      c.el.style.opacity = o.toFixed(3); c.el.style.visibility = o > 0.01 ? 'visible' : 'hidden';
+      c.el.style.setProperty('--y', `${((S < (c.a + c.b) / 2 ? 1 - o : o - 1) * 28).toFixed(1)}px`);
+      if (on !== c.on) { c.on = on; c.el.classList.toggle('is-on', on); }
+      if (S >= c.a - 0.1) chapter = i;
+    });
+    rail.forEach((el, i) => el.classList.toggle('is-on', i === chapter - 1));
+    view.classList.toggle('is-story', S > 2.5);
+    if (hint) hint.style.opacity = sat(1 - S * 6).toFixed(2);
+    if (stamp) stamp.classList.toggle('is-on', S > 5.9);
+    if (skip) skip.classList.toggle('is-on', S > 2.56 && S < 5.9);
+
+    /* slow device: lower the resolution once, then drop the shadow pass */
+    frames++;
+    if (++probe > 20 && probe < 200) { if (dt > 0.03) slow++; if (probe === 199 && slow > 80) { if (quality > 0.7) { quality = 0.66; probe = 20; slow = 0; fit(); } else shadows = false; } }
+    raf = requestAnimationFrame(frame);
+  };
+
+  /* ---------- Wiring ---------- */
+  const wake = () => { if (!raf && running && !document.hidden && !dead) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  if (titleCap) moved.forEach((el) => { el.classList.remove('reveal'); titleCap.append(el); });
+  fit();
+  t0 = performance.now();
+  new IntersectionObserver((es) => { running = es[es.length - 1].isIntersecting; wake(); }).observe(root);
+  document.addEventListener('visibilitychange', wake);
+  let rz = 0, lastW = W;
+  addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (view.clientWidth !== lastW || !('ontouchstart' in window)) { lastW = view.clientWidth; fit(); } }, 120); });
+  addEventListener('pointermove', (e) => { ptr.x = (e.clientX / innerWidth) * 2 - 1; ptr.y = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); stop(); });
+  /* #products means the title shot; the skip link and focus inside a caption move the scroll with them */
+  const stage = document.getElementById('products');
+  const toTitle = (smooth) => goTo(2.08, smooth);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href$="#products"]');
+    if (a && !dead && (a.pathname === location.pathname)) { e.preventDefault(); history.replaceState(null, '', '#products'); toTitle(true); }
+  });
+  if (location.hash === '#products') requestAnimationFrame(() => toTitle(false));
+  caps.forEach((c) => c.el.addEventListener('focusin', () => { if (!c.on) goTo((c.a + c.b) / 2, false); }));
+  if (skip && stage) skip.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: root.getBoundingClientRect().bottom + window.scrollY - (parseFloat(getComputedStyle(html).getPropertyValue('--nav-h')) || 68), behavior: 'smooth' }); });
+  window.__pjFilm = { goTo, jump: (at) => { goTo(at); sd = -1; }, hold: () => { probe = 1e9; }, state: () => ({ s, sd, frames, quality, shadows, dpr }) };
+})();
+
+</script>
+  <script data-preview="home.js">
 /* =========================================================
    Team PJ — home page motion
    Loaded on the home page only. Everything here is an
@@ -2153,141 +2832,18 @@ Frontling</h3>
     $$('.hm .tech, .hm .timeline, .hm .posts, .hm .decks, .hm-points').forEach((el) => el.classList.add('hm-stagger'));
   }
 
-  /* ---------- Hero emblem: scattered points assemble into the PJ mark ---------- */
-  const emblem = $('.hm-emblem');
-  if (emblem && motion) {
-    const ctx = emblem.getContext('2d');
-    const img = new Image();
-    const P = [];
-    let W = 0, H = 0, dpr = 1, size = 3, born = 0, ready = false;
-    const pointer = { x: -999, y: -999, live: false };
-    const sample = () => {
-      const G = 56, off = document.createElement('canvas');
-      off.width = off.height = G;
-      const o = off.getContext('2d', { willReadFrequently: true });
-      o.drawImage(img, 0, 0, G, G);
-      const d = o.getImageData(0, 0, G, G).data, pts = [];
-      for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
-        const k = (y * G + x) * 4;
-        if (d[k + 3] > 120) pts.push({ gx: x / G, gy: y / G, hot: d[k] - d[k + 2] > 90 });
-      }
-      return { pts, G };
-    };
-    let model = null;
-    const layout = () => {
-      const r = emblem.getBoundingClientRect();
-      if (!r.width || !model) return false;
-      dpr = Math.min(2, window.devicePixelRatio || 1);
-      W = r.width; H = r.height;
-      emblem.width = Math.round(W * dpr); emblem.height = Math.round(H * dpr);
-      const L = Math.min(W, H) * 0.86, ox = (W - L) / 2, oy = (H - L) / 2;
-      size = Math.max(1.5, Math.round((L / model.G) * 0.74 * dpr) / dpr);
-      model.pts.forEach((p, i) => {
-        const q = P[i] || (P[i] = { x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 30, vy: (Math.random() - 0.5) * 30, wait: 0.25 + Math.random() * 0.9 });
-        q.tx = ox + p.gx * L; q.ty = oy + p.gy * L; q.hot = p.hot;
-      });
-      return true;
-    };
-    const draw = (now, dt) => {
-      const t = (now - born) / 1000;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      const wave = (t % 7) / 7;                    // a slow diagonal ripple every 7 s
-      ctx.globalAlpha = clamp(t / 0.6);
-      const near = pointer.live;
-      for (let pass = 0; pass < 2; pass++) {
-        ctx.fillStyle = pass ? '#FE682A' : '#242423';
-        ctx.beginPath();
-        for (let i = 0; i < P.length; i++) {
-          const p = P[i];
-          if (p.hot !== !!pass) continue;
-          if (t > p.wait) {
-            const dw = (p.tx + p.ty) / (W + H) - wave * 1.6 + 0.3;
-            const lift = Math.exp(-dw * dw * 90) * 5;
-            p.vx = (p.vx + (p.tx - p.x) * 70 * dt) * 0.84;
-            p.vy = (p.vy + (p.ty - lift - p.y) * 70 * dt) * 0.84;
-          } else { p.vx *= 0.995; p.vy *= 0.995; }
-          if (near) {
-            const dx = p.x - pointer.x, dy = p.y - pointer.y, d2 = dx * dx + dy * dy;
-            if (d2 < 6400) { const f = (1 - d2 / 6400) * 900 * dt / (Math.sqrt(d2) + 8); p.vx += dx * f; p.vy += dy * f; }
-          }
-          p.x += p.vx * dt; p.y += p.vy * dt;
-          // snap to the device pixel grid so settled points stay crisp; one path per colour keeps this cheap
-          ctx.rect(Math.round((p.x - size / 2) * dpr) / dpr, Math.round((p.y - size / 2) * dpr) / dpr, size, size);
-        }
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    };
-    const init = () => {
-      if (ready || !model || !layout()) return;
-      ready = true;
-      born = performance.now() + 250;
-      whileVisible(emblem, (now, dt) => draw(Math.max(now, born), dt));
-      wake();
-    };
-    img.onload = () => { model = sample(); init(); };
-    img.src = '/assets/brand/pj-logo.svg';
-    emblem.addEventListener('pointermove', (e) => { const r = emblem.getBoundingClientRect(); pointer.x = e.clientX - r.left; pointer.y = e.clientY - r.top; pointer.live = true; });
-    emblem.addEventListener('pointerleave', () => { pointer.live = false; });
-    emblem.addEventListener('click', () => { P.forEach((p) => { const a = Math.random() * 6.28, s = 260 + Math.random() * 520; p.vx += Math.cos(a) * s; p.vy += Math.sin(a) * s; }); });
-    let rz = 0;
-    addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (ready) layout(); else init(); }, 150); });
-  }
-
-  /* ---------- Stage backdrop: lanes with pulses travelling down, like fixes being carried across ---------- */
-  const flow = $('.hm-flow');
-  if (flow && motion) {
-    const ctx = flow.getContext('2d');
-    let W = 0, H = 0, dpr = 1, lanes = [], pulses = [];
-    const layout = () => {
-      const r = flow.getBoundingClientRect();
-      dpr = 1;                                   // thin lines: 1x keeps this large canvas cheap
-      W = r.width; H = r.height;
-      flow.width = Math.round(W * dpr); flow.height = Math.round(H * dpr);
-      const gap = W < 700 ? 56 : 88, n = Math.ceil(W / gap);
-      lanes = Array.from({ length: n }, (_, i) => Math.round((i + 0.5) * (W / n)) + 0.5);
-      pulses = Array.from({ length: Math.max(6, Math.round(n * 0.7)) }, () => spawn(true));
-    };
-    const spawn = (anywhere) => ({
-      x: lanes[Math.floor(Math.random() * lanes.length)], y: anywhere ? Math.random() * H : -160,
-      len: 70 + Math.random() * 130, v: 90 + Math.random() * 210, hot: Math.random() < 0.38,
-    });
-    layout();
-    whileVisible(flow, (now, dt) => {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = 'rgba(255,255,255,.055)';
-      lanes.forEach((x) => ctx.fillRect(x, 0, 1, H));
-      pulses.forEach((p, i) => {
-        p.y += p.v * dt;
-        if (p.y - p.len > H) pulses[i] = spawn(false);
-        const g = ctx.createLinearGradient(0, p.y - p.len, 0, p.y);
-        const c = p.hot ? '254,104,42' : '255,255,255';
-        g.addColorStop(0, `rgba(${c},0)`);
-        g.addColorStop(1, `rgba(${c},${p.hot ? 0.7 : 0.3})`);
-        ctx.fillStyle = g;
-        ctx.fillRect(p.x - 0.5, p.y - p.len, 2, p.len);
-        ctx.fillStyle = `rgba(${c},${p.hot ? 0.95 : 0.5})`;
-        ctx.fillRect(p.x - 2, p.y - 2, 5, 5);
-      });
-    }, '0px');
-    let rz = 0;
-    addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(layout, 150); });
-  }
-
   /* ---------- Live product numbers and the comparison chart, read from the file /live/ renders ---------- */
   const kpiBox = $('[data-kpis]'), race = $('[data-race]');
   if (kpiBox) {
     fetch(kpiBox.dataset.kpis, { cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
       .then((d) => {
-        $('.hm-kpis__grid', kpiBox).innerHTML = d.kpis.slice(0, 4).map((k) =>
-          `<li><b class="hm-kpi__v">${esc(k.value)}</b><p class="hm-kpi__k">${two(k.label)}</p><p class="hm-kpi__s">${two(k.note)}</p></li>`).join('');
+        $('.hm-kpis__grid', kpiBox).innerHTML = d.kpis.slice(0, 4).map((k, i) =>
+          `<li style="--i:${i}"><b class="hm-kpi__v">${esc(k.value)}</b><p class="hm-kpi__k">${two(k.label)}</p><p class="hm-kpi__s">${two(k.note)}</p></li>`).join('');
         const scope = $('[data-kpis-scope]', kpiBox), day = String(d.updated || '').slice(0, 10);
         if (scope) scope.innerHTML = `${two(d.kpi_scope)}${day ? ` · <span class="en">updated ${esc(day)}</span><span class="ko">${esc(day)} 갱신</span>` : ''}`;
         kpiBox.dataset.state = 'ready';
-        onceVisible(kpiBox, () => $$('.hm-kpi__v', kpiBox).forEach((el) => tick(el)), { threshold: 0.35 });
+        onceVisible(kpiBox, () => { kpiBox.classList.add('is-run'); $$('.hm-kpi__v', kpiBox).forEach((el, i) => setTimeout(() => tick(el, 1700), i * 110)); }, { threshold: 0.35 });
 
         const bars = (d.blocks || []).find((b) => b.type === 'bars' && b.variants && b.variants[0] && b.variants[0].groups);
         if (race && bars) {
@@ -2317,6 +2873,8 @@ Frontling</h3>
     const title = $('.win__bar span', shot), full = title ? title.textContent : '';
     if (title) { title.textContent = '\u00a0'; title.dataset.full = full; }
     onceVisible(shot, () => {
+      const rows = $('.scan__rows', shot);
+      if (rows) rows.style.setProperty('--rows-h', `${rows.offsetHeight}px`);
       shot.classList.add('is-run');
       if (title) {
         let i = 0;
@@ -2326,30 +2884,6 @@ Frontling</h3>
       }
       $$('.scan__sum b', shot).forEach((el, i) => setTimeout(() => tick(el, 1100), 250 + i * 110));
     }, { threshold: 0.3 });
-  }
-
-  /* ---------- One real fix travels the rail: fail upstream, ported, checked, booted ---------- */
-  const pipe = $('.hm-pipe');
-  if (pipe) {
-    const items = $$('.hm-pipe__steps li', pipe), token = $('.hm-pipe__token', pipe);
-    const hold = [700, 1900, 1500, 1300, 1300, 3200];   // ms spent before each step, then on the stamp
-    let step = -1, timer = 0, live = false;
-    const place = (i) => { if (token && items[i]) token.style.setProperty('--x', items[i].offsetLeft); };
-    const go = () => {
-      if (!live) return;
-      step += 1;
-      if (step > 5) { step = 0; items.forEach((li) => li.classList.remove('is-on')); pipe.removeAttribute('data-step'); place(0); timer = setTimeout(go, 600); step = 0; return; }
-      if (step === 0) { place(0); timer = setTimeout(go, hold[0]); return; }
-      pipe.dataset.step = step;
-      if (step <= 4) { place(step - 1); setTimeout(() => { if (items[step - 1] && Number(pipe.dataset.step) >= step) items[step - 1].classList.add('is-on'); }, 820); }
-      timer = setTimeout(go, hold[step]);
-    };
-    new IntersectionObserver((es) => {
-      live = es[es.length - 1].isIntersecting;
-      clearTimeout(timer);
-      if (live) timer = setTimeout(go, 200);
-    }, { threshold: 0.35 }).observe(pipe);
-    addEventListener('resize', () => place(Math.max(0, Math.min(3, step - 1))));
   }
 
   /* ---------- Card loops ---------- */
@@ -2373,6 +2907,15 @@ Frontling</h3>
     feed.style.transform = `translateY(${-step}px)`;
     setTimeout(() => { first.remove(); feed.style.transition = 'none'; feed.style.transform = 'none'; delete feed.dataset.busy; }, 740);
   }, feed);
+  /* cards lean toward the pointer */
+  $$('.hm-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--ry', `${(((e.clientX - r.left) / r.width - 0.5) * 13).toFixed(2)}deg`);
+      card.style.setProperty('--rx', `${((0.5 - (e.clientY - r.top) / r.height) * 11).toFixed(2)}deg`);
+    });
+    card.addEventListener('pointerleave', () => { card.style.setProperty('--ry', '0deg'); card.style.setProperty('--rx', '0deg'); });
+  });
   const stats = $('.hm-vis--stats');
   if (stats) onceVisible(stats, () => $$('b', stats).forEach((el, i) => setTimeout(() => tick(el, 1500), i * 140)), { threshold: 0.5 });
   const steps = $$('.hm-vis--flow li');
@@ -2412,9 +2955,11 @@ Frontling</h3>
   bar.setAttribute('aria-hidden', 'true');
   document.body.append(bar);
   const win = shot && $('.win', shot);
-  const track = $('.hm-marquee__track');
-  let mx = 0, lastY = window.scrollY, vel = 0, half = 0;
-  if (track) { track.classList.add('is-driven'); half = track.scrollWidth / 2; addEventListener('resize', () => { half = track.scrollWidth / 2; }); }
+  const tracks = $$('.hm-marquee__track').map((el, i) => ({ el, dir: i % 2 ? -1 : 1, x: 0, half: 0 }));
+  let lastY = window.scrollY, vel = 0;
+  const sizeTracks = () => tracks.forEach((k) => { k.half = k.el.scrollWidth / 2; });
+  tracks.forEach((k) => k.el.classList.add('is-driven'));
+  sizeTracks(); addEventListener('resize', sizeTracks);
   const always = { on: true, fn: (now, dt) => {
     const y = window.scrollY, vh = window.innerHeight;
     const max = document.documentElement.scrollHeight - vh;
@@ -2434,21 +2979,21 @@ Frontling</h3>
         for (let i = 0; i < glyphs.length; i++) glyphs[i].style.opacity = (0.16 + 0.84 * clamp(p - i)).toFixed(2);
       }
     }
-    if (track && half) {
-      const r = track.parentNode.getBoundingClientRect();
-      if (r.top < vh && r.bottom > 0) {
-        mx -= (64 + clamp(Math.abs(vel) * 0.35, 0, 900)) * (vel < -40 ? -1 : 1) * dt;
-        if (mx <= -half) mx += half;
-        if (mx > 0) mx -= half;
-        track.style.transform = `translate3d(${mx.toFixed(1)}px,0,0)`;
-      }
+    if (tracks.length && tracks[0].half) {
+      const r = tracks[0].el.parentNode.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) tracks.forEach((k) => {
+        k.x -= (70 + clamp(Math.abs(vel) * 0.4, 0, 1100)) * (vel < -40 ? -1 : 1) * k.dir * dt;
+        if (k.x <= -k.half) k.x += k.half;
+        if (k.x > 0) k.x -= k.half;
+        k.el.style.transform = `translate3d(${k.x.toFixed(1)}px,0,0)`;
+      });
     }
   } };
   tasks.add(always);
   wake();
 })();
 
-}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",run);window.addEventListener("load",run);}else{run();}})();</script>
-<div data-preview="badge" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;background:#0a0a0a;color:#fff;font:600 12px/1.2 Pretendard,system-ui,sans-serif;padding:9px 13px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25);pointer-events:none">미리보기 · 아직 사이트에 반영되지 않음</div>
+</script>
+<div data-preview="badge" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;background:#0a0a0a;color:#fff;border:1px solid rgba(255,255,255,.35);font:600 12px/1.2 Pretendard,system-ui,sans-serif;padding:9px 13px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25);pointer-events:none">미리보기 · 아직 사이트에 반영되지 않음</div>
 </body>
 </html>
