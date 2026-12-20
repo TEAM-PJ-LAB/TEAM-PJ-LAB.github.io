@@ -95,43 +95,6 @@
     });
   }
 
-  /* Home: live product numbers, read from the file /live/ renders (nothing typed by hand) */
-  const kpiBox = $('[data-kpis]');
-  if (kpiBox) {
-    const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-    const two = (o) => (o ? `<span class="en">${esc(o.en)}</span><span class="ko">${esc(o.ko)}</span>` : '');
-    const tick = (el) => {
-      const m = el.textContent.match(/^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/);
-      if (!m || calm) return;
-      const end = parseFloat(m[2].replace(/,/g, '')), dec = (m[2].split('.')[1] || '').length;
-      if (!end) return;
-      const fmt = (n) => m[1] + n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + m[3];
-      const t0 = performance.now(), dur = 1300;
-      const step = (now) => {
-        const k = Math.min(1, (now - t0) / dur);
-        el.textContent = fmt(end * (1 - Math.pow(2, -10 * k)));
-        if (k < 1) requestAnimationFrame(step); else el.textContent = fmt(end);
-      };
-      el.textContent = fmt(0);
-      requestAnimationFrame(step);
-    };
-    fetch(kpiBox.dataset.kpis, { cache: 'no-cache' })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
-      .then((d) => {
-        $('.hm-kpis__grid', kpiBox).innerHTML = d.kpis.slice(0, 4).map((k) =>
-          `<li><b class="hm-kpi__v">${esc(k.value)}</b><p class="hm-kpi__k">${two(k.label)}</p><p class="hm-kpi__s">${two(k.note)}</p></li>`).join('');
-        const scope = $('[data-kpis-scope]', kpiBox);
-        const day = String(d.updated || '').slice(0, 10);
-        if (scope) scope.innerHTML = `${two(d.kpi_scope)}${day ? ` · <span class="en">updated ${esc(day)}</span><span class="ko">${esc(day)} 갱신</span>` : ''}`;
-        kpiBox.dataset.state = 'ready';
-        const go = () => $$('.hm-kpi__v', kpiBox).forEach(tick);
-        if (!('IntersectionObserver' in window)) return go();
-        const seen = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { seen.disconnect(); go(); } });
-        seen.observe(kpiBox);
-      })
-      .catch(() => { kpiBox.dataset.state = 'failed'; });
-  }
-
   /* Reveal on scroll */
   const reveals = $$('.reveal');
   const show = (el) => { el.classList.add('is-in'); if (el.classList.contains('bars') || el.classList.contains('rep')) countUp(el); };

@@ -143,7 +143,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/assets/js/main.js?v=9" defer></script>
+  <script src="/assets/js/main.js?v=8" defer></script>
+  {%- if page.home %}
+  <script src="/assets/js/home.js?v=1" defer></script>
+  {%- endif %}
   {%- if page.admin %}
   <script src="/assets/js/admin.js?v=4" defer></script>
   {%- endif %}

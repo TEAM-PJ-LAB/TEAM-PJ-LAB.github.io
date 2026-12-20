@@ -9,8 +9,11 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
     <!-- ============ HERO: the company, said large ============ -->
     <section class="hm-hero" id="intro">
       <div class="container">
-        <p class="hm-kicker reveal"><b>Team PJ</b><span>Pioneering Journey</span><i aria-hidden="true"></i><span class="en">South Korea · since 2026</span><span class="ko">대한민국 · 2026년 시작</span></p>
-        <h1 class="hm-display reveal"><span class="sr-only">Team PJ — </span><span class="en">Turning new possibilities into <em>reality</em> with technology.</span><span class="ko">기술로 새로운 가능성을 <em>현실로.</em></span></h1>
+        <div class="hm-hero__head">
+          <p class="hm-kicker reveal"><b>Team PJ</b><span>Pioneering Journey</span><i aria-hidden="true"></i><span class="en">South Korea · since 2026</span><span class="ko">대한민국 · 2026년 시작</span></p>
+          <h1 class="hm-display reveal"><span class="sr-only">Team PJ — </span><span class="en">Turning new possibilities into <em>reality</em> with technology.</span><span class="ko">기술로 새로운 가능성을 <em>현실로.</em></span></h1>
+          <canvas class="hm-emblem" aria-hidden="true"></canvas>
+        </div>
         <div class="hm-hero__row">
           <p class="hm-lead reveal">
             <span class="en">Team PJ is a software company from South Korea, started in 2026. We design, build and run our own software products.</span>
@@ -26,6 +29,7 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
 
     <!-- ============ STAGE: the main product, its live numbers and one real scan ============ -->
     <section class="hm-stage" id="products" aria-label="Portwright">
+      <canvas class="hm-flow" aria-hidden="true"></canvas>
       <div class="container">
         <div class="hm-stage__head">
           <div class="hm-stage__name reveal">
@@ -39,11 +43,31 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
               <a class="btn btn--night btn--lg" href="https://team-pj-lab.github.io/portwright-site/"><span class="en">Product site ↗</span><span class="ko">제품 사이트 ↗</span></a>
             </p>
           </div>
+          <figure class="hm-pipe reveal" aria-label="How Portwright handled CVE-2026-68467">
+            <p class="hm-pipe__top"><b>CVE-2026-68467</b><span class="en">one fix, step by step</span><span class="ko">수정 하나가 지나가는 과정</span><em class="hm-pipe__stamp">verified</em></p>
+            <div class="hm-pipe__rail"><i class="hm-pipe__token" aria-hidden="true"></i>
+              <ol class="hm-pipe__steps">
+                <li data-v="fail"><i aria-hidden="true"></i><b>upstream</b><span>does not compile: <code>spi_get_device_match_data()</code> is not in the vendor tree</span></li>
+                <li data-v="pass"><i aria-hidden="true"></i><b>portwright</b><span>backport applies and builds for arm64</span></li>
+                <li data-v="pass"><i aria-hidden="true"></i><b>check</b><span>judged equivalent to the upstream fix</span></li>
+                <li data-v="pass"><i aria-hidden="true"></i><b>boot</b><span>kernel with all 40 R2 fixes boots in QEMU</span></li>
+              </ol>
+            </div>
+            <figcaption><span class="en">A real case from Portwright round 2 (R2), NXP lf-5.15.y</span><span class="ko">Portwright 2차 실험(R2)의 실제 사례, NXP lf-5.15.y</span></figcaption>
+          </figure>
           <div class="hm-kpis reveal" data-kpis="/live/data/portwright.json">
             <p class="hm-kpis__head"><span class="en">Live results</span><span class="ko">실시간 평가 수치</span></p>
             <ul class="hm-kpis__grid" aria-live="polite"><li class="hm-kpis__wait"><span class="en">Loading the latest numbers…</span><span class="ko">최신 수치를 불러오는 중…</span></li></ul>
             <p class="hm-kpis__src"><span data-kpis-scope></span> <a href="/live/"><span class="en">Method and limits</span><span class="ko">측정 방법과 한계</span> <span aria-hidden="true">→</span></a></p>
           </div>
+        </div>
+        <div class="hm-race reveal" data-race hidden>
+          <div class="hm-race__head">
+            <h3 class="hm-race__title"></h3>
+            <p class="hm-race__sub"></p>
+            <p class="hm-race__legend"></p>
+          </div>
+          <ol class="hm-race__list"></ol>
         </div>
 {% include portwright-scan.html class="hm-shot reveal" %}
       </div>
@@ -60,11 +84,11 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
           <article class="hm-card reveal">
             <a class="hm-card__link" href="/apps/" aria-label="Interlock"></a>
             <figure class="hm-card__vis hm-vis--log" aria-hidden="true">
-              <ol>
+              <div class="hm-vis__clip"><ol>
                 <li><span class="tg tg--stop">stop</span><span>claude-code-2 wants</span><code>src/auth/session.py::login</code></li>
                 <li><span class="tg tg--caution">caution</span><span>codex wants</span><code>src/api/orders.py::create_order</code></li>
                 <li><span class="tg tg--clear">clear</span><span>codex wants</span><code>src/auth/session.py::logout</code></li>
-              </ol>
+              </ol></div>
               <figcaption><span class="en">From the Interlock demo</span><span class="ko">Interlock 데모 화면에서</span></figcaption>
             </figure>
             <div class="prod__top">
