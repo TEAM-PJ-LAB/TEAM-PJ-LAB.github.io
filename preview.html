@@ -2475,7 +2475,7 @@ o=vec4(vC.rgb*vC.a*a,1.0);}`);
 
   /* ---------- Camera: keys on the scroll axis (target, distance, yaw, pitch, where the target sits on screen) ---------- */
   const KEYS = [
-    [0.00, 0, 12.0, 0, 10.4, 0.16, 0.03, 0.46, -0.06], [0.85, 0, 12.2, 0, 8.4, -0.3, 0.08, 0.4, -0.04],
+    [0.00, 0, 12.0, 0, 10.4, 0.16, 0.03, 0.56, -0.06], [0.85, 0, 12.2, 0, 8.4, -0.3, 0.08, 0.46, -0.04],
     [1.70, 0, 0.9, 0, 12.6, 0.62, 0.44, 0.16, 0.34], [2.45, -0.3, 1.0, 0, 13.0, 0.36, 0.38, 0.16, 0.34],
     [3.05, -2.3, 2.0, -0.2, 13.6, 0.14, 0.25, 0.44, 0.0], [3.85, -0.1, 1.95, 0, 8.2, 0.52, 0.25, 0.4, 0.0],
     [4.50, -2.25, 2.3, 0.35, 7.0, 0.12, 0.15, 0.38, 0.0], [5.08, -0.2, 1.95, 0, 7.6, 0.42, 0.22, 0.38, 0.0],
@@ -2497,7 +2497,7 @@ o=vec4(vC.rgb*vC.a*a,1.0);}`);
   const rail = $$('.hm-film__rail i'), hint = $('.hm-film__hint'), stamp = $('.hm-cap__stamp'), skip = $('.hm-film__skip');
 
   /* ---------- State ---------- */
-  let W = 1, H = 1, dpr = 1, top0 = 0, quality = 1, shadows = true, s = 0, sd = -1, t0 = 0, running = false, raf = 0, last = 0, frames = 0, probe = 0, slow = 0;
+  let W = 1, H = 1, dpr = 1, top0 = 0, quality = 1, shadows = true, s = 0, sd = -1, t0 = 0, running = false, frozen = false, raf = 0, last = 0, frames = 0, probe = 0, slow = 0;
   const ptr = { x: 0, y: 0, sx: 0, sy: 0 }, fix = { p: [0, 0, 0] };
   const fit = () => {
     W = view.clientWidth; H = view.clientHeight;
@@ -2505,29 +2505,33 @@ o=vec4(vC.rgb*vC.a*a,1.0);}`);
     canvas.width = max(2, round(W * dpr)); canvas.height = max(2, round(H * dpr));
     top0 = root.getBoundingClientRect().top + window.scrollY;
   };
-  const goTo = (at, smooth) => window.scrollTo({ top: top0 + at * H, behavior: smooth ? 'smooth' : 'auto' });
+  const goTo = (at, smooth) => window.scrollTo({ top: top0 + at * H, behavior: smooth ? 'smooth' : 'instant' });
 
   /* ---------- One frame ---------- */
-  const frame = (now) => { try { draw(now); } catch (e) { console.warn('[film]', e); stop(); } };
-  const draw = (now) => {
+  const frame = (now) => {
     raf = 0;
-    if (dead || !running) return;
+    if (dead || !running || frozen) return;
+    try { draw(now); } catch (e) { console.warn('[film]', e); stop(); return; }
+    raf = requestAnimationFrame(frame);
+  };
+  const draw = (now) => {
     const dt = min(0.05, (now - last) / 1000 || 0.016), t = (now - t0) / 1000;
     last = now;
     s = (window.scrollY - top0) / H;
     sd = sd < 0 ? s : sd + (s - sd) * (1 - exp(-dt * 9));
     ptr.sx += (ptr.x - ptr.sx) * (1 - exp(-dt * 5)); ptr.sy += (ptr.y - ptr.sy) * (1 - exp(-dt * 5));
-    const S = sd, asp = W / H, tall = asp < 0.9, dk = ss(seg(S, 0.82, 1.14));
+    const S = sd, asp = W / H, tall = W < 821, dk = ss(seg(S, 0.82, 1.14));
     const bg = mix3(PAPER, NIGHT, dk);
     view.style.setProperty('--film-bg', `rgb(${bg.map((c) => round(c * 255)).join(',')})`);
     view.classList.toggle('is-dark', dk > 0.5);
 
     /* camera */
-    const k = rig(S), far = tall ? mix(1, min(2.0, 1.02 / asp), 0.82) : 1;
+    const k = rig(S), story = seg(S, 0.9, 1.7);
+    const far = tall ? mix(1, min(2.0, 1.02 / asp), 0.82) : mix(max(1, 1.6 / asp), max(1, min(2.2, 1.4 / asp)), story);
     const tg = [k[1], k[2], k[3]], d = k[4] * far, yaw = k[5] + ptr.sx * 0.05 * dk, pit = k[6] - ptr.sy * 0.03 * dk;
     const eye = add(tg, [d * sin(yaw) * cos(pit), d * sin(pit), d * cos(yaw) * cos(pit)]);
     const P = perspective((tall ? 40 : 32) * PI / 180, asp, 0.5, 120);
-    P[8] = -(tall ? 0 : k[7]); P[9] = -(tall ? mix(-0.42, 0.34, seg(S, 0.9, 1.7)) : k[8]);
+    P[8] = -(tall ? 0 : k[7]); P[9] = -(tall ? mix(-0.42, 0.34, story) : k[8]);
     const Vw = lookAt(eye, tg, [0, 1, 0]), VP = mul4(P, Vw);
     const camR = [Vw[0], Vw[4], Vw[8]], camU = [Vw[1], Vw[5], Vw[9]];
     const Ld = norm([-0.5, 0.78, 0.42]), LVP = mul4(ortho(11.5, 1, 90), lookAt(add(tg, mulS(Ld, 42)), tg, [0, 1, 0]));
@@ -2709,7 +2713,6 @@ o=vec4(vC.rgb*vC.a*a,1.0);}`);
     /* slow device: lower the resolution once, then drop the shadow pass */
     frames++;
     if (++probe > 20 && probe < 200) { if (dt > 0.03) slow++; if (probe === 199 && slow > 80) { if (quality > 0.7) { quality = 0.66; probe = 20; slow = 0; fit(); } else shadows = false; } }
-    raf = requestAnimationFrame(frame);
   };
 
   /* ---------- Wiring ---------- */
@@ -2733,7 +2736,12 @@ o=vec4(vC.rgb*vC.a*a,1.0);}`);
   if (location.hash === '#products') requestAnimationFrame(() => toTitle(false));
   caps.forEach((c) => c.el.addEventListener('focusin', () => { if (!c.on) goTo((c.a + c.b) / 2, false); }));
   if (skip && stage) skip.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: root.getBoundingClientRect().bottom + window.scrollY - (parseFloat(getComputedStyle(html).getPropertyValue('--nav-h')) || 68), behavior: 'smooth' }); });
-  window.__pjFilm = { goTo, jump: (at) => { goTo(at); sd = -1; }, hold: () => { probe = 1e9; }, state: () => ({ s, sd, frames, quality, shadows, dpr }) };
+  /* the page checks this object to know the film started; the rest is for measuring it */
+  window.__pjFilm = {
+    goTo, jump: (at) => { goTo(at); sd = -1; }, hold: () => { probe = 1e9; }, state: () => ({ s, sd, frames, quality, shadows, dpr }),
+    still: (at, ms) => { frozen = true; goTo(at); sd = -1; draw(t0 + ms); },
+    bench: (n = 30) => { const a = performance.now(); for (let i = 0; i < n; i++) { draw(performance.now()); gl.finish(); } return (performance.now() - a) / n; },
+  };
 })();
 
 </script>
