@@ -4,92 +4,143 @@ home: true
 title: Team PJ
 description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, which ports new Linux security fixes into the old vendor kernels embedded devices ship with. We design, build and run software products, including Interlock for teams running AI coding agents and Frontling for US college admissions. Team PJ는 소프트웨어를 중심으로 다양한 사업을 설계하고 운영하는 한국의 소프트웨어 회사입니다."
 ---
-    <!-- ============ HERO: the company ============ -->
-    <section class="pp-hero" id="intro">
-      <div class="hero__grid" aria-hidden="true"></div>
+    <div class="hm">
+
+    <!-- ============ HERO: the company, said large ============ -->
+    <section class="hm-hero" id="intro">
       <div class="container">
-        <div class="pp-hero__copy">
-          <p class="pill reveal"><span class="en">Team PJ · Pioneering Journey</span><span class="ko">Team PJ · Pioneering Journey</span></p>
-          <h1 class="hero__title reveal"><span class="sr-only">Team PJ — </span><span class="en">Turning new possibilities into reality with technology.</span><span class="ko">기술로 새로운 가능성을 현실로.</span></h1>
-          <p class="hero__lead reveal">
+        <p class="hm-kicker reveal"><b>Team PJ</b><span>Pioneering Journey</span><i aria-hidden="true"></i><span class="en">South Korea · since 2026</span><span class="ko">대한민국 · 2026년 시작</span></p>
+        <h1 class="hm-display reveal"><span class="sr-only">Team PJ — </span><span class="en">Turning new possibilities into <em>reality</em> with technology.</span><span class="ko">기술로 새로운 가능성을 <em>현실로.</em></span></h1>
+        <div class="hm-hero__row">
+          <p class="hm-lead reveal">
             <span class="en">Team PJ is a software company from South Korea, started in 2026. We design, build and run our own software products.</span>
             <span class="ko">Team PJ는 2026년에 시작한 한국의 소프트웨어 회사입니다. 소프트웨어 제품을 직접 설계하고, 만들고, 운영합니다.</span>
           </p>
           <div class="fl-actions reveal">
-            <a class="btn btn--primary" href="#products"><span class="en">Our products</span><span class="ko">제품 보기</span></a>
-            <a class="btn btn--ghost" href="#contact"><span class="en">Contact</span><span class="ko">문의하기</span></a>
+            <a class="btn btn--primary btn--lg" href="#products"><span class="en">Our products</span><span class="ko">제품 보기</span> <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--ghost btn--lg" href="#contact"><span class="en">Contact</span><span class="ko">문의하기</span></a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ PRODUCTS ============ -->
-    <section class="section" id="products" style="border-top:1px solid var(--line)">
+    <!-- ============ STAGE: the main product, its live numbers and one real scan ============ -->
+    <section class="hm-stage" id="products" aria-label="Portwright">
+      <div class="container">
+        <div class="hm-stage__head">
+          <div class="hm-stage__name reveal">
+            <p class="hm-tag"><i class="dot dot--live" aria-hidden="true"></i><span class="en">Main product · in development</span><span class="ko">주력 제품 · 개발 중</span><em><span class="en">Embedded Linux security</span><span class="ko">임베디드 리눅스 보안</span></em></p>
+            <h2 class="hm-stage__title">Portwright</h2>
+          </div>
+          <div class="hm-stage__row reveal">
+            <p class="hm-stage__lead"><span class="en">Brings new Linux security fixes to the old vendor kernels that embedded devices ship with.</span><span class="ko">임베디드 기기에 들어간 오래된 벤더 리눅스 커널에 새 보안 수정을 옮겨 줍니다.</span></p>
+            <p class="prod__links">
+              <a class="btn btn--light btn--lg" href="/portwright/"><span class="en">Learn more</span><span class="ko">자세히 보기</span> <span aria-hidden="true">→</span></a>
+              <a class="btn btn--night btn--lg" href="https://team-pj-lab.github.io/portwright-site/"><span class="en">Product site ↗</span><span class="ko">제품 사이트 ↗</span></a>
+            </p>
+          </div>
+          <div class="hm-kpis reveal" data-kpis="/live/data/portwright.json">
+            <p class="hm-kpis__head"><span class="en">Live results</span><span class="ko">실시간 평가 수치</span></p>
+            <ul class="hm-kpis__grid" aria-live="polite"><li class="hm-kpis__wait"><span class="en">Loading the latest numbers…</span><span class="ko">최신 수치를 불러오는 중…</span></li></ul>
+            <p class="hm-kpis__src"><span data-kpis-scope></span> <a href="/live/"><span class="en">Method and limits</span><span class="ko">측정 방법과 한계</span> <span aria-hidden="true">→</span></a></p>
+          </div>
+        </div>
+{% include portwright-scan.html class="hm-shot reveal" %}
+      </div>
+    </section>
+
+    <!-- ============ OTHER PRODUCTS ============ -->
+    <section class="section hm-more" id="more-products">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">Products</span><span class="ko">제품</span></p>
           <h2 class="section__title"><span class="en">What we build.</span><span class="ko">우리가 만드는 것.</span></h2>
         </div>
-        <article class="prod prod--main reveal">
-          <div class="prod__top">
-            <p class="prod__field"><span class="en">Embedded Linux security</span><span class="ko">임베디드 리눅스 보안</span></p>
-            <span class="badge"><span class="en">Main product · in development</span><span class="ko">주력 제품 · 개발 중</span></span>
-          </div>
-          <h3 class="prod__name">Portwright</h3>
-          <p class="prod__desc"><span class="en">Brings new Linux security fixes to the old vendor kernels that embedded devices ship with.</span><span class="ko">임베디드 기기에 들어간 오래된 벤더 리눅스 커널에 새 보안 수정을 옮겨 줍니다.</span></p>
-          <p class="prod__links">
-            <a class="btn btn--primary btn--sm" href="/portwright/"><span class="en">Learn more</span><span class="ko">자세히 보기</span></a>
-            <a class="btn btn--ghost btn--sm" href="https://team-pj-lab.github.io/portwright-site/"><span class="en">Product site ↗</span><span class="ko">제품 사이트 ↗</span></a>
-          </p>
-        </article>
-        <div class="prods prods--3">
-          <article class="prod reveal">
+        <div class="hm-cards">
+          <article class="hm-card reveal">
+            <a class="hm-card__link" href="/apps/" aria-label="Interlock"></a>
+            <figure class="hm-card__vis hm-vis--log" aria-hidden="true">
+              <ol>
+                <li><span class="tg tg--stop">stop</span><span>claude-code-2 wants</span><code>src/auth/session.py::login</code></li>
+                <li><span class="tg tg--caution">caution</span><span>codex wants</span><code>src/api/orders.py::create_order</code></li>
+                <li><span class="tg tg--clear">clear</span><span>codex wants</span><code>src/auth/session.py::logout</code></li>
+              </ol>
+              <figcaption><span class="en">From the Interlock demo</span><span class="ko">Interlock 데모 화면에서</span></figcaption>
+            </figure>
             <div class="prod__top">
               <p class="prod__field"><span class="en">Developer tools</span><span class="ko">개발자 도구</span></p>
               <span class="badge"><span class="en">Pre-release</span><span class="ko">정식 출시 전</span></span>
             </div>
             <h3 class="prod__name">Interlock</h3>
             <p class="prod__desc"><span class="en">Lets a team run several AI coding agents on one repository without overwriting each other's work.</span><span class="ko">여러 AI 코딩 에이전트가 한 저장소에서 서로의 작업을 덮어쓰지 않고 일하게 합니다.</span></p>
-            <p class="more"><a href="/apps/"><span class="en">Interlock</span><span class="ko">Interlock 보기</span> <span aria-hidden="true">→</span></a></p>
+            <p class="more"><span><span class="en">Interlock</span><span class="ko">Interlock 보기</span> <span aria-hidden="true">→</span></span></p>
           </article>
-          <article class="prod reveal">
+          <article class="hm-card reveal">
+            <a class="hm-card__link" href="/ciss/" aria-label="CISS"></a>
+            <figure class="hm-card__vis hm-vis--stats" aria-hidden="true">
+              <ul>
+                <li><b>1,334</b><span class="en">algorithms</span><span class="ko">알고리즘</span></li>
+                <li><b>2,380</b><span class="en">contributors</span><span class="ko">기여자</span></li>
+                <li><b>1,000</b><span class="en">derivations</span><span class="ko">파생 관계</span></li>
+              </ul>
+              <figcaption><span class="en">Dataset of 8 December 2026</span><span class="ko">2026년 12월 8일 데이터</span></figcaption>
+            </figure>
             <div class="prod__top">
               <p class="prod__field"><span class="en">Open data</span><span class="ko">공개 데이터</span></p>
               <span class="badge"><span class="en">Live · free</span><span class="ko">공개 · 무료</span></span>
             </div>
             <h3 class="prod__name">CISS</h3>
             <p class="prod__desc"><span class="en">A free record of who first designed the algorithms in public code, with a source for every link.</span><span class="ko">공개 코드 속 알고리즘을 누가 처음 만들었는지, 출처와 함께 기록하는 무료 서비스입니다.</span></p>
-            <p class="more"><a href="/ciss/"><span class="en">CISS</span><span class="ko">CISS 보기</span> <span aria-hidden="true">→</span></a></p>
+            <p class="more"><span><span class="en">CISS</span><span class="ko">CISS 보기</span> <span aria-hidden="true">→</span></span></p>
           </article>
-          <article class="prod reveal">
+          <article class="hm-card reveal">
+            <a class="hm-card__link" href="/frontling/" aria-label="Frontling"></a>
+            <figure class="hm-card__vis hm-vis--flow" aria-hidden="true">
+              <ol>
+                <li><span class="en">Published paper</span><span class="ko">발표된 논문</span></li>
+                <li><span class="en">Research project</span><span class="ko">연구 과제</span></li>
+                <li><span class="en">Coaching by hints</span><span class="ko">힌트 코칭</span></li>
+              </ol>
+            </figure>
             <div class="prod__top">
               <p class="prod__field"><span class="en">Education</span><span class="ko">교육</span></p>
               <span class="badge"><span class="en">In development</span><span class="ko">개발 중</span></span>
             </div>
             <h3 class="prod__name">{% include frontling-logo.html %}Frontling</h3>
             <p class="prod__desc"><span class="en">Help for US college admissions: a research project built from a published paper, coached with hints.</span><span class="ko">미국 대학 입시를 돕습니다. 발표된 논문으로 연구 과제를 만들고, 힌트로 코칭합니다.</span></p>
-            <p class="more"><a href="/frontling/"><span class="en">Frontling</span><span class="ko">Frontling 보기</span> <span aria-hidden="true">→</span></a></p>
+            <p class="more"><span><span class="en">Frontling</span><span class="ko">Frontling 보기</span> <span aria-hidden="true">→</span></span></p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section--soft" id="about">
+    <!-- ============ ABOUT: how we work, said large ============ -->
+    <section class="section hm-about" id="about">
       <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow"><span class="en">About us</span><span class="ko">회사 소개</span></p>
-          <h2 class="section__title"><span class="en">Team PJ, short for Pioneering Journey.</span><span class="ko">Team PJ, Pioneering Journey의 약자.</span></h2>
-          <p class="section__lead"><span class="en">Team PJ is a software company from South Korea, started in 2026 by two student founders. We design, build and run software products, and we publish the method, limits and data behind every number we state.</span><span class="ko">Team PJ는 2026년에 두 학생 창업자가 시작한 한국의 소프트웨어 회사입니다. 소프트웨어를 중심으로 다양한 사업을 설계 · 운영하고, 우리가 내놓는 모든 수치의 방법 · 한계 · 데이터를 공개합니다.</span></p>
+        <p class="eyebrow reveal"><span class="en">About us</span><span class="ko">회사 소개</span></p>
+        <p class="hm-statement reveal"><span class="en">Build it, test it, and <em>publish the results, limits included.</em></span><span class="ko">만들고, 검증하고, <em>한계까지 결과를 공개합니다.</em></span></p>
+        <div class="hm-about__grid">
+          <div class="reveal">
+            <h2 class="hm-about__title"><span class="en">Team PJ, short for Pioneering Journey.</span><span class="ko">Team PJ, Pioneering Journey의 약자.</span></h2>
+            <p class="hm-about__lead"><span class="en">Team PJ is a software company from South Korea, started in 2026 by two student founders. We design, build and run software products, and we publish the method, limits and data behind every number we state.</span><span class="ko">Team PJ는 2026년에 두 학생 창업자가 시작한 한국의 소프트웨어 회사입니다. 소프트웨어를 중심으로 다양한 사업을 설계 · 운영하고, 우리가 내놓는 모든 수치의 방법 · 한계 · 데이터를 공개합니다.</span></p>
+          </div>
+          <ol class="hm-points reveal">
+            <li><b><span class="en">Goal</span><span class="ko">목표</span></b><p><span class="en">We turn new possibilities into reality with innovative technology, and create real value for the world.</span><span class="ko">혁신적인 기술로 새로운 가능성을 현실로 만들고, 세상에 실질적인 가치를 창출한다.</span></p></li>
+            <li><b><span class="en">Approach</span><span class="ko">방식</span></b><p><span class="en">Build it, test it, and publish the results, limits included.</span><span class="ko">만들고, 검증하고, 한계까지 결과를 공개합니다.</span></p></li>
+            <li><b><span class="en">Name</span><span class="ko">이름</span></b><p><span class="en">PJ stands for Pioneering Journey. Our site and documentation are in English and Korean.</span><span class="ko">PJ는 Pioneering Journey(개척하는 여정)의 약자입니다. 사이트와 문서는 한국어와 영어로 제공합니다.</span></p></li>
+          </ol>
         </div>
-        <ul class="points reveal">
-          <li><b><span class="en">Goal</span><span class="ko">목표</span></b><span class="en">We turn new possibilities into reality with innovative technology, and create real value for the world.</span><span class="ko">혁신적인 기술로 새로운 가능성을 현실로 만들고, 세상에 실질적인 가치를 창출한다.</span></li>
-          <li><b><span class="en">Approach</span><span class="ko">방식</span></b><span class="en">Build it, test it, and publish the results, limits included.</span><span class="ko">만들고, 검증하고, 한계까지 결과를 공개합니다.</span></li>
-          <li><b><span class="en">Name</span><span class="ko">이름</span></b><span class="en">PJ stands for Pioneering Journey. Our site and documentation are in English and Korean.</span><span class="ko">PJ는 Pioneering Journey(개척하는 여정)의 약자입니다. 사이트와 문서는 한국어와 영어로 제공합니다.</span></li>
-        </ul>
       </div>
     </section>
 
-    <section class="section" id="technology">
+    <!-- ============ TECHNOLOGY ============ -->
+    <div class="hm-marquee" aria-hidden="true">
+      <div class="hm-marquee__track">
+        <span>AI Agent Systems</span><span>Multi-Agent Orchestration</span><span>Local AI &amp; LLM</span><span>Security Engineering</span><span>Infrastructure &amp; Backend</span><span>Automation &amp; Developer Tools</span><span>Robotics &amp; Embedded Systems</span><span>Application Engineering</span>
+        <span>AI Agent Systems</span><span>Multi-Agent Orchestration</span><span>Local AI &amp; LLM</span><span>Security Engineering</span><span>Infrastructure &amp; Backend</span><span>Automation &amp; Developer Tools</span><span>Robotics &amp; Embedded Systems</span><span>Application Engineering</span>
+      </div>
+    </div>
+    <section class="section hm-tech" id="technology">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">Our technology</span><span class="ko">핵심 기술</span></p>
@@ -109,7 +160,7 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
     </section>
 
     <!-- ============ TRACK RECORD ============ -->
-    <section class="section section--soft" id="achievements">
+    <section class="section hm-record" id="achievements">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">Track record</span><span class="ko">실적</span></p>
@@ -132,7 +183,7 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
       </div>
     </section>
 
-    <section class="section" id="news">
+    <section class="section hm-news" id="news">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">News & updates</span><span class="ko">최신 소식</span></p>
@@ -177,9 +228,12 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
     </section>
 
     <!-- ============ TEAM ============ -->
-    <section class="section section--soft" id="team">
+    <section class="section hm-team" id="team">
       <div class="container">
-        <h2 class="sr-only"><span class="en">Our team</span><span class="ko">팀 소개</span></h2>
+        <div class="section__head reveal">
+          <p class="eyebrow"><span class="en">Team</span><span class="ko">팀</span></p>
+          <h2 class="section__title"><span class="en">Our team.</span><span class="ko">팀 소개.</span></h2>
+        </div>
         <div class="grid grid--3 team-grid">
           <article class="card founder reveal">
             <header class="founder__head">
@@ -255,7 +309,7 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
       </div>
     </section>
 
-    <section class="section" id="investors">
+    <section class="section hm-investors" id="investors">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">For investors</span><span class="ko">투자자용</span></p>
@@ -272,14 +326,15 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
       </div>
     </section>
 
-    <section class="section section--soft" id="contact">
+    <!-- ============ CONTACT ============ -->
+    <section class="hm-contact" id="contact">
       <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow"><span class="en">Contact</span><span class="ko">문의</span></p>
-          <h2 class="section__title"><span class="en">Work with us.</span><span class="ko">함께 일하기.</span></h2>
-          <p class="section__lead"><span class="en">Partnerships, product questions, investment and hiring: write to one address and we will route it.</span><span class="ko">업무 협업, 제품 문의, 투자, 채용 관련 문의는 아래 주소 하나로 보내 주세요. 담당자에게 전달합니다.</span></p>
-        </div>
-        <p class="reveal"><a class="btn btn--primary" href="mailto:pj.southkorea@gmail.com">pj.southkorea@gmail.com</a>
-        <button type="button" class="btn btn--ghost" data-copy="pj.southkorea@gmail.com"><span class="en">Copy</span><span class="ko">복사</span></button></p>
+        <p class="eyebrow reveal"><span class="en">Contact</span><span class="ko">문의</span></p>
+        <h2 class="hm-contact__title reveal"><span class="en">Work with us.</span><span class="ko">함께 일하기.</span></h2>
+        <p class="hm-contact__lead reveal"><span class="en">Partnerships, product questions, investment and hiring: write to one address and we will route it.</span><span class="ko">업무 협업, 제품 문의, 투자, 채용 관련 문의는 아래 주소 하나로 보내 주세요. 담당자에게 전달합니다.</span></p>
+        <p class="hm-contact__actions reveal"><a class="btn btn--primary btn--lg" href="mailto:pj.southkorea@gmail.com">pj.southkorea@gmail.com</a>
+        <button type="button" class="btn btn--light btn--lg" data-copy="pj.southkorea@gmail.com"><span class="en">Copy</span><span class="ko">복사</span></button></p>
       </div>
     </section>
+
+    </div>

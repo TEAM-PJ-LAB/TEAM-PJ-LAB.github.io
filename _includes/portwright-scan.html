@@ -1,0 +1,26 @@
+{%- comment -%} One real scan of a public Raspberry Pi kernel (portwright-site/sample/rpi-6.12). include.class: extra figure classes. {%- endcomment -%}
+        <figure class="pp-shot {{ include.class | default: 'reveal' }}" aria-label="Portwright scan of a public Raspberry Pi kernel">
+          <div class="win">
+            <div class="win__bar"><i></i><i></i><i></i><span>portwright scan · cust-rpi612 @ 2569533d6c33</span><em>engine 0.37.0</em></div>
+            <div class="win__body">
+              <div class="scan__sum">
+                <div class="scan__total"><b>66</b><small>stable fixes with a CVE that the branch did not have</small></div>
+                <div><b>10</b><span class="vt vt--ok">verified</span></div>
+                <div><b>14</b><span class="vt vt--na">not_affected</span></div>
+                <div><b>1</b><span class="vt vt--warn">incomplete</span></div>
+                <div><b>1</b><span class="vt vt--warn">unverified</span></div>
+                <div><b>40</b><span class="vt vt--off">not run</span></div>
+              </div>
+              <div class="scan__bar" role="img" aria-label="10 verified, 14 not affected, 1 incomplete, 1 unverified, 40 not run, of 66"><i style="--n:10"></i><i style="--n:14"></i><i style="--n:1"></i><i style="--n:1"></i><i style="--n:40"></i></div>
+              <ol class="scan__rows">
+                <li><code>CVE-2026-98682</code><b class="vt vt--ok">verified</b><span>L1+L2; contains upstream's changes</span></li>
+                <li><code>CVE-2026-98176</code><b class="vt vt--na">not_affected</b><span>no touched file is compiled under the vendor defconfig</span></li>
+                <li><code>CVE-2026-89556</code><b class="vt vt--warn">incomplete</b><span>2 hunk(s) not ported: kernel/module/main.c#1, kernel/module/main.c#3</span></li>
+                <li><code>CVE-2026-98228</code><b class="vt vt--warn">unverified</b><span>L2: arch/mips/Kconfig (not a .c or .h file) is not compiled under the vendor defconfig</span></li>
+                <li><code>CVE-2026-98989</code><b class="vt vt--off">not run</b><span>over --max-tasks 12</span></li>
+              </ol>
+            </div>
+            <p class="win__foot">26 task(s) run, 12 of them ported · LLM spend $0.192 · patches + report.md + VEX (OpenVEX, CycloneDX)</p>
+          </div>
+          <figcaption class="pp-cap"><span class="en">One real scan: Raspberry Pi <code>rpi-6.12.y</code> at <code>2569533d</code>, <code>bcm2711_defconfig</code> (arm64), November 2026. 5 of its 66 rows shown.</span><span class="ko">실제 스캔 1회: Raspberry Pi <code>rpi-6.12.y</code> 브랜치 <code>2569533d</code> 커밋, <code>bcm2711_defconfig</code>(arm64), 2026년 11월. 66줄 중 5줄.</span> <a href="https://github.com/TEAM-PJ-LAB/portwright-site/tree/main/sample/rpi-6.12" target="_blank" rel="noopener"><span class="en">All files ↗</span><span class="ko">전체 파일 ↗</span></a></figcaption>
+        </figure>
