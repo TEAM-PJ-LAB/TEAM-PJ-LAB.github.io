@@ -287,6 +287,22 @@
     giscusBox.appendChild(s);
   }
 
+  /* ---------- Keep a #section link on its section while late content (live results, fonts) changes the page height ---------- */
+  const anchor = /^#[\w-]+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+  if (anchor && anchor.matches('section, main') && 'ResizeObserver' in window
+      && !(anchor.id === 'products' && document.documentElement.classList.contains('hm-film-on'))) {
+    const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    let first = true;
+    const ro = new ResizeObserver(() => {
+      if (first) { first = false; return; }
+      anchor.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+    const release = () => { ro.disconnect(); inputs.forEach((n) => removeEventListener(n, release)); };
+    inputs.forEach((n) => addEventListener(n, release, { passive: true }));
+    ro.observe(document.body);
+    setTimeout(release, 8000);
+  }
+
   /* ---------- Init ---------- */
   $('#year').textContent = new Date().getFullYear();
   setLang(currentLang());
