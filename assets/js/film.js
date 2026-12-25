@@ -729,7 +729,17 @@ o=vec4(c+(hash(gl_FragCoord.xy+fract(uTime)*71.0)-0.5)*uGrain,1.0);}`);
     const a = e.target.closest && e.target.closest('a[href$="#products"]');
     if (a && !dead && (a.pathname === location.pathname)) { e.preventDefault(); history.replaceState(null, '', '#products'); toTitle(true); }
   });
-  if (location.hash === '#products') requestAnimationFrame(() => toTitle(false));
+  if (location.hash === '#products') {
+    /* The browser's own smooth scroll to #products can start late and win; hold the title shot until the visitor acts (8 s at most). */
+    const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    let lastY = -1;
+    const settle = () => { if (!dead && scrollY === lastY) toTitle(false); lastY = scrollY; };
+    const timer = setInterval(settle, 200);
+    const release = () => { clearInterval(timer); inputs.forEach((n) => removeEventListener(n, release)); };
+    inputs.forEach((n) => addEventListener(n, release, { passive: true }));
+    setTimeout(release, 8000);
+    requestAnimationFrame(() => toTitle(false));
+  }
   caps.forEach((c) => c.el.addEventListener('focusin', () => { if (!c.on) goTo((c.a + c.b) / 2, false); }));
   if (skip) skip.addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({ top: root.getBoundingClientRect().bottom + window.scrollY - (parseFloat(getComputedStyle(html).getPropertyValue('--nav-h')) || 68), behavior: 'smooth' }); });
   /* the page checks this object to know the film started; the rest is for measuring it */
