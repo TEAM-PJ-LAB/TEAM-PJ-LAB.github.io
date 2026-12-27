@@ -4,6 +4,7 @@
 (() => {
   window.__pjMain = true;
   const $ = (s, c = document) => c.querySelector(s);
+  let rewrapSoon = () => {};   // set further down; setLang calls it
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const html = document.documentElement;
 
@@ -36,6 +37,7 @@
     });
     paintAvatars();
     setCommentsLang(lang);
+    rewrapSoon();
   }
   $$('[data-lang-set]').forEach((btn) => btn.addEventListener('click', () => setLang(btn.dataset.langSet)));
 
@@ -347,7 +349,7 @@
         const list = $('.tlog__list', box), meta = $('[data-testlog-meta]', box);
         const limit = parseInt(box.dataset.limit, 10) || 6;
         if (list) list.innerHTML = all.slice(0, limit).map(row).join('');
-        if (meta && latest) meta.innerHTML = `progress.json · ${two([`updated ${d.updated || latest.date}`, `${d.updated || latest.date} 갱신`])} · ${two([`newest ${Math.min(limit, all.length)} of ${all.length} entries (${dated.length} tests and builds, ${all.length - dated.length} notes)`, `전체 ${all.length}개 항목 중 최근 ${Math.min(limit, all.length)}개 (시험 · 개발 ${dated.length}건, 문서 · 예정 ${all.length - dated.length}건)`])}`;
+        if (meta && latest) meta.innerHTML = `<span class="nb">progress.json · ${two([`updated ${d.updated || latest.date}`, `${d.updated || latest.date} 갱신`])}</span> <span class="nb">${two([`newest ${Math.min(limit, all.length)} of ${all.length} entries`, `전체 ${all.length}개 항목 중 최근 ${Math.min(limit, all.length)}개`])}</span> <span class="nb">${two([`(${dated.length} tests and builds, ${all.length - dated.length} notes)`, `(시험 · 개발 ${dated.length}건, 문서 · 예정 ${all.length - dated.length}건)`])}</span>`;
         box.dataset.state = 'ready';
       });
     }).catch(() => { logLists.forEach((box) => { box.dataset.state = 'failed'; }); });
@@ -358,21 +360,42 @@
      A word joiner (U+2060) after the bracket prevents that: it has no width and is not read aloud.
      Text added later (test log, live numbers) is handled as it arrives. */
   const HANGUL_AFTER = /([)\]])(?=[\uAC00-\uD7A3])/g, SKIP = 'script, style, textarea, code, pre';
+  const ARROW_END = / ([\u2197\u2192])(\s*)$/;   // a link's closing arrow never wraps to a line of its own
   const glue = (root) => {
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), hits = [];
     for (let n = walker.nextNode(); n; n = walker.nextNode()) {
       const v = n.nodeValue, prev = n.previousSibling;
-      const inside = /[)\]][\uAC00-\uD7A3]/.test(v);
+      const inside = /[)\]][\uAC00-\uD7A3]/.test(v), arrow = ARROW_END.test(v);
       const after = /^[\uAC00-\uD7A3]/.test(v) && prev && prev.nodeType === 1 && /[)\]]$/.test(prev.textContent);
-      if ((inside || after) && n.parentNode && !n.parentNode.closest(SKIP)) hits.push([n, after]);
+      if ((inside || after || arrow) && n.parentNode && !n.parentNode.closest(SKIP)) hits.push([n, after]);
     }
-    hits.forEach(([n, after]) => { n.nodeValue = (after ? '\u2060' : '') + n.nodeValue.replace(HANGUL_AFTER, '$1\u2060'); });
+    hits.forEach(([n, after]) => { n.nodeValue = (after ? '\u2060' : '') + n.nodeValue.replace(HANGUL_AFTER, '$1\u2060').replace(ARROW_END, '\u00A0$1$2'); });
   };
   glue(document.body);
+
+  /* ---------- Long blocks: `text-wrap: balance` stops at six lines in Chromium, so a longer block takes `pretty` and its last line never holds a single word ---------- */
+  const prettied = new Set();
+  const rewrap = () => {
+    prettied.forEach((el) => { el.style.textWrap = ''; });
+    prettied.clear();
+    $$('p, li, dd, figcaption').filter((el) => {
+      const cs = getComputedStyle(el), lh = parseFloat(cs.lineHeight);
+      if ((cs.textWrapStyle || cs.textWrap) !== 'balance' || !lh) return false;
+      return (el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)) / lh > 6.4;
+    }).forEach((el) => { el.style.textWrap = 'pretty'; prettied.add(el); });
+  };
+  let rewrapTimer = 0;
+  rewrapSoon = () => { if (!rewrapTimer) rewrapTimer = setTimeout(() => { rewrapTimer = 0; rewrap(); }, 300); };   // at most one pass per 300 ms
+  const born = Date.now();
+  document.addEventListener('toggle', rewrapSoon, true);   // a <details> that opens shows text that was not measured yet
+
   if ('MutationObserver' in window) {
-    new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => {
-      if (n.nodeType === 1) glue(n); else if (n.nodeType === 3 && n.parentNode) glue(n.parentNode);
-    }))).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver((list) => {
+      list.forEach((m) => m.addedNodes.forEach((n) => {
+        if (n.nodeType === 1) glue(n); else if (n.nodeType === 3 && n.parentNode) glue(n.parentNode);
+      }));
+      if (Date.now() - born < 8000) rewrapSoon();   // text that scripts add while the page loads (test log, live numbers)
+    }).observe(document.body, { childList: true, subtree: true });
   }
 
   /* ---------- Init ---------- */
@@ -380,7 +403,9 @@
   setLang(currentLang());
   if (document.fonts) {
     document.fonts.load('800 40px "Pretendard Variable"', '정박').then(paintAvatars, paintAvatars);
+    document.fonts.ready.then(rewrapSoon);
   }
+  rewrapSoon();
   let resizeTimer;
-  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(paintAvatars, 200); });
+  addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(paintAvatars, 200); rewrapSoon(); });
 })();

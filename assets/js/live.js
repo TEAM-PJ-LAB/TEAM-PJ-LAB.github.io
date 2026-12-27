@@ -13,6 +13,18 @@
     return esc(v);
   }
   function both(en, ko) { return tx({ en: en, ko: ko }); }
+  // Korean display wording for labels that arrive in English from the product repositories. Only words change; every number is shown as published.
+  var KO_NAME = { 'General coding agent': '범용 코딩 에이전트', 'AI coding agent': 'AI 코딩 에이전트', 'No tool': '도구 없음', 'File lock': '파일 잠금', 'Symbol lock (V2)': '심볼 잠금 (V2)', 'All repositories': '전체 저장소' };
+  function koText(v) {
+    return String(v).replace(/(\d[\d,]*) tasks/g, '태스크 $1건').replace(/(\d[\d,]*) pairs/g, '$1쌍').replace(/(\d[\d,]*) runs each/g, '각 $1회 실행')
+      .replace(/regression check/g, '회귀 확인').replace(/\bengine /g, '엔진 ');
+  }
+  function name(n) { return typeof n !== 'string' ? tx(n) : KO_NAME[n] ? both(n, KO_NAME[n]) : esc(n); }
+  function loc(v) {
+    if (v && typeof v === 'object') return tx({ en: v.en, ko: koText(v.ko || v.en) });
+    var k = koText(v);
+    return k === String(v) ? esc(v) : both(v, k);
+  }
   function num(n) { return typeof n === 'number' ? n.toLocaleString('en-US') : esc(n); }
 
   var BETTER = { high: both('Higher is better.', '높을수록 좋습니다.'), low: both('Lower is better.', '낮을수록 좋습니다.') };
@@ -24,7 +36,7 @@
 
   function legend(items) {
     return '<p class="lv-legend">' + items.map(function (s) {
-      return '<span><i class="lv-sw lv-bar--' + esc(s.role || 'alt') + '"></i>' + tx(s.name) + '</span>';
+      return '<span><i class="lv-sw lv-bar--' + esc(s.role || 'alt') + '"></i>' + name(s.name) + '</span>';
     }).join('') + '</p>';
   }
 
@@ -44,10 +56,10 @@
     }).join('') + '</div>' : '';
     var panes = b.variants.map(function (v, i) {
       return '<div class="lv-groups" data-pane="' + i + '"' + (i ? ' hidden' : '') + '>' + v.groups.map(function (g, k) {
-        return '<div class="lv-group"' + (k >= FOLD ? ' data-extra' : '') + '><p class="lv-group__k"><b>' + esc(g.label) + '</b>' +
-          (g.sub ? '<small>' + tx(g.sub) + '</small>' : '') + '</p>' + g.bars.map(function (x) {
+        return '<div class="lv-group"' + (k >= FOLD ? ' data-extra' : '') + '><p class="lv-group__k"><b>' + name(g.label) + '</b>' +
+          (g.sub ? '<small>' + loc(g.sub) + '</small>' : '') + '</p>' + g.bars.map(function (x) {
             var w = max ? Math.max(x.v > 0 ? 0.8 : 0, Math.min(100, 100 * x.v / max)) : 0;
-            return '<div class="lv-row" tabindex="0" data-tip="' + esc(x.tip || x.name + ': ' + x.text) + '"><span class="lv-row__n">' + esc(x.name) +
+            return '<div class="lv-row" tabindex="0" data-tip="' + esc(x.tip || x.name + ': ' + x.text) + '"><span class="lv-row__n">' + name(x.name) +
               '</span><span class="lv-track"><i class="lv-bar lv-bar--' + esc(x.role || 'alt') + '" style="width:' + w.toFixed(2) + '%"></i></span><b>' + esc(x.text) + '</b></div>';
           }).join('') + '</div>';
       }).join('') + '</div>';
@@ -58,7 +70,9 @@
   }
 
   function line(b) {
-    var W = 720, H = 300, L = 40, R = 16, T = 14, B = 30;
+    // Drawn at about one unit per pixel for the screen it loads on, so axis labels keep the size of the text around them.
+    var avail = Math.min(document.documentElement.clientWidth || 1120, 1120) - 112;
+    var W = Math.max(300, Math.min(1000, avail)), small = W < 520, H = small ? 250 : 300, L = small ? 34 : 40, R = small ? 10 : 16, T = 14, B = 30;
     var pts = [];
     b.series.forEach(function (s) { s.points.forEach(function (p) { pts.push(Date.parse(p.t + 'Z')); }); });
     if (!pts.length) return '';
@@ -71,9 +85,10 @@
       var v = top * i / 4, y = Y(v).toFixed(1);
       g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y + '" y2="' + y + '" class="lv-grid"/><text x="' + (L - 8) + '" y="' + y + '" class="lv-tick" text-anchor="end" dominant-baseline="middle">' + Math.round(v) + '</text>';
     }
-    for (var k = 0; k <= 4; k++) {
-      var d = new Date(t0 + (t1 - t0) * k / 4), x = (L + (W - L - R) * k / 4).toFixed(1);
-      g += '<text x="' + x + '" y="' + (H - 8) + '" class="lv-tick" text-anchor="' + (k === 0 ? 'start' : k === 4 ? 'end' : 'middle') + '">' + d.toISOString().slice(5, 10) + '</text>';
+    var nx = small ? 3 : 4;   // fewer date labels on a narrow chart, so neighbours do not touch
+    for (var k = 0; k <= nx; k++) {
+      var d = new Date(t0 + (t1 - t0) * k / nx), x = (L + (W - L - R) * k / nx).toFixed(1);
+      g += '<text x="' + x + '" y="' + (H - 8) + '" class="lv-tick" text-anchor="' + (k === 0 ? 'start' : k === nx ? 'end' : 'middle') + '">' + d.toISOString().slice(5, 10) + '</text>';
     }
     b.series.forEach(function (s) {
       if (!s.points.length) return;
@@ -81,7 +96,7 @@
       g += '<polyline class="lv-line lv-line--' + role + '" points="' + s.points.map(function (p) { return X(p.t).toFixed(1) + ',' + Y(p.v).toFixed(1); }).join(' ') + '"/>';
       s.points.forEach(function (p) {
         var cx = X(p.t).toFixed(1), cy = Y(p.v).toFixed(1);
-        g += '<circle class="lv-dot lv-dot--' + role + '" cx="' + cx + '" cy="' + cy + '" r="4"/><circle class="lv-hit" tabindex="0" cx="' + cx + '" cy="' + cy + '" r="11" data-tip="' + esc(p.t.replace('T', ' ') + ' UTC · ' + p.tip) + '"/>';
+        g += '<circle class="lv-dot lv-dot--' + role + '" cx="' + cx + '" cy="' + cy + '" r="' + (small ? 3 : 4) + '"/><circle class="lv-hit" tabindex="0" cx="' + cx + '" cy="' + cy + '" r="' + (small ? 9 : 11) + '" data-tip="' + esc(p.t.replace('T', ' ') + ' UTC · ' + p.tip) + '"/>';
       });
     });
     return '<figure class="lv-card lv-card--wide">' + caption(b) + legend(b.series) +
@@ -116,7 +131,7 @@
     }).join('');
     return '<article class="lv-product" id="' + esc(d.id) + '">' +
       '<div class="section__head"><p class="eyebrow">' + both('Updated automatically', '자동 갱신') + '</p><h2 class="section__title">' + esc(d.name) + '</h2>' +
-      (d.tagline ? '<p class="section__lead">' + tx(d.tagline) + '</p>' : '') + '<p class="lv-meta">' + meta.join(' · ') + '</p></div>' +
+      (d.tagline ? '<p class="section__lead">' + tx(d.tagline) + '</p>' : '') + '<p class="lv-meta">' + meta.map(function (m, i) { return '<span class="nb">' + m + (i < meta.length - 1 ? ' ·' : '') + '</span>'; }).join(' ') + '</p></div>' +
       (kpis ? (d.kpi_scope ? '<p class="lv-scope">' + tx(d.kpi_scope) + '</p>' : '') + '<div class="lv-kpis">' + kpis + '</div>' : '') +
       '<div class="lv-cards">' + (d.blocks || []).map(function (b) { return RENDER[b.type] ? RENDER[b.type](b) : ''; }).join('') + '</div>' +
       '<div class="lv-notes">' + list(both('How this is measured', '측정 방법'), d.method) + list(both('Limits', '한계'), d.limits) + '</div></article>';
