@@ -1,5 +1,5 @@
 /* =========================================================
-   Team PJ — home film
+   TeamPJ — home film
    One WebGL2 canvas behind the hero and the Portwright story,
    driven by scroll: the PJ mark in 3D, then one real fix
    carried from upstream into a vendor kernel.

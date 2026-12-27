@@ -1,5 +1,5 @@
 /* =========================================================
-   Team PJ — home page motion
+   TeamPJ — home page motion
    Loaded on the home page only. Everything here is an
    enhancement: without this file, or with reduced motion,
    the page is static and complete.

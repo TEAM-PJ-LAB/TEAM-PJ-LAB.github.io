@@ -9,7 +9,7 @@ description_ko: "검증된 연구를 바탕으로 미국 대학 입시를 돕는
 
 Frontling is on the way.
 
-[Frontling](/frontling/) is Team PJ's next service: help for US college admissions, built on verified research. It starts from a published research paper and turns it into a project a high school student can actually finish, sized to their grade, weeks and laptop. Coaching comes as hints, never as the answer, so the research in a student's application is their own.
+[Frontling](/frontling/) is TeamPJ's next service: help for US college admissions, built on verified research. It starts from a published research paper and turns it into a project a high school student can actually finish, sized to their grade, weeks and laptop. Coaching comes as hints, never as the answer, so the research in a student's application is their own.
 
 ## Where it stands
 
@@ -25,7 +25,7 @@ For our first pilot, we're looking for high school students preparing to apply t
 
 Frontling이 곧 찾아옵니다.
 
-[Frontling](/frontling/)은 Team PJ의 다음 서비스로, 검증된 자료를 바탕으로 미국 대학 입시를 도와줍니다. 실제 발표된 연구 논문에서 출발해, 고등학생이 끝까지 해낼 수 있는 연구 과제를 학년 · 기간 · 노트북 환경에 맞춰 설계합니다. 코칭은 정답이 아닌 힌트로만 하기 때문에, 지원서에 담기는 연구는 온전히 학생 자신의 것입니다.
+[Frontling](/frontling/)은 TeamPJ의 다음 서비스로, 검증된 자료를 바탕으로 미국 대학 입시를 도와줍니다. 실제 발표된 연구 논문에서 출발해, 고등학생이 끝까지 해낼 수 있는 연구 과제를 학년 · 기간 · 노트북 환경에 맞춰 설계합니다. 코칭은 정답이 아닌 힌트로만 하기 때문에, 지원서에 담기는 연구는 온전히 학생 자신의 것입니다.
 
 ## 지금은
 

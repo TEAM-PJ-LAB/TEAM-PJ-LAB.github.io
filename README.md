@@ -1,8 +1,8 @@
-# Team PJ — Software & Ventures
+# TeamPJ — Software & Ventures
 
-Team PJ 공식 웹사이트 · https://team-pj-lab.github.io (한국어 / English)
+TeamPJ 공식 웹사이트 · https://team-pj-lab.github.io (한국어 / English)
 
-Team PJ는 소프트웨어를 중심으로 다양한 사업을 설계하고 운영하는 회사입니다. PJ는 **Pioneering Journey**의 약자입니다.
+TeamPJ는 소프트웨어를 중심으로 다양한 사업을 설계하고 운영하는 회사입니다. PJ는 **Pioneering Journey**의 약자입니다.
 
 - **CEO** 정우진 (Jung Woojin) · **CTO** 박부건 (Park Bugeon) · **CCO**(Chief Communications Officer) 이언석 (Lee Eonseok)
 - **Contact** — pj.southkorea@gmail.com (대외 연락: 이언석)
@@ -13,8 +13,8 @@ GitHub Pages가 Jekyll로 빌드합니다. 공통 틀은 `_layouts/default.html`
 
 | | |
 |---|---|
-| `index.html` | 홈. 히어로(회사 한 줄 소개 + 주력 제품 Portwright가 하는 일, 제품 색인) · 스크롤 3D 필름(`assets/js/film.js`) · Portwright 무대(held-out 세트 수치, 릴리스 전체 결과, 테스트 로그) · 제품 카드(Interlock · CISS · Frontling) · 회사 소개 · 기술 · 실적 요약 · 소식 · 팀 · 투자자 · 연락처. 홈의 Portwright 수치는 손으로 적지 않습니다: held-out 수치는 `/live/data/portwright.json`, 테스트 로그는 제품 사이트의 `progress.json`을 볼 때마다 읽고, 릴리스 전체 결과(`_includes/portwright-release.html`)만 제품 사이트 수치(2026-12-24 제품 소개서 기준)를 옮겨 적은 것이라 제품 사이트와 함께 고칩니다. 홈 실적(`#achievements`)은 Team PJ 이름으로 받은 상만 보여 주고 실적 페이지로 연결 |
-| `track-record/index.html` | 실적 (Team PJ 이름으로 받은 상 · 선정 · 구성원 개인 수상 · 제품 수치). 수상을 추가하면 홈 실적에도 같은 항목을 넣습니다 |
+| `index.html` | 홈. 히어로(회사 한 줄 소개 + 주력 제품 Portwright가 하는 일, 제품 색인) · 스크롤 3D 필름(`assets/js/film.js`) · Portwright 무대(held-out 세트 수치, 릴리스 전체 결과, 테스트 로그) · 제품 카드(Interlock · CISS · Frontling) · 회사 소개 · 기술 · 실적 요약 · 소식 · 팀 · 투자자 · 연락처. 홈의 Portwright 수치는 손으로 적지 않습니다: held-out 수치는 `/live/data/portwright.json`, 테스트 로그는 제품 사이트의 `progress.json`을 볼 때마다 읽고, 릴리스 전체 결과(`_includes/portwright-release.html`)만 제품 사이트 수치(2026-12-24 제품 소개서 기준)를 옮겨 적은 것이라 제품 사이트와 함께 고칩니다. 홈 실적(`#achievements`)은 TeamPJ 이름으로 받은 상만 보여 주고 실적 페이지로 연결 |
+| `track-record/index.html` | 실적 (TeamPJ 이름으로 받은 상 · 선정 · 구성원 개인 수상 · 제품 수치). 수상을 추가하면 홈 실적에도 같은 항목을 넣습니다 |
 | `frontling/index.html` | Frontling 소개 (개발 중 · 왜 · 작동 방식 · 힌트 사다리 · 학생이 얻는 것 · 현황 · 파일럿 문의). 아이콘은 `_includes/frontling-logo.html`, 마일스톤 그림은 `_includes/frontling-trail.html` |
 | `portwright/index.html` | Portwright 소개 (릴리스 전체 결과 · 숫자 띠 · 작동 방식 · 출력 예시 · 실험 결과와 테스트 로그 · CRA에서 맡는 부분 · 현재 상태 · 문의). 수치와 현재 상태는 제품 전용 사이트(`TEAM-PJ-LAB/portwright-site`, https://team-pj-lab.github.io/portwright-site/)와 같아야 하며, 그 사이트가 바뀌면 여기도 함께 고칩니다. 사례 그림은 `_includes/portwright-log.html`, 출력 예시는 `_includes/portwright-scan.html`(초기 엔진 0.37.0으로 만든 실제 스캔 1회), 릴리스 전체 결과는 `_includes/portwright-release.html`(홈 · `/results/`와 공유), 테스트 로그는 `_includes/portwright-testlog.html` |
 | 제품 페이지 공통 틀 | 4개 제품 페이지(Portwright · Frontling · Interlock · CISS)는 같은 다섯 덩어리 구성입니다: ① 제목 한 줄 + 큰 제품 화면(`.pp-hero` · `.pp-shot` · `.win`) ② 큰 제목 없는 숫자 띠(`.pp-strip`) ③ 기능 2~3줄, 기능마다 그 기능의 실제 화면을 좌우 번갈아(`.pp-feats` · `.pp-feat` · `.pp-feat--flip`) ④ 실험 결과(있는 제품만, 긴 설명은 접기 `.pp-more`) ⑤ 현재 상태 카드(만든 것 · 한계 · 다음 할 일). 화면 속 내용은 실제 출력 · 스크린샷만 씁니다: Portwright는 `sample/rpi-6.12` 스캔 파일, Interlock은 데모 영상 속 대시보드 문구, CISS · Frontling은 각 사이트의 실제 화면(`assets/ciss/`, `assets/frontling/`) |

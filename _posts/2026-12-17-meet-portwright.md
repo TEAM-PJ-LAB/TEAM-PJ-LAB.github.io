@@ -9,7 +9,7 @@ description_ko: "Portwright는 벤더 커널에 빠진 리눅스 보안 수정�
 
 Routers, gateways and industrial boards often run a Linux kernel that the chip vendor froze years ago. New security fixes keep landing upstream, but many no longer fit that old tree: on NXP linux-imx lf-5.15.y, 15 of 40 recent fixes did not apply or compile as they were. Someone has to port each one by hand, and under the EU Cyber Resilience Act, vulnerability reporting obligations for manufacturers apply from September 11, 2026.
 
-[Portwright by Team PJ](/portwright/) does that work. It finds the stable fixes with a CVE that a vendor kernel does not have and sets aside the ones that cannot affect the board's configuration, giving a reason for each. It ports the rest: patch tools first, and an AI agent only for the hunks they cannot apply. Every patch must build under the board's configuration, and the output is the patches, a report and VEX (OpenVEX and CycloneDX).
+[Portwright by TeamPJ](/portwright/) does that work. It finds the stable fixes with a CVE that a vendor kernel does not have and sets aside the ones that cannot affect the board's configuration, giving a reason for each. It ports the rest: patch tools first, and an AI agent only for the hunks they cannot apply. Every patch must build under the board's configuration, and the output is the patches, a report and VEX (OpenVEX and CycloneDX).
 
 ## Where it stands
 
@@ -31,7 +31,7 @@ If your devices ship a vendor Linux kernel, we are looking for embedded device m
 
 공유기, 게이트웨이, 산업용 보드에는 칩 벤더가 몇 년 전에 멈춰 둔 리눅스 커널이 들어가 있는 경우가 많습니다. upstream에는 새 보안 수정이 계속 들어오지만, 상당수는 그 오래된 트리에 맞지 않습니다. NXP linux-imx lf-5.15.y에서는 최근 수정 40건 중 15건이 그대로는 적용되지 않거나 컴파일되지 않았습니다. 누군가 하나하나 손으로 옮겨야 하고, EU 사이버 복원력법(CRA)에 따라 2026년 9월 11일부터 제조사의 취약점 보고 의무가 적용됩니다.
 
-[Portwright by Team PJ](/portwright/)가 이 일을 합니다. 벤더 커널에 없는 CVE 붙은 stable 수정을 찾고, 보드 설정에 영향이 없는 수정은 이유를 적어 걸러 냅니다. 나머지는 옮깁니다. 패치 도구를 먼저 쓰고, 그래도 안 되는 hunk만 AI 에이전트가 다시 씁니다. 모든 패치는 보드 설정에서 빌드되어야 하며, 결과로 패치 · 보고서 · VEX(OpenVEX, CycloneDX)를 만듭니다.
+[Portwright by TeamPJ](/portwright/)가 이 일을 합니다. 벤더 커널에 없는 CVE 붙은 stable 수정을 찾고, 보드 설정에 영향이 없는 수정은 이유를 적어 걸러 냅니다. 나머지는 옮깁니다. 패치 도구를 먼저 쓰고, 그래도 안 되는 hunk만 AI 에이전트가 다시 씁니다. 모든 패치는 보드 설정에서 빌드되어야 하며, 결과로 패치 · 보고서 · VEX(OpenVEX, CycloneDX)를 만듭니다.
 
 ## 지금 어디까지 왔나
 

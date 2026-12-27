@@ -1,5 +1,5 @@
 /* =========================================================
-   Team PJ — board admin (no server, no database)
+   TeamPJ — board admin (no server, no database)
    The board is the Markdown in _posts/. Saving happens on github.com and is
    authorized by GitHub (write access to the repo). The ID/password below only
    reveals the admin UI on this site; it is not a security boundary.
