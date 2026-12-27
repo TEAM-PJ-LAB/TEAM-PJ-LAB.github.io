@@ -27,6 +27,7 @@ GitHub Pages가 Jekyll로 빌드합니다. 공통 틀은 `_layouts/default.html`
 | `_layouts/` | 공통 틀(`default.html`)과 글 틀(`post.html`) |
 | `assets/css/style.css` · `assets/js/main.js` | 흰 바탕 · 검정 · 로고 주황(`--brand`) 기반에 테크 레이어(파일 끝의 "Tech layer" 블록: 시스템 바, JetBrains Mono 라벨 `--mono`, 설계도 격자, 번호 붙은 섹션, 모서리 괄호 카드, 검은 기술 섹션과 푸터) · 그래프 막대 성장 · 툴팁 · 언어 전환 · 메뉴 · 댓글(giscus) · Portwright 테스트 로그 읽기 |
 | 시스템 바 · 테스트 로그 | 모든 페이지 맨 위의 검은 띠(`_layouts/default.html`의 `.sysbar`)와 `[data-testlog]` 목록은 `main.js`가 제품 사이트의 `/portwright-site/progress.json`을 읽어 채웁니다. 그 로그에 항목을 추가하면 이 사이트에도 다음 방문부터 보입니다. 여기에는 아무것도 적지 않습니다 |
+| `assets/deck/` | 투자자 섹션(`#investors`)에 올린 문서. Portwright는 「문서표준」 양식의 제품 소개서(보안 등급 공개, 2026-12-24)를 `Portwright_Product_Brief_KO.pdf` · `Portwright_Product_Brief_EN.pdf`로 올리고, 새 판이 나오면 같은 이름으로 덮어씁니다. 예전 `Team_PJ_Portwright_Short_Deck.pdf` 주소는 이미 공유된 링크가 깨지지 않게 영문 제품 소개서로 바꿔 두었습니다. 보안 등급이 대외비인 문서는 여기에 올리지 않습니다 |
 | 푸터 빌드 표시 | 푸터 맨 아래에 사이트를 빌드한 시각과 커밋(`site.github.build_revision`)이 찍힙니다 |
 
 ## 게시판 관리 (로그인한 사람만)
