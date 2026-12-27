@@ -353,6 +353,28 @@
     }).catch(() => { logLists.forEach((box) => { box.dataset.state = 'failed'; }); });
   }
 
+  /* ---------- Korean line breaking: a particle stays with the bracket it follows ----------
+     Even with word-break: keep-all a line may break between ")" and the Hangul after it ("…(CRA)" / "이 …").
+     A word joiner (U+2060) after the bracket prevents that: it has no width and is not read aloud.
+     Text added later (test log, live numbers) is handled as it arrives. */
+  const HANGUL_AFTER = /([)\]])(?=[\uAC00-\uD7A3])/g, SKIP = 'script, style, textarea, code, pre';
+  const glue = (root) => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), hits = [];
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      const v = n.nodeValue, prev = n.previousSibling;
+      const inside = /[)\]][\uAC00-\uD7A3]/.test(v);
+      const after = /^[\uAC00-\uD7A3]/.test(v) && prev && prev.nodeType === 1 && /[)\]]$/.test(prev.textContent);
+      if ((inside || after) && n.parentNode && !n.parentNode.closest(SKIP)) hits.push([n, after]);
+    }
+    hits.forEach(([n, after]) => { n.nodeValue = (after ? '\u2060' : '') + n.nodeValue.replace(HANGUL_AFTER, '$1\u2060'); });
+  };
+  glue(document.body);
+  if ('MutationObserver' in window) {
+    new MutationObserver((list) => list.forEach((m) => m.addedNodes.forEach((n) => {
+      if (n.nodeType === 1) glue(n); else if (n.nodeType === 3 && n.parentNode) glue(n.parentNode);
+    }))).observe(document.body, { childList: true, subtree: true });
+  }
+
   /* ---------- Init ---------- */
   $('#year').textContent = new Date().getFullYear();
   setLang(currentLang());
