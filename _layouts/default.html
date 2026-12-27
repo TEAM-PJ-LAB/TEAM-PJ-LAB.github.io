@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="/assets/css/style.css?v=49">
+  <link rel="stylesheet" href="/assets/css/style.css?v=50">
 
   <script>
     (function () {
@@ -80,13 +80,13 @@
 <body>
 
   <!-- ============ SYSTEM BAR: the newest public test of the main product, read from the product site's log (main.js) ============ -->
-  <div class="sysbar"{% unless page.admin %} data-sysbar="/portwright-site/progress.json"{% endunless %}>
+  <aside class="sysbar" aria-label="Portwright test status"{% unless page.admin %} data-sysbar="/portwright-site/progress.json"{% endunless %}>
     <div class="container sysbar__inner">
       <p class="sysbar__id"><i class="sysbar__led" aria-hidden="true"></i><b>TeamPJ</b><span class="en">Software company · South Korea · since 2026</span><span class="ko">소프트웨어 회사 · 대한민국 · 2026년 시작</span></p>
       <p class="sysbar__feed" data-sysbar-feed hidden></p>
-      <a class="sysbar__link" href="https://team-pj-lab.github.io/portwright-site/progress.html"><span class="en">Portwright test log</span><span class="ko">Portwright 테스트 로그</span> <span aria-hidden="true">↗</span></a>
+      <a class="sysbar__link" href="https://team-pj-lab.github.io/portwright-site/progress.html" aria-label="Portwright test log"><span class="en">Portwright test log</span><span class="ko">Portwright 테스트 로그</span> <span aria-hidden="true">↗</span></a>
     </div>
-  </div>
+  </aside>
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
@@ -165,10 +165,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/assets/js/main.js?v=11" defer></script>
+  <script src="/assets/js/main.js?v=12" defer></script>
   {%- if page.home %}
-  <script src="/assets/js/film.js?v=3" defer></script>
-  <script src="/assets/js/home.js?v=4" defer></script>
+  <script src="/assets/js/film.js?v=4" defer></script>
+  <script src="/assets/js/home.js?v=5" defer></script>
   {%- endif %}
   {%- if page.admin %}
   <script src="/assets/js/admin.js?v=4" defer></script>

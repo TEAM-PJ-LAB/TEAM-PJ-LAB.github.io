@@ -28,7 +28,7 @@ description: "Interlock experiment E12: semantic conflicts, changes that merge c
 
     <section class="page-head">
       <div class="container container--narrow">
-        <p class="eyebrow"><a href="/apps/#interlock">Interlock</a> · <span class="en">Experiment E12</span><span class="ko">실험 E12</span></p>
+        <p class="eyebrow"><a href="/apps/">Interlock</a> · <span class="en">Experiment E12</span><span class="ko">실험 E12</span></p>
         <h1 class="page-head__title"><span class="en">Semantic conflicts, caught before the merge</span><span class="ko">의미 충돌, 병합 전에 잡기</span></h1>
         <p class="page-head__lead">
           <span class="en">Most of what breaks parallel agents is not a merge conflict. One agent renames a record key or makes a function refuse a new case; another agent’s new code, written at the same time, still uses the old behaviour. Git merges both cleanly and the result is wrong. E12 measures how many of these Interlock catches while the agents work, on sets nobody had seen, against five targets we fixed before measuring.</span><span class="ko">병렬 에이전트를 깨뜨리는 것은 대부분 병합 충돌이 아닙니다. 한 에이전트가 레코드 키 이름을 바꾸거나 함수가 새 경우를 거부하게 만드는 동안, 다른 에이전트가 같은 때 쓴 새 코드는 옛 동작을 그대로 씁니다. git은 둘을 깨끗이 합치지만 결과는 틀립니다. E12는 이런 충돌을 Interlock이 작업 중에 얼마나 잡는지, 아무도 본 적 없는 세트에서, 측정 전에 정한 다섯 목표로 잽니다.</span>
@@ -43,7 +43,7 @@ description: "Interlock experiment E12: semantic conflicts, changes that merge c
 
         <h2><span class="en">The five targets, on V3.23.1</span><span class="ko">다섯 목표, V3.23.1 기준</span></h2>
         <p><span class="en">We set these on 2026-10-29, before any measurement, and committed them with the criteria. A target is met only if every criterion holds; for targets 1 and 2, in each of three replay orders.</span><span class="ko">2026-10-29, 아무것도 재기 전에 기준과 함께 커밋했습니다. 기준을 모두 넘어야 달성이고, 목표 1·2는 세 가지 재생 순서 각각에서 넘어야 합니다.</span></p>
-        <div class="exp__wrap">
+        <div class="exp__wrap" tabindex="0" role="region" aria-label="Data table">
           <table>
             <thead><tr><th><span class="en">Target</span><span class="ko">목표</span></th><th class="l"><span class="en">Criterion</span><span class="ko">기준</span></th><th class="l"><span class="en">Result</span><span class="ko">결과</span></th><th><span class="en">Verdict</span><span class="ko">판정</span></th></tr></thead>
             <tbody>
@@ -67,7 +67,7 @@ description: "Interlock experiment E12: semantic conflicts, changes that merge c
         </ul>
 
         <h2><span class="en">Round by round</span><span class="ko">차수별 결과</span></h2>
-        <div class="exp__wrap">
+        <div class="exp__wrap" tabindex="0" role="region" aria-label="Data table">
           <table>
             <thead><tr><th><span class="en">Round · version</span><span class="ko">차수 · 버전</span></th><th><span class="en">1 Interface: recall · precision</span><span class="ko">1 인터페이스: 재현율 · 정밀도</span></th><th><span class="en">2 Behaviour: F1 · precision</span><span class="ko">2 동작: F1 · 정밀도</span></th><th><span class="en">3 Parallel</span><span class="ko">3 병렬</span></th><th><span class="en">4 Sonnet</span><span class="ko">4 Sonnet</span></th><th><span class="en">5 Speed</span><span class="ko">5 속도</span></th></tr></thead>
             <tbody>
@@ -86,7 +86,7 @@ description: "Interlock experiment E12: semantic conflicts, changes that merge c
 
         <h2><span class="en">Parallel as correct as serial (set M)</span><span class="ko">직렬만큼 정확한 병렬 (세트 M)</span></h2>
         <p><span class="en">A campsite codebase, six scenarios, 10 runs each per condition, Claude Haiku 5.5, V3.23.1. Serial runs the agents one after another, each merged to main before the next starts; no tool runs them all at once.</span><span class="ko">캠핑장 코드베이스, 시나리오 6개, 조건마다 10회, Claude Haiku 5.5, V3.23.1입니다. 직렬은 에이전트를 하나씩 돌리고 다음 에이전트 전에 main에 병합합니다. 도구 없음은 모두 한꺼번에 돌립니다.</span></p>
-        <div class="exp__wrap">
+        <div class="exp__wrap" tabindex="0" role="region" aria-label="Data table">
           <table>
             <thead><tr><th><span class="en">Condition</span><span class="ko">조건</span></th><th><span class="en">Correct</span><span class="ko">성공</span></th><th><span class="en">Median time</span><span class="ko">시간 중앙값</span></th><th><span class="en">Mean cost</span><span class="ko">평균 비용</span></th><th><span class="en">Merges that conflicted</span><span class="ko">충돌한 병합</span></th></tr></thead>
             <tbody>
@@ -100,7 +100,7 @@ description: "Interlock experiment E12: semantic conflicts, changes that merge c
 
         <h2><span class="en">A stronger model: Sonnet 5.5 (set N)</span><span class="ko">더 강한 모델: Sonnet 5.5 (세트 N)</span></h2>
         <p><span class="en">A laundry codebase, six scenarios, 10 runs each per condition. In E11, with Sonnet 5.5 on V3.11.0, the gap to Shepherd was +4.2 points and not clear. Here:</span><span class="ko">세탁소 코드베이스, 시나리오 6개, 조건마다 10회입니다. E11에서 Sonnet 5.5와 V3.11.0으로 잰 Shepherd와의 차이는 +4.2%p로 확실하지 않았습니다. 여기서는:</span></p>
-        <div class="exp__wrap">
+        <div class="exp__wrap" tabindex="0" role="region" aria-label="Data table">
           <table>
             <thead><tr><th><span class="en">Version</span><span class="ko">버전</span></th><th><span class="en">No tool</span><span class="ko">도구 없음</span></th><th>Shepherd</th><th class="hl">Interlock</th><th><span class="en">Interlock − Shepherd (95% CI)</span><span class="ko">Interlock − Shepherd (95% 신뢰구간)</span></th><th><span class="en">Median time · mean cost</span><span class="ko">시간 중앙값 · 평균 비용</span></th></tr></thead>
             <tbody>
@@ -114,7 +114,7 @@ description: "Interlock experiment E12: semantic conflicts, changes that merge c
 
         <h2><span class="en">Hook latency</span><span class="ko">훅 지연</span></h2>
         <p><span class="en">Development units replayed through the hooks with no model (60 units × 3 orders), V3.23.1, nothing else running. The Stop check is the merged tests, effect findings and interference runs, without the time spent waiting for peers.</span><span class="ko">개발 단위를 모델 없이 훅으로 재생했습니다(60단위 × 3순서, V3.23.1, 다른 작업 없음). 끝내기 전 검사는 병합 테스트, 효과 발견, 간섭 실행을 합한 시간이고, 동료를 기다리는 시간은 뺐습니다.</span></p>
-        <div class="exp__wrap">
+        <div class="exp__wrap" tabindex="0" role="region" aria-label="Data table">
           <table>
             <thead><tr><th><span class="en">Hook</span><span class="ko">훅</span></th><th>n</th><th>p50</th><th>p95</th></tr></thead>
             <tbody>

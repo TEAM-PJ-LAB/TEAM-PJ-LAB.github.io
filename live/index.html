@@ -96,4 +96,4 @@ description: "Evaluation numbers for TeamPJ products, computed in each product's
     <script>
       window.PJ_LIVE = [{% for f in site.static_files %}{% if f.path contains '/live/data/' and f.extname == '.json' %}"{{ f.path }}?v={{ site.time | date: '%s' }}",{% endif %}{% endfor %}];
     </script>
-    <script src="/assets/js/live.js?v=1" defer></script>
+    <script src="/assets/js/live.js?v=2" defer></script>

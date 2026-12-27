@@ -413,9 +413,9 @@ o=vec4(c+(hash(gl_FragCoord.xy+fract(uTime)*71.0)-0.5)*uGrain,1.0);}`);
   const tagBox = $('.hm-film__tags'), caps = $$('.hm-cap').map((el) => ({ el, a: +el.dataset.a, b: +el.dataset.b }));
   const fix = { p: [0, 0, 0] };
   const TAGS = [
-    ['upstream Linux', () => add(UPST, [0, uy(7) + 0.75, 0]), 2.75, 3.8], ['upstream Linux', () => add(UPST, [0, uy(7) + 0.75, 0]), 5.45, 6.3], ['vendor kernel · NXP lf-5.15.y', () => add(VEND, [0, vy(4) + 0.6, 0]), 2.6, 6.3],
+    ['upstream Linux', () => add(UPST, [0, uy(7) + 0.75, 0]), 2.75, 3.8], ['upstream Linux', () => add(UPST, [0, uy(7) + 0.75, 0]), 5.45, 6.3], [['vendor kernel · NXP lf-5.15.y', '벤더 커널 · NXP lf-5.15.y'], () => add(VEND, [0, vy(4) + 0.6, 0]), 2.6, 6.3],
     ['CVE-2026-68467', () => add(fix.p, [0, 0.12, 0]), 3.15, 5.05, 1], ['Portwright', () => add(GATE, [0, 1.15, 0]), 4.2, 5.05], ['QEMU', () => add(VEND, [1.5, vy(0) - 0.2, 1.0]), 5.72, 6.3],
-  ].map(([text, at, a, b, side]) => { const el = document.createElement('span'); el.className = `hm-film__tag${side ? ' hm-film__tag--side' : ''}`; el.textContent = text; tagBox.append(el); return { el, at, a, b, side }; });
+  ].map(([text, at, a, b, side]) => { const el = document.createElement('span'); el.className = `hm-film__tag${side ? ' hm-film__tag--side' : ''}`; if (Array.isArray(text)) el.innerHTML = `<span class="en">${text[0]}</span><span class="ko">${text[1]}</span>`; else el.textContent = text; tagBox.append(el); return { el, at, a, b, side }; });
   const rail = $$('.hm-film__rail i'), hint = $('.hm-film__hint'), stamp = $('.hm-cap__stamp'), skip = $('.hm-film__skip');
 
   /* ---------- State ---------- */
@@ -429,7 +429,11 @@ o=vec4(c+(hash(gl_FragCoord.xy+fract(uTime)*71.0)-0.5)*uGrain,1.0);}`);
     targets(canvas.width, canvas.height, MODES[mode][0], MODES[mode][1]);
     top0 = root.getBoundingClientRect().top + window.scrollY;
   };
-  const goTo = (at, smooth) => window.scrollTo({ top: top0 + at * H, behavior: smooth ? 'smooth' : 'instant' });
+  /* Past the hero the story plays back over less scrolling than its own timeline: RATE screens of scroll for one unit of story.
+     The track heights in style.css (.hm-film__track) are sized for these two rates; change them together. */
+  const HOLD = 1.3, narrow = window.matchMedia('(max-width: 820px)'), rate = () => (narrow.matches ? 0.72 : 0.8);   /* the same breakpoint as the track heights */
+  const warp = (x) => (x <= HOLD ? x : HOLD + (x - HOLD) / rate()), unwarp = (at) => (at <= HOLD ? at : HOLD + (at - HOLD) * rate());
+  const goTo = (at, smooth) => window.scrollTo({ top: top0 + unwarp(at) * H, behavior: smooth ? 'smooth' : 'instant' });
 
   /* ---------- One frame ---------- */
   const frame = (now) => {
@@ -442,7 +446,7 @@ o=vec4(c+(hash(gl_FragCoord.xy+fract(uTime)*71.0)-0.5)*uGrain,1.0);}`);
   const draw = (now) => {
     const dt = min(0.05, (now - last) / 1000 || 0.016), t = (now - t0) / 1000;
     last = now;
-    s = (window.scrollY - top0) / H;
+    s = warp((window.scrollY - top0) / H);
     sd = sd < 0 ? s : sd + (s - sd) * (1 - exp(-dt * 9));
     ptr.sx += (ptr.x - ptr.sx) * (1 - exp(-dt * 5)); ptr.sy += (ptr.y - ptr.sy) * (1 - exp(-dt * 5));
     const S = sd, asp = W / H, tall = W < 821, dk = ss(seg(S, 0.82, 1.14));

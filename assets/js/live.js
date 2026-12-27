@@ -93,7 +93,7 @@
     var rows = b.rows.map(function (r) {
       return '<tr>' + r.map(function (c) { return '<td' + (typeof c === 'number' ? ' class="lv-num"' : '') + '>' + num(c) + '</td>'; }).join('') + '</tr>';
     }).join('');
-    var t = '<div class="lv-tablewrap"><table class="lv-table"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>';
+    var t = '<div class="lv-tablewrap" tabindex="0" role="region" aria-label="Data table"><table class="lv-table"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>';
     if (b.collapsed) return '<details class="lv-card lv-card--wide lv-details"><summary>' + tx(b.title) + ' <small>(' + b.rows.length + ')</small></summary>' + t + '</details>';
     return '<figure class="lv-card lv-card--wide">' + caption(b) + t + '</figure>';
   }

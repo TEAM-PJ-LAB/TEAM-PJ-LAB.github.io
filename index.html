@@ -25,18 +25,18 @@ description: "TeamPJ (PJ stands for Pioneering Journey) builds Portwright, which
           <li class="hm-cap" data-a="3.4" data-b="4.1">
             <p class="hm-cap__n">02 <i>/ 04</i></p>
             <h3><span class="en">Taken as it is, the fix does not fit.</span><span class="ko">그대로 가져오면 맞지 않습니다.</span></h3>
-            <ul class="hm-cap__log"><li data-v="fail"><span>does not compile: <code>spi_get_device_match_data()</code> is not in the vendor tree</span></li></ul>
+            <ul class="hm-cap__log"><li data-v="fail"><span><span class="en">does not compile: <code>spi_get_device_match_data()</code> is not in the vendor tree</span><span class="ko">컴파일 실패: 벤더 트리에 없는 함수 <code>spi_get_device_match_data()</code></span></span></li></ul>
           </li>
           <li class="hm-cap" data-a="4.2" data-b="5.08">
             <p class="hm-cap__n">03 <i>/ 04</i></p>
             <h3><span class="en">Portwright ports it to the vendor kernel.</span><span class="ko">Portwright가 벤더 커널에 맞게 옮깁니다.</span></h3>
             <p class="hm-cap__d"><span class="en">Patch tools first. AI only where they fail.</span><span class="ko">패치 도구가 먼저, 안 되는 곳만 AI가.</span></p>
-            <ul class="hm-cap__log"><li data-v="pass"><span>backport applies and builds for arm64</span></li></ul>
+            <ul class="hm-cap__log"><li data-v="pass"><span><span class="en">backport applies and builds for arm64</span><span class="ko">백포트 적용, arm64 빌드 통과</span></span></li></ul>
           </li>
           <li class="hm-cap" data-a="5.2" data-b="6.7">
-            <p class="hm-cap__n">04 <i>/ 04</i><em class="hm-cap__stamp">verified</em></p>
+            <p class="hm-cap__n">04 <i>/ 04</i><em class="hm-cap__stamp"><span class="en">verified</span><span class="ko">검증 완료</span></em></p>
             <h3><span class="en">Built, compared with upstream, booted.</span><span class="ko">빌드하고, upstream 수정과 비교하고, 부팅합니다.</span></h3>
-            <ul class="hm-cap__log"><li data-v="pass"><span>judged equivalent to the upstream fix</span></li><li data-v="pass"><span>kernel with all 40 R2 fixes boots in QEMU</span></li></ul>
+            <ul class="hm-cap__log"><li data-v="pass"><span><span class="en">judged equivalent to the upstream fix</span><span class="ko">upstream 수정과 같은 변경으로 판정</span></span></li><li data-v="pass"><span><span class="en">kernel with all 40 R2 fixes boots in QEMU</span><span class="ko">R2 수정 40건을 모두 넣은 커널이 QEMU에서 부팅</span></span></li></ul>
             <p class="hm-cap__f"><span class="en">A real case from Portwright round 2 (R2), NXP lf-5.15.y</span><span class="ko">Portwright 2차 실험(R2)의 실제 사례, NXP lf-5.15.y</span></p>
           </li>
         </ol>
@@ -90,13 +90,13 @@ description: "TeamPJ (PJ stands for Pioneering Journey) builds Portwright, which
             </p>
           </div>
           <figure class="hm-pipe reveal" aria-label="How Portwright handled CVE-2026-68467">
-            <p class="hm-pipe__top"><b>CVE-2026-68467</b><span class="en">one fix, step by step</span><span class="ko">수정 하나가 지나가는 과정</span><em class="hm-pipe__stamp">verified</em></p>
+            <p class="hm-pipe__top"><b>CVE-2026-68467</b><span class="en">one fix, step by step</span><span class="ko">수정 하나가 지나가는 과정</span><em class="hm-pipe__stamp"><span class="en">verified</span><span class="ko">검증 완료</span></em></p>
             <div class="hm-pipe__rail">
               <ol class="hm-pipe__steps">
-                <li data-v="fail"><i aria-hidden="true"></i><b>upstream</b><span>does not compile: <code>spi_get_device_match_data()</code> is not in the vendor tree</span></li>
-                <li data-v="pass"><i aria-hidden="true"></i><b>portwright</b><span>backport applies and builds for arm64</span></li>
-                <li data-v="pass"><i aria-hidden="true"></i><b>check</b><span>judged equivalent to the upstream fix</span></li>
-                <li data-v="pass"><i aria-hidden="true"></i><b>boot</b><span>kernel with all 40 R2 fixes boots in QEMU</span></li>
+                <li data-v="fail"><i aria-hidden="true"></i><b>upstream</b><span><span class="en">does not compile: <code>spi_get_device_match_data()</code> is not in the vendor tree</span><span class="ko">컴파일 실패: 벤더 트리에 없는 함수 <code>spi_get_device_match_data()</code></span></span></li>
+                <li data-v="pass"><i aria-hidden="true"></i><b>portwright</b><span><span class="en">backport applies and builds for arm64</span><span class="ko">백포트 적용, arm64 빌드 통과</span></span></li>
+                <li data-v="pass"><i aria-hidden="true"></i><b>check</b><span><span class="en">judged equivalent to the upstream fix</span><span class="ko">upstream 수정과 같은 변경으로 판정</span></span></li>
+                <li data-v="pass"><i aria-hidden="true"></i><b>boot</b><span><span class="en">kernel with all 40 R2 fixes boots in QEMU</span><span class="ko">R2 수정 40건을 모두 넣은 커널이 QEMU에서 부팅</span></span></li>
               </ol>
             </div>
             <figcaption><span class="en">A real case from Portwright round 2 (R2), NXP lf-5.15.y</span><span class="ko">Portwright 2차 실험(R2)의 실제 사례, NXP lf-5.15.y</span></figcaption>
@@ -117,7 +117,7 @@ description: "TeamPJ (PJ stands for Pioneering Journey) builds Portwright, which
           <ol class="hm-race__list"></ol>
         </div>
 {% include portwright-release.html class="hm-shot reveal" %}
-{% include portwright-testlog.html class="tlog--night reveal" limit="6" %}
+{% include portwright-testlog.html class="tlog--night reveal" limit="4" %}
       </div>
     </section>
 
@@ -310,78 +310,66 @@ description: "TeamPJ (PJ stands for Pioneering Journey) builds Portwright, which
           <p class="eyebrow"><span class="en">Team</span><span class="ko">팀</span></p>
           <h2 class="section__title"><span class="en">Our team.</span><span class="ko">팀 소개.</span></h2>
         </div>
-        <div class="grid grid--3 team-grid">
-          <article class="card founder reveal">
-            <header class="founder__head">
-              <img class="founder__photo" style="object-position:60% 15%" src="/assets/founders/jung-woojin.jpg" width="640" height="800" alt="Jung Woojin" loading="lazy">
-              <div>
-                <h3 class="founder__name"><span class="en">Jung Woojin <span class="founder__alt">정우진</span></span><span class="ko">정우진 <span class="founder__alt">Jung Woojin</span></span></h3>
-                <p class="founder__title"><span class="en">Co-founder &amp; CEO</span><span class="ko">공동대표 · CEO</span></p>
-              </div>
-            </header>
-            <p class="founder__bio">
-              <span class="en">As co-founder and CEO, Woojin leads business and product with Bugeon and supports engineering.</span>
-              <span class="ko">공동창업자이자 CEO로서 박부건과 함께 경영과 제품을 이끌고, 개발을 보조합니다.</span>
-            </p>
-            <p class="founder__win">
-              <span class="en">Builds rockets as vice-president of ARION, DGIST's rocket club. Special Prize, Korea's National Science Exhibition (2025).</span>
-              <span class="ko">DGIST 로켓 동아리 ARION 부대표로 로켓을 만듭니다. 국가과학전람회 특상(2025).</span>
-            </p>
-            <dl class="founder__meta">
-              <div><dt><span class="en">Focus</span><span class="ko">담당</span></dt><dd><span class="en">Company · Product · Engineering support</span><span class="ko">경영 · 제품 · 개발 보조</span></dd></div>
-              <div><dt><span class="en">School</span><span class="ko">학교</span></dt><dd>DGIST</dd></div>
-              <div class="founder__meta-wide"><dt><span class="en">Contact</span><span class="ko">연락처</span></dt><dd><a href="mailto:jeromesone@gmail.com">jeromesone@gmail.com</a></dd></div>
-            </dl>
-            <p class="more founder__more"><a href="/team/jung-woojin/"><span class="en">Woojin's profile</span><span class="ko">정우진 프로필 보기</span> <span aria-hidden="true">→</span></a></p>
-          </article>
-          <article class="card founder reveal">
-            <header class="founder__head">
-              <img class="founder__photo" src="/assets/founders/park-bugeon.jpg?v=20261226" width="358" height="447" alt="Park Bugeon" loading="lazy">
-              <div>
-                <h3 class="founder__name"><span class="en">Park Bugeon <span class="founder__alt">박부건</span></span><span class="ko">박부건 <span class="founder__alt">Park Bugeon</span></span></h3>
-                <p class="founder__title"><span class="en">Co-founder &amp; CTO</span><span class="ko">공동대표 · CTO</span></p>
-              </div>
-            </header>
-            <p class="founder__bio">
-              <span class="en">As co-founder and CTO, Bugeon leads business and product with Woojin and heads engineering and technology.</span>
-              <span class="ko">공동창업자이자 CTO로서 정우진과 함께 경영과 제품을 이끌고, 개발과 기술을 총괄합니다.</span>
-            </p>
-            <p class="founder__win">
-              <span class="en">Gold Award (1st of 176 projects), CSC Winter Sparkathon 2026. Previously part-time CTO of a 10-developer startup; trained a 53M-parameter Korean language model from scratch.</span>
-              <span class="ko">CSC Winter Sparkathon 2026 금상(출품작 176개 중 1위). 개발자 10명 스타트업의 파트타임 CTO 경험, 5,300만 파라미터 한국어 모델을 처음부터 학습.</span>
-            </p>
-            <dl class="founder__meta">
-              <div><dt><span class="en">Focus</span><span class="ko">담당</span></dt><dd><span class="en">Company · Product · Engineering · Tech</span><span class="ko">경영 · 제품 · 개발 · 기술</span></dd></div>
-              <div><dt><span class="en">School</span><span class="ko">학교</span></dt><dd><span class="en">High school</span><span class="ko">고등학교</span></dd></div>
-              <div class="founder__meta-wide"><dt><span class="en">Contact</span><span class="ko">연락처</span></dt><dd><a href="mailto:bugeon.pk@gmail.com">bugeon.pk@gmail.com</a></dd></div>
-              <div class="founder__meta-wide"><dt><span class="en">Portfolio</span><span class="ko">포트폴리오</span></dt><dd><a href="https://bugeon.vercel.app/" target="_blank" rel="noopener">bugeon.vercel.app</a></dd></div>
-            </dl>
-            <p class="more founder__more"><a href="/team/park-bugeon/"><span class="en">Bugeon's profile</span><span class="ko">박부건 프로필 보기</span> <span aria-hidden="true">→</span></a></p>
-          </article>
-          <article class="card founder reveal">
-            <header class="founder__head">
-              <img class="founder__photo" src="/assets/founders/lee-eonseok-card.jpg" width="640" height="800" alt="Lee Eonseok" loading="lazy">
-              <div>
-                <h3 class="founder__name"><span class="en">Lee Eonseok <span class="founder__alt">이언석</span></span><span class="ko">이언석 <span class="founder__alt">Lee Eonseok</span></span></h3>
-                <p class="founder__title"><span class="en">Chief Communications Officer</span><span class="ko">커뮤니케이션 총괄(CCO)</span></p>
-              </div>
-            </header>
-            <p class="founder__bio">
-              <span class="en">As CCO, Eonseok handles our presentations, pitches and outside contact.</span>
-              <span class="ko">CCO로서 발표 · 피칭과 대외 연락을 맡습니다.</span>
-            </p>
-            <p class="founder__win">
-              <span class="en">Grand Prize, SW Online Hackathon at the 2020 Yeongnam · Jeju Creative Design Camp. Gold Award, R&amp;E at Busan Science High School, for research on biological applications of nonlinear optics. IELTS Academic 7.0.</span>
-              <span class="ko">2020 영남 · 제주권 창의디자인캠프 SW 온라인 해커톤 대상. 부산과학고 R&amp;E 금상(비선형광학 기반 바이오 응용 연구). IELTS Academic 7.0.</span>
-            </p>
-            <dl class="founder__meta">
-              <div><dt><span class="en">Focus</span><span class="ko">담당</span></dt><dd><span class="en">Presentations · Pitching · Outside contact</span><span class="ko">발표 · 피칭 · 대외 연락</span></dd></div>
-              <div><dt><span class="en">School</span><span class="ko">학교</span></dt><dd><span class="en">SeoulTech</span><span class="ko">서울과기대</span></dd></div>
-              <div class="founder__meta-wide"><dt><span class="en">Contact</span><span class="ko">연락처</span></dt><dd><a href="mailto:aquino122128@gmail.com">aquino122128@gmail.com</a></dd></div>
-            </dl>
-            <p class="more founder__more"><a href="/team/lee-eonseok/"><span class="en">Eonseok's profile</span><span class="ko">이언석 프로필 보기</span> <span aria-hidden="true">→</span></a></p>
-          </article>
-        </div>
+        <ul class="tm reveal">
+          <li class="tm__row">
+            <img class="tm__photo" src="/assets/founders/jung-woojin-card.jpg" width="400" height="500" alt="Jung Woojin" loading="lazy">
+            <div class="tm__head">
+              <p class="tm__role"><span class="en">Co-founder &amp; CEO</span><span class="ko">공동대표 · CEO</span></p>
+              <h3 class="tm__name"><span class="en">Jung Woojin <span class="tm__alt">정우진</span></span><span class="ko">정우진 <span class="tm__alt">Jung Woojin</span></span></h3>
+            </div>
+            <div class="tm__body">
+              <p class="tm__bio"><span class="en">As co-founder and CEO, Woojin leads business and product with Bugeon and supports engineering.</span><span class="ko">공동창업자이자 CEO로서 박부건과 함께 경영과 제품을 이끌고, 개발을 보조합니다.</span></p>
+              <p class="tm__win"><span class="en">Builds rockets as vice-president of ARION, DGIST's rocket club. Special Prize, Korea's National Science Exhibition (2025).</span><span class="ko">DGIST 로켓 동아리 ARION 부대표로 로켓을 만듭니다. 국가과학전람회 특상(2025).</span></p>
+            </div>
+            <div class="tm__side">
+              <dl class="tm__meta">
+                <div><dt><span class="en">Focus</span><span class="ko">담당</span></dt><dd><span class="en">Company · Product · Engineering support</span><span class="ko">경영 · 제품 · 개발 보조</span></dd></div>
+                <div><dt><span class="en">School</span><span class="ko">학교</span></dt><dd>DGIST</dd></div>
+                <div><dt><span class="en">Contact</span><span class="ko">연락처</span></dt><dd><a href="mailto:jeromesone@gmail.com">jeromesone@gmail.com</a></dd></div>
+              </dl>
+              <p class="more tm__more"><a href="/team/jung-woojin/"><span class="en">Woojin's profile</span><span class="ko">정우진 프로필 보기</span> <span aria-hidden="true">→</span></a></p>
+            </div>
+          </li>
+          <li class="tm__row">
+            <img class="tm__photo" src="/assets/founders/park-bugeon.jpg?v=20261226" width="358" height="447" alt="Park Bugeon" loading="lazy">
+            <div class="tm__head">
+              <p class="tm__role"><span class="en">Co-founder &amp; CTO</span><span class="ko">공동대표 · CTO</span></p>
+              <h3 class="tm__name"><span class="en">Park Bugeon <span class="tm__alt">박부건</span></span><span class="ko">박부건 <span class="tm__alt">Park Bugeon</span></span></h3>
+            </div>
+            <div class="tm__body">
+              <p class="tm__bio"><span class="en">As co-founder and CTO, Bugeon leads business and product with Woojin and heads engineering and technology.</span><span class="ko">공동창업자이자 CTO로서 정우진과 함께 경영과 제품을 이끌고, 개발과 기술을 총괄합니다.</span></p>
+              <p class="tm__win"><span class="en">Gold Award (1st of 176 projects), CSC Winter Sparkathon 2026. Previously part-time CTO of a 10-developer startup; trained a 53M-parameter Korean language model from scratch.</span><span class="ko">CSC Winter Sparkathon 2026 금상(출품작 176개 중 1위). 개발자 10명 스타트업의 파트타임 CTO 경험, 5,300만 파라미터 한국어 모델을 처음부터 학습.</span></p>
+            </div>
+            <div class="tm__side">
+              <dl class="tm__meta">
+                <div><dt><span class="en">Focus</span><span class="ko">담당</span></dt><dd><span class="en">Company · Product · Engineering · Tech</span><span class="ko">경영 · 제품 · 개발 · 기술</span></dd></div>
+                <div><dt><span class="en">School</span><span class="ko">학교</span></dt><dd><span class="en">High school</span><span class="ko">고등학교</span></dd></div>
+                <div><dt><span class="en">Contact</span><span class="ko">연락처</span></dt><dd><a href="mailto:bugeon.pk@gmail.com">bugeon.pk@gmail.com</a></dd></div>
+                <div><dt><span class="en">Portfolio</span><span class="ko">포트폴리오</span></dt><dd><a href="https://bugeon.vercel.app/" target="_blank" rel="noopener">bugeon.vercel.app</a></dd></div>
+              </dl>
+              <p class="more tm__more"><a href="/team/park-bugeon/"><span class="en">Bugeon's profile</span><span class="ko">박부건 프로필 보기</span> <span aria-hidden="true">→</span></a></p>
+            </div>
+          </li>
+          <li class="tm__row">
+            <img class="tm__photo" src="/assets/founders/lee-eonseok-card.jpg" width="640" height="800" alt="Lee Eonseok" loading="lazy">
+            <div class="tm__head">
+              <p class="tm__role"><span class="en">Chief Communications Officer</span><span class="ko">커뮤니케이션 총괄(CCO)</span></p>
+              <h3 class="tm__name"><span class="en">Lee Eonseok <span class="tm__alt">이언석</span></span><span class="ko">이언석 <span class="tm__alt">Lee Eonseok</span></span></h3>
+            </div>
+            <div class="tm__body">
+              <p class="tm__bio"><span class="en">As CCO, Eonseok handles our presentations, pitches and outside contact.</span><span class="ko">CCO로서 발표 · 피칭과 대외 연락을 맡습니다.</span></p>
+              <p class="tm__win"><span class="en">Grand Prize, SW Online Hackathon at the 2020 Yeongnam · Jeju Creative Design Camp. Gold Award, R&amp;E at Busan Science High School, for research on biological applications of nonlinear optics. IELTS Academic 7.0.</span><span class="ko">2020 영남 · 제주권 창의디자인캠프 SW 온라인 해커톤 대상. 부산과학고 R&amp;E 금상(비선형광학 기반 바이오 응용 연구). IELTS Academic 7.0.</span></p>
+            </div>
+            <div class="tm__side">
+              <dl class="tm__meta">
+                <div><dt><span class="en">Focus</span><span class="ko">담당</span></dt><dd><span class="en">Presentations · Pitching · Outside contact</span><span class="ko">발표 · 피칭 · 대외 연락</span></dd></div>
+                <div><dt><span class="en">School</span><span class="ko">학교</span></dt><dd><span class="en">SeoulTech</span><span class="ko">서울과기대</span></dd></div>
+                <div><dt><span class="en">Contact</span><span class="ko">연락처</span></dt><dd><a href="mailto:aquino122128@gmail.com">aquino122128@gmail.com</a></dd></div>
+              </dl>
+              <p class="more tm__more"><a href="/team/lee-eonseok/"><span class="en">Eonseok's profile</span><span class="ko">이언석 프로필 보기</span> <span aria-hidden="true">→</span></a></p>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -395,8 +383,8 @@ description: "TeamPJ (PJ stands for Pioneering Journey) builds Portwright, which
         <ul class="decks reveal">
           <li><a href="/assets/deck/Team_PJ_Company_Overview.pdf" target="_blank" rel="noopener"><b>TeamPJ</b><span class="decks__d"><span class="en">Company overview</span><span class="ko">회사 소개</span></span><span class="decks__m"><span class="en">2026-11 · 8 pages · PDF ↗</span><span class="ko">2026-11 · 8쪽 · PDF ↗</span></span></a></li>
           <li><a href="/assets/deck/Team_PJ_Interlock_Pitch_Deck.pdf" target="_blank" rel="noopener"><b>Interlock</b><span class="decks__d"><span class="en">Investor deck, with benchmark results</span><span class="ko">투자자용 덱, 벤치마크 결과 포함</span></span><span class="decks__m"><span class="en">2026-11 · 17 pages · PDF ↗</span><span class="ko">2026-11 · 17쪽 · PDF ↗</span></span></a></li>
-          <li class="ko"><a href="/assets/deck/Portwright_Product_Brief_KO.pdf" target="_blank" rel="noopener"><b>Portwright</b><span class="decks__d">제품 소개서: 하는 일, 검증 결과, 도입 절차</span><span class="decks__m">2026-12-24 · 7쪽 · PDF ↗</span></a></li>
-          <li class="en"><a href="/assets/deck/Portwright_Product_Brief_EN.pdf" target="_blank" rel="noopener"><b>Portwright</b><span class="decks__d">Product brief: what it does, test results, getting started</span><span class="decks__m">2026-12-24 · 7 pages · PDF ↗</span></a></li>
+          <li class="ko"><a href="/assets/deck/Portwright_Product_Brief_KO.pdf" target="_blank" rel="noopener"><b>Portwright</b><span class="decks__d">제품 소개서: 하는 일, 검증 결과, 도입 절차</span><span class="decks__m"><em class="decks__new">최신</em>2026-12-24 · 7쪽 · PDF ↗</span></a></li>
+          <li class="en"><a href="/assets/deck/Portwright_Product_Brief_EN.pdf" target="_blank" rel="noopener"><b>Portwright</b><span class="decks__d">Product brief: what it does, test results, getting started</span><span class="decks__m"><em class="decks__new">Newest</em>2026-12-24 · 7 pages · PDF ↗</span></a></li>
           <li><a href="https://team-pj-lab.github.io/portwright-site/#results" target="_blank" rel="noopener"><b>Portwright</b><span class="decks__d"><span class="en">Current results and the dated test log</span><span class="ko">최신 결과와 날짜별 테스트 로그</span></span><span class="decks__m"><span class="en">Web ↗</span><span class="ko">웹 ↗</span></span></a></li>
           <li><a href="/assets/deck/Team_PJ_Frontling_Short_Deck.pdf" target="_blank" rel="noopener"><b>Frontling</b><span class="decks__d"><span class="en">Product brief: problem, product, status</span><span class="ko">제품 소개: 문제, 제품, 현재 상태</span></span><span class="decks__m"><span class="en">2026-11 · 6 pages · PDF ↗</span><span class="ko">2026-11 · 6쪽 · PDF ↗</span></span></a></li>
         </ul>

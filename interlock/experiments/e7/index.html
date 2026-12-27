@@ -24,7 +24,7 @@ description: "Interlock experiment E7: how long Interlock's hooks take to answer
 
     <section class="page-head">
       <div class="container container--narrow">
-        <p class="eyebrow"><a href="/apps/#interlock">Interlock</a> · <span class="en">Experiment E7</span><span class="ko">실험 E7</span></p>
+        <p class="eyebrow"><a href="/apps/">Interlock</a> · <span class="en">Experiment E7</span><span class="ko">실험 E7</span></p>
         <h1 class="page-head__title"><span class="en">How long Interlock's checks take</span><span class="ko">Interlock 검사에 걸리는 시간</span></h1>
         <p class="page-head__lead">
           <span class="en">Interlock runs inside the agent as hooks: when it reads a file, before each edit is written, and after it. The agent waits on every one of them, so E7 measures how long each hook takes to answer.</span>
@@ -47,7 +47,7 @@ description: "Interlock experiment E7: how long Interlock's hooks take to answer
 
         <h2><span class="en">Results</span><span class="ko">결과</span></h2>
         <p class="muted"><span class="en">p50 / p99 in milliseconds; the last column is a single first read after the file changed elsewhere.</span><span class="ko">단위 ms, p50 / p99. 마지막 열은 파일이 다른 곳에서 바뀐 뒤 첫 읽기 1회입니다.</span></p>
-        <div class="exp__wrap">
+        <div class="exp__wrap" tabindex="0" role="region" aria-label="Data table">
           <table>
             <thead>
               <tr>

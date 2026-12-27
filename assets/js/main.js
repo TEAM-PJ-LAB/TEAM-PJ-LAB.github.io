@@ -114,7 +114,7 @@
   /* Chart tooltips: every value is also printed or in the table; this adds detail */
   const tip = document.createElement('div');
   tip.className = 'tip';
-  tip.setAttribute('role', 'tooltip');
+  tip.setAttribute('aria-hidden', 'true');   /* every value it shows is also printed in the chart or its table */
   document.body.appendChild(tip);
   const tipText = (el) => el.dataset[currentLang() === 'ko' ? 'tipKo' : 'tipEn'] || '';
   const place = (x, y) => {
@@ -326,7 +326,7 @@
       if (feed && latest) {
         feed.innerHTML = `<span><b>Portwright</b></span><span>${two(['latest public test', '최근 공개 시험'])} <b>${esc(latest.date)}</b></span>`
           + (latest.e ? `<span>${two(['engine', '엔진'])} <b>${esc(latest.e)}</b></span>` : '')
-          + `<span><b>${dated.length}</b> ${two([`entries since ${first.date}`, `건 기록 · ${first.date}부터`])}</span>`;
+          + `<span><b>${dated.length}</b> ${two([`tests and builds since ${first.date}`, `건 시험 · 개발 기록 · ${first.date}부터`])}</span>`;
         feed.hidden = false;
         sysbar.classList.add('is-live');
       }
@@ -347,7 +347,7 @@
         const list = $('.tlog__list', box), meta = $('[data-testlog-meta]', box);
         const limit = parseInt(box.dataset.limit, 10) || 6;
         if (list) list.innerHTML = all.slice(0, limit).map(row).join('');
-        if (meta && latest) meta.innerHTML = `progress.json · ${two([`updated ${d.updated || latest.date}`, `${d.updated || latest.date} 갱신`])} · ${two([`newest ${Math.min(limit, all.length)} of ${all.length} entries`, `전체 ${all.length}개 항목 중 최근 ${Math.min(limit, all.length)}개`])}`;
+        if (meta && latest) meta.innerHTML = `progress.json · ${two([`updated ${d.updated || latest.date}`, `${d.updated || latest.date} 갱신`])} · ${two([`newest ${Math.min(limit, all.length)} of ${all.length} entries (${dated.length} tests and builds, ${all.length - dated.length} notes)`, `전체 ${all.length}개 항목 중 최근 ${Math.min(limit, all.length)}개 (시험 · 개발 ${dated.length}건, 문서 · 예정 ${all.length - dated.length}건)`])}`;
         box.dataset.state = 'ready';
       });
     }).catch(() => { logLists.forEach((box) => { box.dataset.state = 'failed'; }); });

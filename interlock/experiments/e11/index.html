@@ -25,7 +25,7 @@ description: "Interlock experiment E11: pre-registered head-to-heads against She
 
     <section class="page-head">
       <div class="container container--narrow">
-        <p class="eyebrow"><a href="/apps/#interlock">Interlock</a> · <span class="en">Experiment E11</span><span class="ko">실험 E11</span></p>
+        <p class="eyebrow"><a href="/apps/">Interlock</a> · <span class="en">Experiment E11</span><span class="ko">실험 E11</span></p>
         <h1 class="page-head__title"><span class="en">Interlock against Shepherd, pre-registered</span><span class="ko">Interlock 대 Shepherd, 사전 등록 비교</span></h1>
         <p class="page-head__lead">
           <span class="en">Real Claude Code agents work in parallel on a small codebase. We measure the share of tasks that end correctly merged and passing checks the agents never saw. Each time we changed Interlock after seeing results, we committed a new set of scenarios before running it. Earlier versions lost; the tables list every run, including the ones we set aside.</span><span class="ko">실제 Claude Code 에이전트들이 작은 코드베이스에서 동시에 일합니다. 끝까지 올바르게 병합되고 에이전트가 보지 못한 검사까지 통과한 작업의 비율을 잽니다. 결과를 보고 Interlock을 고칠 때마다, 실행 전에 새 시나리오 세트를 커밋(사전 등록)한 뒤 다시 쟀습니다. 이전 버전은 졌고, 표에는 따로 분류한 실행까지 모든 실행을 실었습니다.</span>
@@ -40,7 +40,7 @@ description: "Interlock experiment E11: pre-registered head-to-heads against She
 
         <h2><span class="en">Latest: V3.18.0 on set P, each agent on its own machine</span><span class="ko">최신: 세트 P의 V3.18.0, 에이전트마다 다른 기계</span></h2>
         <p><span class="en">Until set Q most scenarios changed a signature. Set P (a ferry codebase, 74 lines of Python, pre-registered before V3.18.0 was built, 180 runs on 2026-10-29) keeps every signature and changes what a signature does not show: a record key, a class attribute, the exception raised, and what a function does. Same machine setup as set Q. 3–5 Claude Code agents per scenario (P6: 3, P1–P4: 4, P5: 5).</span><span class="ko">세트 Q까지는 대부분의 시나리오가 시그니처를 바꿨습니다. 세트 P(페리 코드베이스, Python 74줄, V3.18.0을 만들기 전에 사전 등록, 2026-10-29에 180회)는 시그니처를 그대로 두고 시그니처로 드러나지 않는 것, 곧 레코드 키, 클래스 속성, 던지는 예외, 함수의 동작을 바꿉니다. 기계 구성은 세트 Q와 같습니다. 시나리오마다 Claude Code 에이전트 3~5개(P6 3개, P1–P4 4개, P5 5개).</span></p>
-        <div class="exp__wrap">
+        <div class="exp__wrap" tabindex="0" role="region" aria-label="Data table">
           <table>
             <thead><tr><th><span class="en">Scenario</span><span class="ko">시나리오</span></th><th><span class="en">No tool</span><span class="ko">도구 없음</span></th><th>Shepherd</th><th class="hl">Interlock</th></tr></thead>
             <tbody>
@@ -57,7 +57,7 @@ description: "Interlock experiment E11: pre-registered head-to-heads against She
 
         <h2><span class="en">V3.17.0 on set Q, each agent on its own machine</span><span class="ko">세트 Q의 V3.17.0, 에이전트마다 다른 기계</span></h2>
         <p><span class="en">Six scenarios on a parking codebase (90 lines of Python), 10 runs each per condition, 180 runs in all, pre-registered before the run on 2026-10-28; no tool had run on set Q before. Each checkout had its own machine name and Interlock home, and a bare repository played the team’s git remote, so Interlock read no peer’s checkout: peers’ work reached it only through what each agent pushed at Stop and the server’s record (V3.17.0). How this differs from real machines is under Limits.</span><span class="ko">주차장 코드베이스(Python 90줄)의 시나리오 6개, 조건마다 10회씩 모두 180회이고, 2026-10-28 실행 전에 사전 등록했습니다. 그 전에는 어느 도구도 세트 Q에서 돌리지 않았습니다. 체크아웃마다 기계 이름과 Interlock 홈을 따로 두고, bare 저장소 하나가 팀의 git 원격 역할을 했습니다. 그래서 Interlock은 동료의 체크아웃을 읽지 않았고, 동료의 작업은 각 에이전트가 Stop에서 올린 것과 서버 기록으로만 닿았습니다(V3.17.0). 실제 여러 기계와 다른 점은 한계에 적었습니다.</span></p>
-        <div class="exp__wrap">
+        <div class="exp__wrap" tabindex="0" role="region" aria-label="Data table">
           <table>
             <thead><tr><th><span class="en">Scenario</span><span class="ko">시나리오</span></th><th><span class="en">No tool</span><span class="ko">도구 없음</span></th><th>Shepherd</th><th class="hl">Interlock</th></tr></thead>
             <tbody>
@@ -77,7 +77,7 @@ description: "Interlock experiment E11: pre-registered head-to-heads against She
 
         <h3 style="margin-top:28px;font-size:18px"><span class="en">V3.15.1 on set T</span><span class="ko">세트 T의 V3.15.1</span></h3>
         <p><span class="en">Six scenarios on a gym-booking codebase, 10 runs each per condition, 180 runs in all, pre-registered before the run. Success means every branch merged, no conflict left, visible tests pass and the hidden checks pass. Set T had been used before, to judge V3.10.0 (table below) and in a Sonnet run we stopped early; no change to Interlock was based on it.</span><span class="ko">체육관 예약 코드베이스의 시나리오 6개, 조건마다 10회씩 모두 180회이고 실행 전에 사전 등록했습니다. 성공은 모든 브랜치가 병합되고, 충돌이 남지 않고, 보이는 테스트와 숨겨진 검사가 통과한 경우입니다. 세트 T는 이전에 V3.10.0 판정(아래 표)과 중간에 멈춘 Sonnet 실행에 쓰였고, Interlock 수정에는 쓰이지 않았습니다.</span></p>
-        <div class="exp__wrap">
+        <div class="exp__wrap" tabindex="0" role="region" aria-label="Data table">
           <table>
             <thead><tr><th><span class="en">Scenario</span><span class="ko">시나리오</span></th><th><span class="en">No tool</span><span class="ko">도구 없음</span></th><th>Shepherd</th><th class="hl">Interlock</th></tr></thead>
             <tbody>
@@ -94,7 +94,7 @@ description: "Interlock experiment E11: pre-registered head-to-heads against She
 
         <h2><span class="en">Every run used to judge a version</span><span class="ko">버전 판정에 쓴 모든 실행</span></h2>
         <p class="muted"><span class="en">Each run used all three conditions together, in random order, on Claude Haiku 5.5. A–F is the scenario family used to develop Interlock. X to Q were committed before the run they judged; Interlock was later changed after X, Y, Z, W, V, S, L, T and R, so those sets became development sets. U was used twice and T three times (once in a stopped Sonnet run). S and L share one structure; L adds about 2,700 lines in 40 packages around the same core (2,775 lines of Python in 133 files in all).</span><span class="ko">실행마다 세 조건을 함께, 무작위 순서로, Claude Haiku 5.5로 돌렸습니다. A–F는 Interlock 개발에 쓴 시나리오 묶음입니다. X부터 Q까지는 판정하는 실행 전에 커밋했고, X·Y·Z·W·V·S·L·T·R은 그 결과를 본 뒤 Interlock을 고쳤으므로 이후 개발 세트가 됐습니다. U는 두 번, T는 세 번(한 번은 중간에 멈춘 Sonnet 실행) 쓰였습니다. S와 L은 같은 구조이고, L은 같은 코어에 40개 패키지 약 2,700줄을 더한 것입니다(전체 Python 2,775줄, 파일 133개).</span></p>
-        <div class="exp__wrap">
+        <div class="exp__wrap" tabindex="0" role="region" aria-label="Data table">
           <table>
             <thead><tr><th><span class="en">Set · Interlock version (runs per condition)</span><span class="ko">세트 · Interlock 버전 (조건당 시행)</span></th><th><span class="en">No tool</span><span class="ko">도구 없음</span></th><th>Shepherd</th><th class="hl">Interlock</th><th><span class="en">Interlock − Shepherd (95% CI)</span><span class="ko">Interlock − Shepherd (95% 신뢰구간)</span></th></tr></thead>
             <tbody>
@@ -120,7 +120,7 @@ description: "Interlock experiment E11: pre-registered head-to-heads against She
         <p><span class="en">Interlock lost the first full comparison (v3.4.0) and set X (V3.5). On set V, V3.9.1 led by 20 points with 57/60, short of the +30-point bar we had set for calling a result decisive; the cause (a stale import hidden when a peer added the same import) was fixed in V3.9.2. With all agents on one machine, every version since V3.9.2 finished 60/60 on each set it was judged on. The two rows below the line simulate separate machines: on R, V3.16.0 lost one scenario (R5), so it was not a win; on Q, V3.17.0 met every criterion. Where no interval is shown, it was not computed for that run.</span><span class="ko">Interlock은 처음 전체 비교(v3.4.0)와 세트 X(V3.5)에서 졌습니다. 세트 V에서 V3.9.1은 57/60으로 20%p 앞섰지만, 결정적이라고 부르기로 정한 +30%p에는 못 미쳤습니다. 원인(동료가 같은 import를 추가하면 내 쪽의 낡은 import가 가려지는 문제)은 V3.9.2에서 고쳤습니다. 모든 에이전트가 한 기계에 있을 때 V3.9.2 이후 모든 버전은 판정한 세트마다 60/60이었습니다. 선 아래 두 행은 여러 기계 상황을 재현한 것입니다. R에서 V3.16.0은 시나리오 하나(R5)를 져서 이기지 못했고, Q에서 V3.17.0은 기준을 모두 넘었습니다. 신뢰구간이 없는 칸은 그 실행에서 계산하지 않은 것입니다.</span></p>
 
         <h2><span class="en">Runs not used for a verdict</span><span class="ko">판정에 쓰지 않은 실행</span></h2>
-        <div class="exp__wrap">
+        <div class="exp__wrap" tabindex="0" role="region" aria-label="Data table">
           <table>
             <thead><tr><th><span class="en">Run</span><span class="ko">실행</span></th><th><span class="en">No tool</span><span class="ko">도구 없음</span></th><th>Shepherd</th><th class="hl">Interlock</th><th><span class="en">Why</span><span class="ko">이유</span></th></tr></thead>
             <tbody>
@@ -147,7 +147,7 @@ description: "Interlock experiment E11: pre-registered head-to-heads against She
 
         <h2><span class="en">Time and cost per run</span><span class="ko">시행당 시간과 비용</span></h2>
         <p class="muted"><span class="en">Each cell: median time per run · mean cost per run, on a shared 2 vCPU container with up to four runs at once. The line marks the change of container; absolute times depend on the machine.</span><span class="ko">칸마다: 시행당 시간 중앙값 · 시행당 평균 비용이고, 2 vCPU 공용 컨테이너에서 동시 최대 4시행으로 쟀습니다. 굵은 선에서 컨테이너가 바뀌었고, 절대 시간은 기계에 따라 달라집니다.</span></p>
-        <div class="exp__wrap">
+        <div class="exp__wrap" tabindex="0" role="region" aria-label="Data table">
           <table>
             <thead><tr><th><span class="en">Set · version</span><span class="ko">세트 · 버전</span></th><th><span class="en">No tool</span><span class="ko">도구 없음</span></th><th>Shepherd</th><th class="hl">Interlock</th></tr></thead>
             <tbody>

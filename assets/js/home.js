@@ -16,6 +16,11 @@
   const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const two = (o) => (o == null ? '' : typeof o === 'string' ? esc(o) : `<span class="en">${esc(o.en)}</span><span class="ko">${esc(o.ko)}</span>`);
   const motion = !calm;
+  /* The data file is written by the product repository in English; these are the few labels a Korean reader should not have to translate. */
+  const KO_NAME = { 'General coding agent': '범용 코딩 에이전트', 'AI coding agent': 'AI 코딩 에이전트' };
+  const koText = (v) => String(v).replace(/(\d[\d,]*) tasks/g, '태스크 $1건').replace(/\bengine /g, '엔진 ');
+  const name2 = (n) => (KO_NAME[n] ? two({ en: n, ko: KO_NAME[n] }) : esc(n));
+  const loc = (o) => (o == null ? '' : typeof o === 'string' ? two({ en: o, ko: koText(o) }) : two({ en: o.en, ko: koText(o.ko) }));
   if (motion) html.classList.add('hm-motion');
 
   /* ---------- One frame loop; a task runs only while its element is on screen ---------- */
@@ -89,7 +94,7 @@
   if (motion) {
     $$('.hm-display, .hm .section__title, .hm-cap h3').forEach((el) => split(el, 'w'));
     $$('.hm-stage__title, .hm-contact__title').forEach((el) => split(el, 'c'));
-    $$('.hm .tech, .hm .timeline, .hm .posts, .hm .decks, .hm-points').forEach((el) => el.classList.add('hm-stagger'));
+    $$('.hm .tech, .hm .timeline, .hm .posts, .hm .decks, .hm-points, .hm .tm').forEach((el) => el.classList.add('hm-stagger'));
   }
 
   /* ---------- Live product numbers and the comparison chart, read from the file /live/ renders ---------- */
@@ -101,7 +106,7 @@
         $('.hm-kpis__grid', kpiBox).innerHTML = d.kpis.slice(0, 4).map((k, i) =>
           `<li style="--i:${i}"><b class="hm-kpi__v">${esc(k.value)}</b><p class="hm-kpi__k">${two(k.label)}</p><p class="hm-kpi__s">${two(k.note)}</p></li>`).join('');
         const scope = $('[data-kpis-scope]', kpiBox), day = String(d.updated || '').slice(0, 10);
-        if (scope) scope.innerHTML = `${two(d.kpi_scope)}${day ? ` · <span class="en">updated ${esc(day)}</span><span class="ko">${esc(day)} 갱신</span>` : ''}`;
+        if (scope) scope.innerHTML = `${loc(d.kpi_scope)}${day ? ` · <span class="en">updated ${esc(day)}</span><span class="ko">${esc(day)} 갱신</span>` : ''}`;
         kpiBox.dataset.state = 'ready';
         onceVisible(kpiBox, () => { kpiBox.classList.add('is-run'); $$('.hm-kpi__v', kpiBox).forEach((el, i) => setTimeout(() => tick(el, 1700), i * 110)); }, { threshold: 0.35 });
 
@@ -121,10 +126,10 @@
           groups.forEach((g) => g.bars.forEach((x) => { if (!seen.some((s) => s.name === x.name)) seen.push(x); }));
           $('.hm-race__title', race).innerHTML = two(bars.title);
           $('.hm-race__sub', race).innerHTML = two(bars.sub);
-          $('.hm-race__legend', race).innerHTML = seen.map((s) => `<span><i data-role="${esc(s.role || 'alt')}"></i>${esc(s.name)}</span>`).join('');
+          $('.hm-race__legend', race).innerHTML = seen.map((s) => `<span><i data-role="${esc(s.role || 'alt')}"></i>${name2(s.name)}</span>`).join('');
           let n = 0;
           $('.hm-race__list', race).innerHTML = groups.map((g) =>
-            `<li class="hm-race__g"><p class="hm-race__k"><b>${esc(g.label)}</b><span>${two(g.sub)}</span></p>${g.bars.map((x) =>
+            `<li class="hm-race__g"><p class="hm-race__k"><b>${esc(g.label)}</b><span>${loc(g.sub)}</span></p>${g.bars.map((x) =>
               `<div class="hm-bar" data-role="${esc(x.role || 'alt')}" style="--v:${clamp(x.v / max) * 100};--i:${n++}"><span class="hm-bar__track"><i class="hm-bar__fill"></i></span><b class="hm-bar__v">${esc(x.text)}</b></div>`).join('')}</li>`).join('');
           race.hidden = false;
           onceVisible(race, () => {
