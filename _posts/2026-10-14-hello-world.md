@@ -1,6 +1,8 @@
 ---
 title: "Hello, world — Team PJ is live"
 description: "Our website is up. Who we are and what we're building: Interlock."
+title_ko: "Hello, world — Team PJ 사이트를 열었습니다"
+description_ko: "웹사이트를 열었습니다. 우리가 누구이고 무엇을 만드는지 소개합니다: Interlock."
 ---
 
 <div class="en" markdown="1">

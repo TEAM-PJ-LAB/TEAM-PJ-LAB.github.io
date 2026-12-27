@@ -1,6 +1,8 @@
 ---
 title: "Meet Portwright: new Linux security fixes for the kernels devices actually ship"
 description: "Portwright finds the Linux security fixes a vendor kernel is missing, ports each one, checks that it builds for the board, and writes the patches, a report and VEX."
+title_ko: "Portwright 소개: 기기에 실제로 들어간 커널에 새 리눅스 보안 수정을"
+description_ko: "Portwright는 벤더 커널에 빠진 리눅스 보안 수정을 찾아 옮기고, 보드에서 빌드되는지 확인한 뒤 패치와 보고서, VEX를 만듭니다."
 ---
 
 <div class="en" markdown="1">

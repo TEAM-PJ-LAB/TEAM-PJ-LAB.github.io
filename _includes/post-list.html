@@ -6,8 +6,8 @@
     <a href="{{ post.url }}">
       <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y.%m.%d" }}</time>
       <span class="posts__body">
-        <span class="posts__title">{{ post.title }}</span>
-        {%- if post.description %}<span class="posts__desc">{{ post.description }}</span>{% endif %}
+        <span class="posts__title">{% if post.title_ko %}<span class="en">{{ post.title }}</span><span class="ko">{{ post.title_ko }}</span>{% else %}{{ post.title }}{% endif %}</span>
+        {%- if post.description %}<span class="posts__desc">{% if post.description_ko %}<span class="en">{{ post.description }}</span><span class="ko">{{ post.description_ko }}</span>{% else %}{{ post.description }}{% endif %}</span>{% endif %}
       </span>
       <span class="posts__arrow" aria-hidden="true">→</span>
     </a>

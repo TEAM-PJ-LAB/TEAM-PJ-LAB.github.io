@@ -23,6 +23,12 @@ content:
       - name: description
         label: Summary (one line)
         type: string
+      - name: title_ko
+        label: Title (Korean, optional)
+        type: string
+      - name: description_ko
+        label: Summary (Korean, optional)
+        type: string
       - name: date
         label: Date
         type: date

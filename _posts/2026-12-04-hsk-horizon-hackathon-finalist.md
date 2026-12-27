@@ -1,6 +1,8 @@
 ---
 title: "Team PJ is a finalist at the HSK Chain Horizon Hackathon · Seoul"
 description: "WonWay, our agent-to-agent KRW settlement desk on HSK Chain, was selected for the Demo Day in Seoul."
+title_ko: "Team PJ, HSK Chain Horizon Hackathon · Seoul 본선 진출"
+description_ko: "HSK Chain에서 에이전트끼리 원화로 대금을 정산하는 출품작 WonWay가 서울 데모데이 발표팀에 선정되었습니다."
 ---
 
 <div class="en" markdown="1">

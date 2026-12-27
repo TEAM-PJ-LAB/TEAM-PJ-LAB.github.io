@@ -1,6 +1,8 @@
 ---
 title: "Frontling is on the way"
 description: "Our next service, help for US college admissions built on verified research, is in development. Please wait a little longer."
+title_ko: "Frontling이 곧 나옵니다"
+description_ko: "검증된 연구를 바탕으로 미국 대학 입시를 돕는 다음 서비스를 개발하고 있습니다. 조금만 기다려 주세요."
 ---
 
 <div class="en" markdown="1">
