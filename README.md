@@ -13,10 +13,10 @@ GitHub Pages가 Jekyll로 빌드합니다. 공통 틀은 `_layouts/default.html`
 
 | | |
 |---|---|
-| `index.html` | 홈. 회사 소개 중심: 히어로(회사 한 줄 소개, 그림 없음) · 제품(Portwright 주력 카드 + Interlock · CISS · Frontling 카드) · 회사 소개 · 기술 · 실적 요약 · 소식 · 팀 · 투자자 · 연락처. **홈에는 실험 로그 · 실험 수치 · 그래프를 넣지 않습니다.** 그런 내용은 각 제품 페이지와 `/results/`에만 둡니다. 홈 실적(`#achievements`)은 Team PJ 이름으로 받은 상만 보여 주고 실적 페이지로 연결 |
+| `index.html` | 홈. 히어로(회사 한 줄 소개 + 주력 제품 Portwright가 하는 일, 제품 색인) · 스크롤 3D 필름(`assets/js/film.js`) · Portwright 무대(held-out 세트 수치, 릴리스 전체 결과, 테스트 로그) · 제품 카드(Interlock · CISS · Frontling) · 회사 소개 · 기술 · 실적 요약 · 소식 · 팀 · 투자자 · 연락처. 홈의 Portwright 수치는 손으로 적지 않습니다: held-out 수치는 `/live/data/portwright.json`, 테스트 로그는 제품 사이트의 `progress.json`을 볼 때마다 읽고, 릴리스 전체 결과(`_includes/portwright-release.html`)만 제품 사이트 수치(2026-12-24 제품 소개서 기준)를 옮겨 적은 것이라 제품 사이트와 함께 고칩니다. 홈 실적(`#achievements`)은 Team PJ 이름으로 받은 상만 보여 주고 실적 페이지로 연결 |
 | `track-record/index.html` | 실적 (Team PJ 이름으로 받은 상 · 선정 · 구성원 개인 수상 · 제품 수치). 수상을 추가하면 홈 실적에도 같은 항목을 넣습니다 |
 | `frontling/index.html` | Frontling 소개 (개발 중 · 왜 · 작동 방식 · 힌트 사다리 · 학생이 얻는 것 · 현황 · 파일럿 문의). 아이콘은 `_includes/frontling-logo.html`, 마일스톤 그림은 `_includes/frontling-trail.html` |
-| `portwright/index.html` | Portwright 소개 (개발 중 · 왜 · 작동 방식 · 실험 결과 · 한계 · 현황 · 문의). 사례 그림은 `_includes/portwright-log.html` (홈 제품 카드와 공유). 제품 전용 사이트(`TEAM-PJ-LAB/portwright-site`, https://team-pj-lab.github.io/portwright-site/)로 가는 링크가 히어로와 문의 영역에 있음 |
+| `portwright/index.html` | Portwright 소개 (릴리스 전체 결과 · 숫자 띠 · 작동 방식 · 출력 예시 · 실험 결과와 테스트 로그 · CRA에서 맡는 부분 · 현재 상태 · 문의). 수치와 현재 상태는 제품 전용 사이트(`TEAM-PJ-LAB/portwright-site`, https://team-pj-lab.github.io/portwright-site/)와 같아야 하며, 그 사이트가 바뀌면 여기도 함께 고칩니다. 사례 그림은 `_includes/portwright-log.html`, 출력 예시는 `_includes/portwright-scan.html`(초기 엔진 0.37.0으로 만든 실제 스캔 1회), 릴리스 전체 결과는 `_includes/portwright-release.html`(홈 · `/results/`와 공유), 테스트 로그는 `_includes/portwright-testlog.html` |
 | 제품 페이지 공통 틀 | 4개 제품 페이지(Portwright · Frontling · Interlock · CISS)는 같은 다섯 덩어리 구성입니다: ① 제목 한 줄 + 큰 제품 화면(`.pp-hero` · `.pp-shot` · `.win`) ② 큰 제목 없는 숫자 띠(`.pp-strip`) ③ 기능 2~3줄, 기능마다 그 기능의 실제 화면을 좌우 번갈아(`.pp-feats` · `.pp-feat` · `.pp-feat--flip`) ④ 실험 결과(있는 제품만, 긴 설명은 접기 `.pp-more`) ⑤ 현재 상태 카드(만든 것 · 한계 · 다음 할 일). 화면 속 내용은 실제 출력 · 스크린샷만 씁니다: Portwright는 `sample/rpi-6.12` 스캔 파일, Interlock은 데모 영상 속 대시보드 문구, CISS · Frontling은 각 사이트의 실제 화면(`assets/ciss/`, `assets/frontling/`) |
 | `apps/index.html` | Interlock 섹션 (소개 · 작동 방식 · 실험 결과 · 현황 · 업데이트 기록 · 사용 문의) |
 | `_includes/charts/` | 실험 결과 막대그래프 (E4 · E11 · E11 시나리오별 · E8 · E6 · Portwright). 홈과 `/results/`에서 씀. 수치는 각 실험 페이지의 공개 값 그대로 |
@@ -25,7 +25,9 @@ GitHub Pages가 Jekyll로 빌드합니다. 공통 틀은 `_layouts/default.html`
 | `_posts/` | 게시글 (마크다운) |
 | `admin/index.html` · `assets/js/admin.js` | 게시판 관리자 로그인 · 새 글 작성 (서버·DB·토큰 없음) |
 | `_layouts/` | 공통 틀(`default.html`)과 글 틀(`post.html`) |
-| `assets/css/style.css` · `assets/js/main.js` | 다크 테마(색은 `:root` 토큰, 강조는 로고 주황 그라데이션 `--grad`) · 히어로 로드 모션 · 그래프 막대 성장 · 툴팁 · 언어 전환 · 메뉴 · 댓글(giscus) |
+| `assets/css/style.css` · `assets/js/main.js` | 흰 바탕 · 검정 · 로고 주황(`--brand`) 기반에 테크 레이어(파일 끝의 "Tech layer" 블록: 시스템 바, JetBrains Mono 라벨 `--mono`, 설계도 격자, 번호 붙은 섹션, 모서리 괄호 카드, 검은 기술 섹션과 푸터) · 그래프 막대 성장 · 툴팁 · 언어 전환 · 메뉴 · 댓글(giscus) · Portwright 테스트 로그 읽기 |
+| 시스템 바 · 테스트 로그 | 모든 페이지 맨 위의 검은 띠(`_layouts/default.html`의 `.sysbar`)와 `[data-testlog]` 목록은 `main.js`가 제품 사이트의 `/portwright-site/progress.json`을 읽어 채웁니다. 그 로그에 항목을 추가하면 이 사이트에도 다음 방문부터 보입니다. 여기에는 아무것도 적지 않습니다 |
+| 푸터 빌드 표시 | 푸터 맨 아래에 사이트를 빌드한 시각과 커밋(`site.github.build_revision`)이 찍힙니다 |
 
 ## 게시판 관리 (로그인한 사람만)
 
@@ -56,7 +58,7 @@ description: "목록에 보일 한 줄 요약"
 본문 (마크다운)
 ```
 
-한국어/영어를 함께 쓰려면 본문을 `<div class="en" markdown="1">` … `</div>`, `<div class="ko" markdown="1">` … `</div>`로 감싸면 사이트의 KO/EN 버튼에 맞춰 바뀝니다 (`/admin/`의 새 글 화면은 이 형식을 자동으로 만듭니다).
+목록과 글 제목을 한국어로도 보이게 하려면 front matter에 `title_ko`, `description_ko`를 추가합니다(없으면 `title`, `description`이 두 언어 모두에 쓰입니다). 한국어/영어를 함께 쓰려면 본문을 `<div class="en" markdown="1">` … `</div>`, `<div class="ko" markdown="1">` … `</div>`로 감싸면 사이트의 KO/EN 버튼에 맞춰 바뀝니다 (`/admin/`의 새 글 화면은 이 형식을 자동으로 만듭니다).
 
 ### 댓글
 

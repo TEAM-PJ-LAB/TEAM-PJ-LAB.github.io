@@ -105,6 +105,16 @@
         kpiBox.dataset.state = 'ready';
         onceVisible(kpiBox, () => { kpiBox.classList.add('is-run'); $$('.hm-kpi__v', kpiBox).forEach((el, i) => setTimeout(() => tick(el, 1700), i * 110)); }, { threshold: 0.35 });
 
+        /* The test log (main.js reads it) can be newer than these numbers: say so instead of looking current. */
+        const since = $('[data-kpis-since]', kpiBox);
+        if (since && window.__pjLog && /^\d{4}-\d{2}-\d{2}$/.test(d.through || '')) window.__pjLog.then((log) => {
+          const cut = new Date(`${d.through}T00:00:00Z`).getTime() + 2 * 864e5;
+          const later = (log.entries || []).some((e) => e.tag !== 'next' && e.tag !== 'doc' && new Date(`${e.date}T00:00:00Z`).getTime() >= cut);
+          if (!later) return;
+          since.innerHTML = `<span class="en">These numbers cover held-out runs through ${esc(d.through)}. The test log below has later tests of other kinds; they are not part of these numbers.</span><span class="ko">이 수치는 ${esc(d.through)}까지의 held-out 세트 실행을 집계한 것입니다. 아래 테스트 로그에는 그 뒤에 한 다른 종류의 시험도 있으며, 그 시험들은 이 수치에 들어 있지 않습니다.</span>`;
+          since.hidden = false;
+        }).catch(() => {});
+
         const bars = (d.blocks || []).find((b) => b.type === 'bars' && b.variants && b.variants[0] && b.variants[0].groups);
         if (race && bars) {
           const groups = bars.variants[0].groups.slice(0, 5), seen = [], max = bars.max || 100;
@@ -142,7 +152,7 @@
         const type = () => { title.textContent = full.slice(0, ++i) || '\u00a0'; if (i < full.length) setTimeout(type, 22); else setTimeout(() => title.classList.remove('is-typing'), 1200); };
         type();
       }
-      $$('.scan__sum b', shot).forEach((el, i) => setTimeout(() => tick(el, 1100), 250 + i * 110));
+      $$('.scan__sum b, .rel__n', shot).forEach((el, i) => setTimeout(() => tick(el, 1100), 250 + i * 110));
     }, { threshold: 0.3 });
   }
 

@@ -50,18 +50,16 @@ description: "Published experiments from Team PJ projects — Interlock and Port
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">Portwright</span><span class="ko">Portwright</span></p>
           <h2 class="section__title"><span class="en">New security fixes for old device kernels.</span><span class="ko">오래된 기기 커널에 새 보안 수정을.</span></h2>
-          <p class="section__lead"><span class="en">Two pre-registered rounds on NXP linux-imx lf-5.15.y (arm64), 40 fixes each. The deciding round, R2, used only fixes committed upstream after the model's training cutoff.</span><span class="ko">NXP linux-imx lf-5.15.y(arm64)에서 사전등록한 두 라운드, 라운드마다 수정 40건. 판정 라운드 R2는 모델 학습 시점 이후 upstream에 들어간 수정만 썼습니다.</span></p>
+          <p class="section__lead"><span class="en">Figures as of 24 December 2026, the same as on the product site. Every test since 8 November 2026 is in the dated test log, including the ones we lost.</span><span class="ko">2026년 12월 24일 기준이며 제품 사이트와 같습니다. 2026년 11월 8일부터의 모든 시험은 진 시험까지 날짜별 테스트 로그에 있습니다.</span></p>
         </div>
-        <div class="charts charts--1">
-          {% include charts/portwright.html id="res" %}
-        </div>
+{% include portwright-release.html %}
         <h3 class="sub-head reveal"><span class="en">Headline numbers</span><span class="ko">대표 수치</span></h3>
-        <div class="rule-grid reveal">
-          <a href="/portwright/#results"><b>15/15</b><span class="en">R2 · fixes the upstream patch could not handle, ported, compiled and judged equivalent</span><span class="ko">R2 · upstream 패치로 안 되던 수정을 옮겨 컴파일하고 동등 판정까지 통과</span></a>
-          <a href="/portwright/#results"><b>16/17</b><span class="en">R1 · the same test on 2022–24 fixes the model may have seen in training</span><span class="ko">R1 · 모델이 학습 중 봤을 수 있는 2022~24년 수정으로 한 같은 실험</span></a>
-          <a href="/portwright/#results"><b>40</b><span class="en">R2 fixes applied together; the patched kernel still boots in QEMU</span><span class="ko">R2 수정 40건을 한꺼번에 넣은 커널도 QEMU에서 부팅</span></a>
-          <a href="/portwright/#results"><b>~120k</b><span class="en">AI tokens per fix in R2, including the critic and the review</span><span class="ko">R2 수정 1건당 AI 토큰 (비판 · 검토 포함)</span></a>
+        <div class="rule-grid rule-grid--4 reveal">
+          <a href="/portwright/"><b>244/297</b><span class="en">Security fixes of Linux 6.6.163 ported to NXP's 6.6 kernel and verified, in 44.6 minutes (7 December 2026)</span><span class="ko">Linux 6.6.163의 보안 수정 297건 중 NXP 6.6 커널에 옮겨 검증한 수정, 44.6분 (2026년 12월 7일)</span></a>
+          <a href="/portwright/"><b>0</b><span class="en">Wrong patches reported as done in that run; the AI coding agent reported 79</span><span class="ko">그 시험에서 완료라고 보고했지만 틀린 패치. AI 코딩 에이전트는 79건</span></a>
+          <a href="/portwright/#results"><b>242/600</b><span class="en">Fixes ported correctly in a public evaluation on 600 external tasks, without an AI model (git am -3: 188, TSBPort: 130)</span><span class="ko">외부 과제 600건 공개 평가에서 AI 모델 없이 정상 이식한 수정 (git am -3 188건, TSBPort 130건)</span></a>
+          <a href="/portwright/#results"><b>15/15</b><span class="en">R2, the deciding round of the two early pre-registered rounds: fixes the upstream patch could not handle, ported, compiled and judged equivalent</span><span class="ko">R2, 초기 사전등록 실험의 판정 라운드: upstream 패치로 안 되던 수정을 옮겨 컴파일하고 동등 판정까지 통과</span></a>
         </div>
-        <p class="more reveal" style="margin-top:28px"><a href="/portwright/#results"><span class="en">Portwright results, method and limits</span><span class="ko">Portwright 결과 · 방법 · 한계</span> <span aria-hidden="true">→</span></a></p>
+        <p class="more reveal" style="margin-top:28px"><a href="/portwright/#results"><span class="en">Portwright results, limits and the test log</span><span class="ko">Portwright 결과 · 한계 · 테스트 로그</span> <span aria-hidden="true">→</span></a></p>
       </div>
     </section>

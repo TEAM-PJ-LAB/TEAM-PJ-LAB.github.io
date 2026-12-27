@@ -11,6 +11,7 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
     <div class="hm-film" data-film>
     <div class="hm-film__view">
       <canvas class="hm-film__canvas" aria-hidden="true"></canvas>
+      <div class="hm-film__grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="hm-film__tags" aria-hidden="true"></div>
       <div class="container hm-film__stage">
         <ol class="hm-film__caps">
@@ -54,13 +55,19 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
         </div>
         <div class="hm-hero__row">
           <p class="hm-lead reveal">
-            <span class="en">Team PJ is a software company from South Korea, started in 2026. We design, build and run our own software products.</span>
-            <span class="ko">Team PJ는 2026년에 시작한 한국의 소프트웨어 회사입니다. 소프트웨어 제품을 직접 설계하고, 만들고, 운영합니다.</span>
+            <span class="en">Team PJ is a software company from South Korea, started in 2026. Our main product, Portwright, ports new Linux security fixes into the old vendor kernels that embedded devices ship with, checks each one, and prepares the records a manufacturer needs under the EU Cyber Resilience Act.</span>
+            <span class="ko">Team PJ는 2026년에 시작한 한국의 소프트웨어 회사입니다. 주력 제품 Portwright는 임베디드 기기에 들어간 오래된 벤더 리눅스 커널에 새 보안 수정을 옮겨 검증하고, EU 사이버복원력법(CRA) 대응에 필요한 기록까지 준비합니다.</span>
           </p>
           <div class="fl-actions reveal">
             <a class="btn btn--primary btn--lg" href="#products"><span class="en">Our products</span><span class="ko">제품 보기</span> <span aria-hidden="true">↓</span></a>
             <a class="btn btn--ghost btn--lg" href="#contact"><span class="en">Contact</span><span class="ko">문의하기</span></a>
           </div>
+          <ul class="hm-index reveal" aria-label="Products">
+            <li><a href="/portwright/"><i data-s="dev" aria-hidden="true"></i><b>Portwright</b><em><span class="en">main · in development</span><span class="ko">주력 · 개발 중</span></em></a></li>
+            <li><a href="/apps/"><i data-s="pre" aria-hidden="true"></i><b>Interlock</b><em><span class="en">pre-release</span><span class="ko">정식 출시 전</span></em></a></li>
+            <li><a href="/ciss/"><i data-s="live" aria-hidden="true"></i><b>CISS</b><em><span class="en">live · free</span><span class="ko">공개 · 무료</span></em></a></li>
+            <li><a href="/frontling/"><i data-s="dev" aria-hidden="true"></i><b>Frontling</b><em><span class="en">in development</span><span class="ko">개발 중</span></em></a></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -95,9 +102,10 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
             <figcaption><span class="en">A real case from Portwright round 2 (R2), NXP lf-5.15.y</span><span class="ko">Portwright 2차 실험(R2)의 실제 사례, NXP lf-5.15.y</span></figcaption>
           </figure>
           <div class="hm-kpis reveal" id="results" data-kpis="/live/data/portwright.json">
-            <p class="hm-kpis__head"><span class="en">Live results</span><span class="ko">실시간 평가 수치</span></p>
+            <p class="hm-kpis__head"><i class="hm-kpis__led" aria-hidden="true"></i><span class="en">Held-out test sets · computed by the product repository, not typed</span><span class="ko">held-out 시험 세트 · 제품 저장소가 계산해 올린 수치</span></p>
             <ul class="hm-kpis__grid" aria-live="polite"><li class="hm-kpis__wait"><span class="en">Loading the latest numbers…</span><span class="ko">최신 수치를 불러오는 중…</span></li></ul>
             <p class="hm-kpis__src"><span data-kpis-scope></span> <a href="/live/"><span class="en">Method and limits</span><span class="ko">측정 방법과 한계</span> <span aria-hidden="true">→</span></a></p>
+            <p class="hm-kpis__since" data-kpis-since hidden></p>
           </div>
         </div>
         <div class="hm-race reveal" data-race hidden>
@@ -108,7 +116,8 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
           </div>
           <ol class="hm-race__list"></ol>
         </div>
-{% include portwright-scan.html class="hm-shot reveal" %}
+{% include portwright-release.html class="hm-shot reveal" %}
+{% include portwright-testlog.html class="tlog--night reveal" limit="6" %}
       </div>
     </section>
 
@@ -276,7 +285,7 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
           {%- endif %}
           <a href="{{ p.url }}">
             <time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%Y.%m.%d" }}</time>
-            <span class="posts__body"><span class="posts__title">{{ p.title }}</span></span>
+            <span class="posts__body"><span class="posts__title">{% if p.title_ko %}<span class="en">{{ p.title }}</span><span class="ko">{{ p.title_ko }}</span>{% else %}{{ p.title }}{% endif %}</span></span>
             <span class="posts__arrow" aria-hidden="true">→</span>
           </a>
           {%- assign shown = shown | plus: 1 %}
@@ -381,13 +390,14 @@ description: "Team PJ (PJ stands for Pioneering Journey) builds Portwright, whic
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">For investors</span><span class="ko">투자자용</span></p>
           <h2 class="section__title"><span class="en">Pitch decks.</span><span class="ko">피치덱.</span></h2>
-          <p class="section__lead"><span class="en">Four decks, all dated November 2026. The Interlock deck’s benchmark numbers come from our published experiments, including the rounds we lost.</span><span class="ko">덱 4개, 모두 2026년 11월 기준입니다. Interlock 덱의 벤치마크 수치는 진 라운드까지 포함해 공개한 실험 결과에서 나왔습니다.</span></p>
+          <p class="section__lead"><span class="en">Four decks, all dated November 2026, so they do not include the December tests. Portwright's current figures, as of 24 December 2026, are on its product site and in its test log. The Interlock deck’s benchmark numbers come from our published experiments, including the rounds we lost.</span><span class="ko">덱 4개는 모두 2026년 11월 기준이라 12월 시험 결과는 들어 있지 않습니다. Portwright의 최신 수치(2026년 12월 24일 기준)는 제품 사이트와 테스트 로그에 있습니다. Interlock 덱의 벤치마크 수치는 진 라운드까지 포함해 공개한 실험 결과에서 나왔습니다.</span></p>
         </div>
         <ul class="decks reveal">
-          <li><a href="/assets/deck/Team_PJ_Company_Overview.pdf" target="_blank" rel="noopener"><b>Team PJ</b><span class="decks__d"><span class="en">Company overview</span><span class="ko">회사 소개</span></span><span class="decks__m"><span class="en">8 pages · PDF ↗</span><span class="ko">8쪽 · PDF ↗</span></span></a></li>
-          <li><a href="/assets/deck/Team_PJ_Interlock_Pitch_Deck.pdf" target="_blank" rel="noopener"><b>Interlock</b><span class="decks__d"><span class="en">Investor deck, with benchmark results</span><span class="ko">투자자용 덱, 벤치마크 결과 포함</span></span><span class="decks__m"><span class="en">17 pages · PDF ↗</span><span class="ko">17쪽 · PDF ↗</span></span></a></li>
-          <li><a href="/assets/deck/Team_PJ_Portwright_Short_Deck.pdf" target="_blank" rel="noopener"><b>Portwright</b><span class="decks__d"><span class="en">Product brief: problem, product, status</span><span class="ko">제품 소개: 문제, 제품, 현재 상태</span></span><span class="decks__m"><span class="en">6 pages · PDF ↗</span><span class="ko">6쪽 · PDF ↗</span></span></a></li>
-          <li><a href="/assets/deck/Team_PJ_Frontling_Short_Deck.pdf" target="_blank" rel="noopener"><b>Frontling</b><span class="decks__d"><span class="en">Product brief: problem, product, status</span><span class="ko">제품 소개: 문제, 제품, 현재 상태</span></span><span class="decks__m"><span class="en">6 pages · PDF ↗</span><span class="ko">6쪽 · PDF ↗</span></span></a></li>
+          <li><a href="/assets/deck/Team_PJ_Company_Overview.pdf" target="_blank" rel="noopener"><b>Team PJ</b><span class="decks__d"><span class="en">Company overview</span><span class="ko">회사 소개</span></span><span class="decks__m"><span class="en">2026-11 · 8 pages · PDF ↗</span><span class="ko">2026-11 · 8쪽 · PDF ↗</span></span></a></li>
+          <li><a href="/assets/deck/Team_PJ_Interlock_Pitch_Deck.pdf" target="_blank" rel="noopener"><b>Interlock</b><span class="decks__d"><span class="en">Investor deck, with benchmark results</span><span class="ko">투자자용 덱, 벤치마크 결과 포함</span></span><span class="decks__m"><span class="en">2026-11 · 17 pages · PDF ↗</span><span class="ko">2026-11 · 17쪽 · PDF ↗</span></span></a></li>
+          <li><a href="/assets/deck/Team_PJ_Portwright_Short_Deck.pdf" target="_blank" rel="noopener"><b>Portwright</b><span class="decks__d"><span class="en">Product brief: problem, product, status</span><span class="ko">제품 소개: 문제, 제품, 현재 상태</span></span><span class="decks__m"><span class="en">2026-11 · 6 pages · PDF ↗</span><span class="ko">2026-11 · 6쪽 · PDF ↗</span></span></a></li>
+          <li><a href="https://team-pj-lab.github.io/portwright-site/#results" target="_blank" rel="noopener"><b>Portwright</b><span class="decks__d"><span class="en">Current results and the dated test log</span><span class="ko">최신 결과와 날짜별 테스트 로그</span></span><span class="decks__m"><span class="en">2026-12-24 · Web ↗</span><span class="ko">2026-12-24 · 웹 ↗</span></span></a></li>
+          <li><a href="/assets/deck/Team_PJ_Frontling_Short_Deck.pdf" target="_blank" rel="noopener"><b>Frontling</b><span class="decks__d"><span class="en">Product brief: problem, product, status</span><span class="ko">제품 소개: 문제, 제품, 현재 상태</span></span><span class="decks__m"><span class="en">2026-11 · 6 pages · PDF ↗</span><span class="ko">2026-11 · 6쪽 · PDF ↗</span></span></a></li>
         </ul>
         <p class="more reveal"><a href="/interlock/experiments/"><span class="en">Interlock experiment results</span><span class="ko">Interlock 실험 결과</span> <span aria-hidden="true">→</span></a></p>
       </div>

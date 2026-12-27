@@ -304,6 +304,55 @@
     setTimeout(release, 8000);
   }
 
+  /* ---------- Portwright test log (the product site's progress.json), read when the page is viewed ----------
+     Fills the system bar on every page and each [data-testlog] list. Nothing here is typed by hand:
+     an entry added to that log shows up on the next visit. window.__pjLog lets home.js use the same file. */
+  const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const two = (pair) => `<span class="en">${esc(pair[0])}</span><span class="ko">${esc(pair[1])}</span>`;
+  const LOG_TAG = {
+    test: ['Test', '시험'], key: ['Key result', '핵심 결과'], lost: ['Lost or no clear win', '뒤지거나 우위 없음'],
+    prelim: ['Preliminary', '잠정'], build: ['Build', '개발'], doc: ['Documents', '문서'], next: ['Next', '예정'],
+  };
+  const koName = (n) => n.replace('AI coding agent', 'AI 코딩 에이전트').replace('(no model)', '(모델 없음)');
+  const sysbar = $('[data-sysbar]'), logLists = $$('[data-testlog]');
+  const logUrl = (sysbar && sysbar.dataset.sysbar) || (logLists[0] && logLists[0].dataset.testlog);
+  if (logUrl) {
+    window.__pjLog = fetch(logUrl, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));
+    window.__pjLog.then((d) => {
+      const all = Array.isArray(d.entries) ? d.entries : [];
+      const dated = all.filter((e) => e.tag !== 'next' && e.tag !== 'doc');
+      const latest = dated[0], first = dated[dated.length - 1];
+      const feed = sysbar && $('[data-sysbar-feed]', sysbar);
+      if (feed && latest) {
+        feed.innerHTML = `<span><b>Portwright</b></span><span>${two(['latest public test', '최근 공개 시험'])} <b>${esc(latest.date)}</b></span>`
+          + (latest.e ? `<span>${two(['engine', '엔진'])} <b>${esc(latest.e)}</b></span>` : '')
+          + `<span><b>${dated.length}</b> ${two([`entries since ${first.date}`, `건 기록 · ${first.date}부터`])}</span>`;
+        feed.hidden = false;
+        sysbar.classList.add('is-live');
+      }
+      const row = (e, i) => {
+        const next = e.tag === 'next', tag = LOG_TAG[e.tag] || LOG_TAG.test;
+        const when = next
+          ? `<b>${two(LOG_TAG.next)}</b><small>${two([`registered ${e.date}`, `${e.date} 등록`])}</small>`
+          : `<time datetime="${esc(e.date)}">${esc(e.date)}</time>${e.e ? `<small>${two(['engine', '엔진'])} ${esc(e.e)}</small>` : ''}`;
+        const duel = e.b && e.n ? `<div class="tlog__duel">${e.b.map(([name, ok, bad]) =>
+          `<div class="tlog__bar"${name.startsWith('Portwright') ? ' data-role="self"' : ''}><span class="tlog__n">${two([name, koName(name)])}</span>`
+          + `<span class="tlog__track"><i style="width:${(ok / e.n * 100).toFixed(2)}%"></i><i class="w" style="width:${(bad / e.n * 100).toFixed(2)}%"></i></span>`
+          + `<span class="tlog__v">${two([`${ok} right, ${bad} wrong`, `정상 ${ok}, 오류 ${bad}`])}</span></div>`).join('')}</div>` : '';
+        return `<li class="tlog__row" data-tag="${esc(e.tag)}" style="--i:${i}"><p class="tlog__when">${when}</p><div class="tlog__body">`
+          + `<p class="tlog__t"><span class="tlog__tag">${two(tag)}</span><b>${two(e.t)}</b>${e.n ? `<small>${two([`${e.n} fixes`, `수정 ${e.n}건`])}</small>` : ''}</p>`
+          + `${duel}<p class="tlog__r">${two(e.r)}</p></div></li>`;
+      };
+      logLists.forEach((box) => {
+        const list = $('.tlog__list', box), meta = $('[data-testlog-meta]', box);
+        const limit = parseInt(box.dataset.limit, 10) || 6;
+        if (list) list.innerHTML = all.slice(0, limit).map(row).join('');
+        if (meta && latest) meta.innerHTML = `progress.json · ${two([`updated ${d.updated || latest.date}`, `${d.updated || latest.date} 갱신`])} · ${two([`newest ${Math.min(limit, all.length)} of ${all.length} entries`, `전체 ${all.length}개 항목 중 최근 ${Math.min(limit, all.length)}개`])}`;
+        box.dataset.state = 'ready';
+      });
+    }).catch(() => { logLists.forEach((box) => { box.dataset.state = 'failed'; }); });
+  }
+
   /* ---------- Init ---------- */
   $('#year').textContent = new Date().getFullYear();
   setLang(currentLang());
