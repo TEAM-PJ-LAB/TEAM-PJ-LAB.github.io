@@ -13,8 +13,6 @@
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const expo = (k) => (k >= 1 ? 1 : 1 - Math.pow(2, -10 * k));
-  const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const two = (o) => (o == null ? '' : typeof o === 'string' ? esc(o) : `<span class="en">${esc(o.en)}</span><span class="ko">${esc(o.ko)}</span>`);
   const motion = !calm;
   if (motion) html.classList.add('hm-motion');
 
@@ -30,12 +28,6 @@
   };
   const wake = () => { if (!raf && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(loop); } };
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else wake(); });
-  const whileVisible = (el, fn, rootMargin = '80px') => {
-    const t = { on: false, fn };
-    tasks.add(t);
-    new IntersectionObserver((es) => { t.on = es[es.length - 1].isIntersecting; if (t.on) wake(); }, { rootMargin }).observe(el);
-    return t;
-  };
   const onceVisible = (el, fn, opts) => {
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); fn(); } }, opts);
     io.observe(el);
@@ -86,75 +78,56 @@
     (langs.length ? langs : [el]).forEach((l) => wrap(l, { n: 0 }, mode));
     el.classList.add('sw-root');
   };
-  if (motion) {
-    $$('.hm-display, .hm .section__title, .hm-cap h3').forEach((el) => split(el, 'w'));
-    $$('.hm-stage__title, .hm-contact__title').forEach((el) => split(el, 'c'));
-    $$('.hm .tech, .hm .timeline, .hm .posts, .hm .decks, .hm-points').forEach((el) => el.classList.add('hm-stagger'));
-  }
-
-  /* ---------- Live product numbers and the comparison chart, read from the file /live/ renders ---------- */
-  const kpiBox = $('[data-kpis]'), race = $('[data-race]');
-  if (kpiBox) {
-    fetch(kpiBox.dataset.kpis, { cache: 'no-cache' })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
-      .then((d) => {
-        $('.hm-kpis__grid', kpiBox).innerHTML = d.kpis.slice(0, 4).map((k, i) =>
-          `<li style="--i:${i}"><b class="hm-kpi__v">${esc(k.value)}</b><p class="hm-kpi__k">${two(k.label)}</p><p class="hm-kpi__s">${two(k.note)}</p></li>`).join('');
-        const scope = $('[data-kpis-scope]', kpiBox), day = String(d.updated || '').slice(0, 10);
-        if (scope) scope.innerHTML = `${two(d.kpi_scope)}${day ? ` · <span class="en">updated ${esc(day)}</span><span class="ko">${esc(day)} 갱신</span>` : ''}`;
-        kpiBox.dataset.state = 'ready';
-        onceVisible(kpiBox, () => { kpiBox.classList.add('is-run'); $$('.hm-kpi__v', kpiBox).forEach((el, i) => setTimeout(() => tick(el, 1700), i * 110)); }, { threshold: 0.35 });
-
-        /* The test log (main.js reads it) can be newer than these numbers: say so instead of looking current. */
-        const since = $('[data-kpis-since]', kpiBox);
-        if (since && window.__pjLog && /^\d{4}-\d{2}-\d{2}$/.test(d.through || '')) window.__pjLog.then((log) => {
-          const cut = new Date(`${d.through}T00:00:00Z`).getTime() + 2 * 864e5;
-          const later = (log.entries || []).some((e) => e.tag !== 'next' && e.tag !== 'doc' && new Date(`${e.date}T00:00:00Z`).getTime() >= cut);
-          if (!later) return;
-          since.innerHTML = `<span class="en">These numbers cover held-out runs through ${esc(d.through)}. The test log below has later tests of other kinds; they are not part of these numbers.</span><span class="ko">이 수치는 ${esc(d.through)}까지의 held-out 세트 실행을 집계한 것입니다. 아래 테스트 로그에는 그 뒤에 한 다른 종류의 시험도 있으며, 그 시험들은 이 수치에 들어 있지 않습니다.</span>`;
-          since.hidden = false;
-        }).catch(() => {});
-
-        const bars = (d.blocks || []).find((b) => b.type === 'bars' && b.variants && b.variants[0] && b.variants[0].groups);
-        if (race && bars) {
-          const groups = bars.variants[0].groups.slice(0, 5), seen = [], max = bars.max || 100;
-          groups.forEach((g) => g.bars.forEach((x) => { if (!seen.some((s) => s.name === x.name)) seen.push(x); }));
-          $('.hm-race__title', race).innerHTML = two(bars.title);
-          $('.hm-race__sub', race).innerHTML = two(bars.sub);
-          $('.hm-race__legend', race).innerHTML = seen.map((s) => `<span><i data-role="${esc(s.role || 'alt')}"></i>${esc(s.name)}</span>`).join('');
-          let n = 0;
-          $('.hm-race__list', race).innerHTML = groups.map((g) =>
-            `<li class="hm-race__g"><p class="hm-race__k"><b>${esc(g.label)}</b><span>${two(g.sub)}</span></p>${g.bars.map((x) =>
-              `<div class="hm-bar" data-role="${esc(x.role || 'alt')}" style="--v:${clamp(x.v / max) * 100};--i:${n++}"><span class="hm-bar__track"><i class="hm-bar__fill"></i></span><b class="hm-bar__v">${esc(x.text)}</b></div>`).join('')}</li>`).join('');
-          race.hidden = false;
-          onceVisible(race, () => {
-            race.classList.add('is-run');
-            $$('.hm-bar__v', race).forEach((el, i) => setTimeout(() => tick(el, 1200), i * 90));
-          }, { threshold: 0.3 });
-        }
-      })
-      .catch(() => { kpiBox.dataset.state = 'failed'; });
-  }
   if (!motion) return;
+  $$('.hm .section__title').forEach((el) => split(el, 'w'));
+  $$('.hm-contact__title').forEach((el) => split(el, 'c'));
+  $$('.hm .tech, .hm .timeline, .hm .posts, .hm .decks, .hm-points').forEach((el) => el.classList.add('hm-stagger'));
 
-  /* ---------- The scan window runs like the tool: title types, counts tick, rows arrive ---------- */
-  const shot = $('.hm-shot');
-  if (shot) {
-    const title = $('.win__bar span', shot), full = title ? title.textContent : '';
-    if (title) { title.textContent = '\u00a0'; title.dataset.full = full; }
-    onceVisible(shot, () => {
-      const rows = $('.scan__rows', shot);
-      if (rows) rows.style.setProperty('--rows-h', `${rows.offsetHeight}px`);
-      shot.classList.add('is-run');
-      if (title) {
-        let i = 0;
-        title.classList.add('is-typing');
-        const type = () => { title.textContent = full.slice(0, ++i) || '\u00a0'; if (i < full.length) setTimeout(type, 22); else setTimeout(() => title.classList.remove('is-typing'), 1200); };
-        type();
+  /* ---------- Typed lines: every character waits its turn and the newest one carries the caret.
+     The markup only says data-typed; the timing is CSS (--i per character, --n per line).
+     Screen readers get the sentence whole, not letter by letter. ---------- */
+  $$('[data-typed]').forEach((el) => {
+    const langs = $$(':scope > .en, :scope > .ko', el);
+    (langs.length ? langs : [el]).forEach((line) => {
+      const whole = document.createElement('span'), shown = document.createElement('span');
+      whole.className = 'sr-only';
+      whole.textContent = line.textContent;
+      shown.setAttribute('aria-hidden', 'true');
+      shown.append(...line.childNodes);
+      let n = 0, lastWord = null;
+      const walk = (node) => [...node.childNodes].forEach((c) => {
+        if (c.nodeType === 1) { walk(c); return; }
+        if (c.nodeType !== 3) return;
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(' '); n++; return; }
+          const word = document.createElement('span');
+          word.className = 'tw';
+          [...part].forEach((ch) => {
+            const one = document.createElement('span');
+            one.className = 'tc';
+            one.style.setProperty('--i', n++);
+            one.textContent = ch;
+            word.append(one);
+          });
+          frag.append(word);
+          lastWord = word;
+        });
+        c.replaceWith(frag);
+      });
+      walk(shown);
+      if (lastWord) {
+        const caret = document.createElement('i');
+        caret.className = 'tcaret';
+        caret.style.setProperty('--i', n);
+        lastWord.append(caret);
       }
-      $$('.scan__sum b, .rel__n', shot).forEach((el, i) => setTimeout(() => tick(el, 1100), 250 + i * 110));
-    }, { threshold: 0.3 });
-  }
+      line.style.setProperty('--n', n);
+      line.append(whole, shown);
+    });
+    el.classList.add('sw-root', 'hm-typed');
+  });
 
   /* ---------- Card loops ---------- */
   const every = (ms, fn, el) => {
@@ -186,6 +159,8 @@
     });
     card.addEventListener('pointerleave', () => { card.style.setProperty('--ry', '0deg'); card.style.setProperty('--rx', '0deg'); });
   });
+  const port = $('.hm-vis--port');
+  if (port) onceVisible(port, () => port.classList.add('is-run'), { threshold: 0.5 });
   const stats = $('.hm-vis--stats');
   if (stats) onceVisible(stats, () => $$('b', stats).forEach((el, i) => setTimeout(() => tick(el, 1500), i * 140)), { threshold: 0.5 });
   const steps = $$('.hm-vis--flow li');
@@ -219,27 +194,24 @@
     statement.classList.add('sw-root');
   }
 
-  /* ---------- Scroll-linked: progress bar, window tilt, statement fill, marquee ---------- */
+  /* ---------- Scroll-linked: progress bar, statement fill, drifting bands of text ---------- */
   const bar = document.createElement('div');
   bar.className = 'hm-progress';
   bar.setAttribute('aria-hidden', 'true');
   document.body.append(bar);
-  const win = shot && $('.win', shot);
-  const tracks = $$('.hm-marquee__track').map((el, i) => ({ el, dir: i % 2 ? -1 : 1, x: 0, half: 0 }));
-  let lastY = window.scrollY, vel = 0;
+  const tracks = $$('[data-drift]').map((el) => ({ el, dir: +el.dataset.drift < 0 ? -1 : 1, pace: +el.dataset.pace || 70, x: 0, half: 0, on: false }));
   const sizeTracks = () => tracks.forEach((k) => { k.half = k.el.scrollWidth / 2; });
-  tracks.forEach((k) => k.el.classList.add('is-driven'));
+  const seen = new IntersectionObserver((es) => es.forEach((e) => { const k = tracks.find((t) => t.el === e.target); if (k) k.on = e.isIntersecting; }), { rootMargin: '80px' });
+  tracks.forEach((k) => { k.el.classList.add('is-driven'); seen.observe(k.el); });
   sizeTracks(); addEventListener('resize', sizeTracks);
+  if (document.fonts) document.fonts.ready.then(sizeTracks);
+  let lastY = window.scrollY, vel = 0;
   const always = { on: true, fn: (now, dt) => {
     const y = window.scrollY, vh = window.innerHeight;
     const max = document.documentElement.scrollHeight - vh;
     bar.style.transform = `scaleX(${max > 0 ? clamp(y / max) : 0})`;
     vel += ((y - lastY) / Math.max(dt, 0.001) - vel) * 0.12;
     lastY = y;
-    if (win) {
-      const r = shot.getBoundingClientRect();
-      if (r.top < vh && r.bottom > 0) win.style.setProperty('--p', clamp((vh - r.top) / (vh * 0.62)).toFixed(3));
-    }
     if (statement) {
       const r = statement.getBoundingClientRect();
       if (r.top < vh && r.bottom > 0) {
@@ -249,15 +221,14 @@
         for (let i = 0; i < glyphs.length; i++) glyphs[i].style.opacity = (0.16 + 0.84 * clamp(p - i)).toFixed(2);
       }
     }
-    if (tracks.length && tracks[0].half) {
-      const r = tracks[0].el.parentNode.getBoundingClientRect();
-      if (r.top < vh && r.bottom > 0) tracks.forEach((k) => {
-        k.x -= (70 + clamp(Math.abs(vel) * 0.4, 0, 1100)) * (vel < -40 ? -1 : 1) * k.dir * dt;
-        if (k.x <= -k.half) k.x += k.half;
-        if (k.x > 0) k.x -= k.half;
-        k.el.style.transform = `translate3d(${k.x.toFixed(1)}px,0,0)`;
-      });
-    }
+    const push = clamp(Math.abs(vel) * 0.4, 0, 1100), back = vel < -40 ? -1 : 1;
+    tracks.forEach((k) => {
+      if (!k.on || !k.half) return;
+      k.x -= (k.pace + push) * back * k.dir * dt;
+      if (k.x <= -k.half) k.x += k.half;
+      if (k.x > 0) k.x -= k.half;
+      k.el.style.transform = `translate3d(${k.x.toFixed(1)}px,0,0)`;
+    });
   } };
   tasks.add(always);
   wake();

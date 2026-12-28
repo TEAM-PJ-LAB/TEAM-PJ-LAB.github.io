@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="/assets/css/style.css?v=49">
+  <link rel="stylesheet" href="/assets/css/style.css?v=50">
 
   <script>
     (function () {
@@ -60,18 +60,6 @@
       setTimeout(function () { if (!window.__pjMain) d.classList.remove('js'); }, 3000);
     })();
   </script>
-  {%- if page.home %}
-  <script>
-    /* Home film (assets/js/film.js): decided before first paint so the layout does not jump.
-       The class comes off again if the script never starts or WebGL2 turns out to be unusable. */
-    (function () {
-      var d = document.documentElement, m = window.matchMedia;
-      if (!window.WebGL2RenderingContext || (m && m('(prefers-reduced-motion: reduce)').matches) || (navigator.connection && navigator.connection.saveData)) return;
-      d.classList.add('hm-film-on');
-      document.addEventListener('DOMContentLoaded', function () { if (!window.__pjFilm) d.classList.remove('hm-film-on'); });
-    })();
-  </script>
-  {%- endif %}
   {%- if page.admin %}
   <!-- After the inline script on purpose: a meta CSP only governs what follows it. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
@@ -79,12 +67,17 @@
 </head>
 <body>
 
-  <!-- ============ SYSTEM BAR: the newest public test of the main product, read from the product site's log (main.js) ============ -->
-  <div class="sysbar"{% unless page.admin %} data-sysbar="/portwright-site/progress.json"{% endunless %}>
+  <!-- ============ SYSTEM BAR: the company, and where each product stands ============ -->
+  <div class="sysbar">
     <div class="container sysbar__inner">
       <p class="sysbar__id"><i class="sysbar__led" aria-hidden="true"></i><b>TeamPJ</b><span class="en">Software company · South Korea · since 2026</span><span class="ko">소프트웨어 회사 · 대한민국 · 2026년 시작</span></p>
-      <p class="sysbar__feed" data-sysbar-feed hidden></p>
-      <a class="sysbar__link" href="https://team-pj-lab.github.io/portwright-site/progress.html"><span class="en">Portwright test log</span><span class="ko">Portwright 테스트 로그</span> <span aria-hidden="true">↗</span></a>
+      <p class="sysbar__feed">
+        <a href="/portwright/"><b>Portwright</b> <span class="en">in development</span><span class="ko">개발 중</span></a>
+        <a href="/apps/"><b>Interlock</b> <span class="en">pre-release</span><span class="ko">정식 출시 전</span></a>
+        <a href="/ciss/"><b>CISS</b> <span class="en">live</span><span class="ko">공개</span></a>
+        <a href="/frontling/"><b>Frontling</b> <span class="en">in development</span><span class="ko">개발 중</span></a>
+      </p>
+      <a class="sysbar__link" href="/board/"><span class="en">News</span><span class="ko">새 소식</span> <span aria-hidden="true">→</span></a>
     </div>
   </div>
 
@@ -96,10 +89,11 @@
         <span class="brand__name">TeamPJ</span>
       </a>
       <nav class="nav__links" id="navLinks" aria-label="Main">
-        <a href="/portwright/"{% if page.nav == 'portwright' %} aria-current="page"{% endif %}>Portwright</a>
+        <a href="/#what"><span class="en">What we do</span><span class="ko">하는 일</span></a>
         <div class="nav__menu">
-          <button type="button" class="nav__menu-btn" aria-expanded="false" aria-controls="navServices"{% if page.nav == 'apps' or page.nav == 'frontling' or page.nav == 'ciss' %} data-current{% endif %}><span class="en">More products</span><span class="ko">다른 제품</span></button>
+          <button type="button" class="nav__menu-btn" aria-expanded="false" aria-controls="navServices"{% if page.nav == 'portwright' or page.nav == 'apps' or page.nav == 'frontling' or page.nav == 'ciss' %} data-current{% endif %}><span class="en">Products</span><span class="ko">제품</span></button>
           <div class="nav__drop" id="navServices">
+            <a href="/portwright/"{% if page.nav == 'portwright' %} aria-current="page"{% endif %}><b>Portwright</b><small><span class="en">New security fixes for old device kernels</span><span class="ko">오래된 기기 커널에 새 보안 수정을</span></small></a>
             <a href="/apps/"{% if page.nav == 'apps' %} aria-current="page"{% endif %}><b>Interlock</b><small><span class="en">For teams running AI coding agents</span><span class="ko">AI 코딩 에이전트를 함께 쓰는 팀을 위해</span></small></a>
             <a href="/ciss/"{% if page.nav == 'ciss' %} aria-current="page"{% endif %}><b>CISS</b><small><span class="en">Who first came up with the algorithms in your code</span><span class="ko">코드 속 알고리즘의 원작자와 계보 기록</span></small></a>
             <a href="/frontling/"{% if page.nav == 'frontling' %} aria-current="page"{% endif %}><b>Frontling</b><small><span class="en">Help for US college admissions</span><span class="ko">미국 대학 입시를 돕는 서비스</span></small></a>
@@ -165,10 +159,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/assets/js/main.js?v=11" defer></script>
+  <script src="/assets/js/main.js?v=12" defer></script>
   {%- if page.home %}
-  <script src="/assets/js/film.js?v=3" defer></script>
-  <script src="/assets/js/home.js?v=4" defer></script>
+  <script src="/assets/js/home.js?v=5" defer></script>
   {%- endif %}
   {%- if page.admin %}
   <script src="/assets/js/admin.js?v=4" defer></script>

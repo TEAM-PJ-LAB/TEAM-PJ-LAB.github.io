@@ -44,22 +44,18 @@ description: "Published experiments from TeamPJ projects — Interlock and Portw
       </div>
     </section>
 
-    <!-- ============ PORTWRIGHT ============ -->
+    <!-- ============ PORTWRIGHT: its results live on the product site only; this block leads there ============ -->
     <section class="section section--soft">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">Portwright</span><span class="ko">Portwright</span></p>
           <h2 class="section__title"><span class="en">New security fixes for old device kernels.</span><span class="ko">오래된 기기 커널에 새 보안 수정을.</span></h2>
-          <p class="section__lead"><span class="en">Figures as of 24 December 2026, the same as on the product site. Every test since 8 November 2026 is in the dated test log, including the ones we lost.</span><span class="ko">2026년 12월 24일 기준이며 제품 사이트와 같습니다. 2026년 11월 8일부터의 모든 시험은 진 시험까지 날짜별 테스트 로그에 있습니다.</span></p>
+          <p class="section__lead"><span class="en">Portwright's results are kept in one place, on its product site: the current figures with their method and limits, and a dated log of every test, including the ones we lost.</span><span class="ko">Portwright의 결과는 제품 사이트 한 곳에서 관리합니다. 최신 수치와 측정 방법 · 한계, 그리고 진 시험까지 모두 담은 날짜별 테스트 로그가 있습니다.</span></p>
         </div>
-{% include portwright-release.html %}
-        <h3 class="sub-head reveal"><span class="en">Headline numbers</span><span class="ko">대표 수치</span></h3>
-        <div class="rule-grid rule-grid--4 reveal">
-          <a href="/portwright/"><b>244/297</b><span class="en">Security fixes of Linux 6.6.163 ported to NXP's 6.6 kernel and verified, in 44.6 minutes (7 December 2026)</span><span class="ko">Linux 6.6.163의 보안 수정 297건 중 NXP 6.6 커널에 옮겨 검증한 수정, 44.6분 (2026년 12월 7일)</span></a>
-          <a href="/portwright/"><b>0</b><span class="en">Wrong patches reported as done in that run; the AI coding agent reported 79</span><span class="ko">그 시험에서 완료라고 보고했지만 틀린 패치. AI 코딩 에이전트는 79건</span></a>
-          <a href="/portwright/#results"><b>242/600</b><span class="en">Fixes ported correctly in a public evaluation on 600 external tasks, without an AI model (git am -3: 188, TSBPort: 130)</span><span class="ko">외부 과제 600건 공개 평가에서 AI 모델 없이 정상 이식한 수정 (git am -3 188건, TSBPort 130건)</span></a>
-          <a href="/portwright/#results"><b>15/15</b><span class="en">R2, the deciding round of the two early pre-registered rounds: fixes the upstream patch could not handle, ported, compiled and judged equivalent</span><span class="ko">R2, 초기 사전등록 실험의 판정 라운드: upstream 패치로 안 되던 수정을 옮겨 컴파일하고 동등 판정까지 통과</span></a>
-        </div>
-        <p class="more reveal" style="margin-top:28px"><a href="/portwright/#results"><span class="en">Portwright results, limits and the test log</span><span class="ko">Portwright 결과 · 한계 · 테스트 로그</span> <span aria-hidden="true">→</span></a></p>
+        <ul class="decks reveal">
+          <li><a href="https://team-pj-lab.github.io/portwright-site/#results"><b><span class="en">Current results</span><span class="ko">최신 결과</span></b><span class="decks__d"><span class="en">What we have measured so far, with the method and the comparisons</span><span class="ko">지금까지 측정한 결과, 측정 방법과 비교 대상</span></span><span class="decks__m">Web ↗</span></a></li>
+          <li><a href="https://team-pj-lab.github.io/portwright-site/progress.html"><b><span class="en">Test log</span><span class="ko">테스트 로그</span></b><span class="decks__d"><span class="en">Every test since 8 November 2026, by date</span><span class="ko">2026년 11월 8일부터의 모든 시험, 날짜별</span></span><span class="decks__m">Web ↗</span></a></li>
+          <li><a href="/live/"><b><span class="en">Held-out test sets</span><span class="ko">held-out 시험 세트</span></b><span class="decks__d"><span class="en">Computed by the product repository and published here automatically</span><span class="ko">제품 저장소가 계산해 이 사이트에 자동으로 올리는 수치</span></span><span class="decks__m">Web →</span></a></li>
+        </ul>
       </div>
     </section>

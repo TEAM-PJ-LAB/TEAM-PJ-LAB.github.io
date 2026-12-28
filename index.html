@@ -2,133 +2,127 @@
 layout: default
 home: true
 title: TeamPJ
-description: "TeamPJ (PJ stands for Pioneering Journey) builds Portwright, which ports new Linux security fixes into the old vendor kernels embedded devices ship with. We design, build and run software products, including Interlock for teams running AI coding agents and Frontling for US college admissions. TeamPJ는 소프트웨어를 중심으로 다양한 사업을 설계하고 운영하는 한국의 소프트웨어 회사입니다."
+description: "TeamPJ (PJ stands for Pioneering Journey) builds software that helps companies respond well, wherever they work and whatever happens: Portwright for manufacturers whose devices ship an old vendor Linux kernel, Interlock for teams running AI coding agents, CISS for the origin of algorithms in public code, and Frontling for US college admissions. TeamPJ는 다양한 장소, 다양한 상황에서 기업이 잘 대처하도록 돕는 소프트웨어를 만드는 한국의 소프트웨어 회사입니다."
 ---
     <div class="hm">
 
-    <!-- ============ FILM: one 3D canvas behind the hero and the Portwright story (assets/js/film.js).
-         Without WebGL2, or with reduced motion, .hm-film__view and .hm-film__track are not shown and the page reads as before. ============ -->
-    <div class="hm-film" data-film>
-    <div class="hm-film__view">
-      <canvas class="hm-film__canvas" aria-hidden="true"></canvas>
-      <div class="hm-film__grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="hm-film__tags" aria-hidden="true"></div>
-      <div class="container hm-film__stage">
-        <ol class="hm-film__caps">
-          <li class="hm-cap hm-cap--title" data-a="1.62" data-b="2.5"></li>
-          <li class="hm-cap" data-a="2.62" data-b="3.3">
-            <p class="hm-cap__n">01 <i>/ 04</i></p>
-            <h3><span class="en">Fixes land upstream. Devices stay on an old vendor kernel.</span><span class="ko">수정은 upstream에 들어가고, 기기는 예전 벤더 커널에 머뭅니다.</span></h3>
-            <p class="hm-cap__d"><span class="en">Portwright looks through public kernel CVE data for the fixes a vendor kernel is missing.</span><span class="ko">Portwright는 공개 커널 CVE 데이터에서 벤더 커널에 빠진 수정을 찾습니다.</span></p>
-            <ul class="hm-cap__log"><li data-v="info"><span>CVE-2026-68467 · NXP lf-5.15.y</span></li></ul>
-          </li>
-          <li class="hm-cap" data-a="3.4" data-b="4.1">
-            <p class="hm-cap__n">02 <i>/ 04</i></p>
-            <h3><span class="en">Taken as it is, the fix does not fit.</span><span class="ko">그대로 가져오면 맞지 않습니다.</span></h3>
-            <ul class="hm-cap__log"><li data-v="fail"><span>does not compile: <code>spi_get_device_match_data()</code> is not in the vendor tree</span></li></ul>
-          </li>
-          <li class="hm-cap" data-a="4.2" data-b="5.08">
-            <p class="hm-cap__n">03 <i>/ 04</i></p>
-            <h3><span class="en">Portwright ports it to the vendor kernel.</span><span class="ko">Portwright가 벤더 커널에 맞게 옮깁니다.</span></h3>
-            <p class="hm-cap__d"><span class="en">Patch tools first. AI only where they fail.</span><span class="ko">패치 도구가 먼저, 안 되는 곳만 AI가.</span></p>
-            <ul class="hm-cap__log"><li data-v="pass"><span>backport applies and builds for arm64</span></li></ul>
-          </li>
-          <li class="hm-cap" data-a="5.2" data-b="6.7">
-            <p class="hm-cap__n">04 <i>/ 04</i><em class="hm-cap__stamp">verified</em></p>
-            <h3><span class="en">Built, compared with upstream, booted.</span><span class="ko">빌드하고, upstream 수정과 비교하고, 부팅합니다.</span></h3>
-            <ul class="hm-cap__log"><li data-v="pass"><span>judged equivalent to the upstream fix</span></li><li data-v="pass"><span>kernel with all 40 R2 fixes boots in QEMU</span></li></ul>
-            <p class="hm-cap__f"><span class="en">A real case from Portwright round 2 (R2), NXP lf-5.15.y</span><span class="ko">Portwright 2차 실험(R2)의 실제 사례, NXP lf-5.15.y</span></p>
-          </li>
-        </ol>
-        <p class="hm-film__rail" aria-hidden="true"><i></i><i></i><i></i><i></i></p>
-        <a class="hm-film__skip" href="#results"><span class="en">Skip to the results</span><span class="ko">결과로 건너뛰기</span> <span aria-hidden="true">↓</span></a>
-      </div>
-      <p class="hm-film__hint" aria-hidden="true"><span class="en">Scroll</span><span class="ko">스크롤</span></p>
-    </div>
-
-    <!-- ============ HERO: the company, said large ============ -->
+    <!-- ============ HERO: what TeamPJ does, in one sentence that types itself out.
+         Under it two bands of text stream past: the situations companies meet, and what our software does there. ============ -->
     <section class="hm-hero" id="intro">
       <div class="container">
         <div class="hm-hero__head">
           <p class="hm-kicker reveal"><b>TeamPJ</b><span>Pioneering Journey</span><i aria-hidden="true"></i><span class="en">South Korea · since 2026</span><span class="ko">대한민국 · 2026년 시작</span></p>
-          <h1 class="hm-display reveal"><span class="sr-only">TeamPJ — </span><span class="en">Turning new possibilities into <em>reality</em> with technology.</span><span class="ko">기술로 새로운 가능성을 <em>현실로.</em></span></h1>
+          <h1 class="hm-display reveal" data-typed><span class="sr-only">TeamPJ — </span><span class="en">We build software that helps companies respond well, <em>wherever they work and whatever happens.</em></span><span class="ko">다양한 장소, 다양한 상황에서 기업이 잘 대처하도록 돕는 <em>소프트웨어를 만듭니다.</em></span></h1>
         </div>
         <div class="hm-hero__row">
           <p class="hm-lead reveal">
-            <span class="en">TeamPJ is a software company from South Korea, started in 2026. Our main product, Portwright, ports new Linux security fixes into the old vendor kernels that embedded devices ship with, checks each one, and prepares the records a manufacturer needs under the EU Cyber Resilience Act.</span>
-            <span class="ko">TeamPJ는 2026년에 시작한 한국의 소프트웨어 회사입니다. 주력 제품 Portwright는 임베디드 기기에 들어간 오래된 벤더 리눅스 커널에 새 보안 수정을 옮겨 검증하고, EU 사이버복원력법(CRA) 대응에 필요한 기록까지 준비합니다.</span>
+            <span class="en">TeamPJ is a software company from South Korea, started in 2026. From manufacturers that ship devices to teams that code with AI agents, we take one situation at a time, build the software it calls for, and test it ourselves.</span>
+            <span class="ko">TeamPJ는 2026년에 시작한 한국의 소프트웨어 회사입니다. 기기를 만드는 제조사부터 AI 에이전트와 일하는 개발팀까지, 기업이 맞닥뜨리는 상황 하나하나에 맞는 소프트웨어를 만들고 직접 검증합니다.</span>
           </p>
           <div class="fl-actions reveal">
-            <a class="btn btn--primary btn--lg" href="#products"><span class="en">Our products</span><span class="ko">제품 보기</span> <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--primary btn--lg" href="#what"><span class="en">What we do</span><span class="ko">하는 일 보기</span> <span aria-hidden="true">↓</span></a>
             <a class="btn btn--ghost btn--lg" href="#contact"><span class="en">Contact</span><span class="ko">문의하기</span></a>
           </div>
-          <ul class="hm-index reveal" aria-label="Products">
-            <li><a href="/portwright/"><i data-s="dev" aria-hidden="true"></i><b>Portwright</b><em><span class="en">main · in development</span><span class="ko">주력 · 개발 중</span></em></a></li>
-            <li><a href="/apps/"><i data-s="pre" aria-hidden="true"></i><b>Interlock</b><em><span class="en">pre-release</span><span class="ko">정식 출시 전</span></em></a></li>
-            <li><a href="/ciss/"><i data-s="live" aria-hidden="true"></i><b>CISS</b><em><span class="en">live · free</span><span class="ko">공개 · 무료</span></em></a></li>
-            <li><a href="/frontling/"><i data-s="dev" aria-hidden="true"></i><b>Frontling</b><em><span class="en">in development</span><span class="ko">개발 중</span></em></a></li>
-          </ul>
+        </div>
+      </div>
+      {%- capture stream_a %}
+          <span><b><span class="en">Device makers</span><span class="ko">기기 제조사</span></b><span class="en">a new vulnerability lands on an old vendor kernel</span><span class="ko">오래된 벤더 커널에 새 보안 취약점이 공개될 때</span></span>
+          <span><b><span class="en">Dev teams</span><span class="ko">개발팀</span></b><span class="en">several AI agents edit the same code at once</span><span class="ko">AI 에이전트 여러 개가 같은 코드를 동시에 고칠 때</span></span>
+          <span><b><span class="en">Public code</span><span class="ko">공개 코드</span></b><span class="en">who first designed this algorithm?</span><span class="ko">이 알고리즘을 누가 처음 만들었는지 확인해야 할 때</span></span>
+          <span><b><span class="en">EU market</span><span class="ko">EU 시장</span></b><span class="en">the Cyber Resilience Act asks for records</span><span class="ko">사이버복원력법(CRA)이 기록을 요구할 때</span></span>
+      {%- endcapture %}
+      {%- capture stream_b %}
+          <span><b>Portwright</b><span class="en">find the missing fixes, port them, check the build</span><span class="ko">빠진 보안 수정을 찾아 옮기고 빌드로 확인</span></span>
+          <span><b>Interlock</b><span class="en">hold the edits that would collide</span><span class="ko">부딪힐 편집을 미리 잡아 둠</span></span>
+          <span><b>CISS</b><span class="en">record the origin, with a source for every link</span><span class="ko">원작자와 파생 관계를 출처와 함께 기록</span></span>
+          <span><b>Portwright</b><span class="en">prepare the records a manufacturer has to keep</span><span class="ko">제조사가 갖춰야 할 기록을 준비</span></span>
+      {%- endcapture %}
+      <div class="hm-stream" aria-hidden="true">
+        <div class="hm-stream__row">
+          <p class="hm-stream__k"><span class="en">Situation</span><span class="ko">상황</span></p>
+          <div class="hm-stream__track" data-drift="1" data-pace="44">{{ stream_a }}{{ stream_a }}</div>
+        </div>
+        <div class="hm-stream__row hm-stream__row--b">
+          <p class="hm-stream__k"><span class="en">What we do</span><span class="ko">하는 일</span></p>
+          <div class="hm-stream__track" data-drift="-1" data-pace="44">{{ stream_b }}{{ stream_b }}</div>
         </div>
       </div>
     </section>
-    <div class="hm-film__track" aria-hidden="true"></div>
-    </div>
 
-    <!-- ============ STAGE: the main product, its live numbers and one real scan ============ -->
-    <section class="hm-stage" id="products" aria-label="Portwright">
+    <!-- ============ WHAT WE DO: the main section. One row per situation: where, what happens, what our software does. ============ -->
+    <section class="section hm-what" id="what">
       <div class="container">
-        <div class="hm-stage__head">
-          <div class="hm-stage__name reveal">
-            <p class="hm-tag"><i class="dot dot--live" aria-hidden="true"></i><span class="en">Main product · in development</span><span class="ko">주력 제품 · 개발 중</span><em><span class="en">Embedded Linux security</span><span class="ko">임베디드 리눅스 보안</span></em></p>
-            <h2 class="hm-stage__title">Portwright</h2>
-          </div>
-          <div class="hm-stage__row reveal">
-            <p class="hm-stage__lead"><span class="en">Brings new Linux security fixes to the old vendor kernels that embedded devices ship with.</span><span class="ko">임베디드 기기에 들어간 오래된 벤더 리눅스 커널에 새 보안 수정을 옮겨 줍니다.</span></p>
-            <p class="prod__links">
-              <a class="btn btn--light btn--lg" href="/portwright/"><span class="en">Learn more</span><span class="ko">자세히 보기</span> <span aria-hidden="true">→</span></a>
-              <a class="btn btn--night btn--lg" href="https://team-pj-lab.github.io/portwright-site/"><span class="en">Product site ↗</span><span class="ko">제품 사이트 ↗</span></a>
-            </p>
-          </div>
-          <figure class="hm-pipe reveal" aria-label="How Portwright handled CVE-2026-68467">
-            <p class="hm-pipe__top"><b>CVE-2026-68467</b><span class="en">one fix, step by step</span><span class="ko">수정 하나가 지나가는 과정</span><em class="hm-pipe__stamp">verified</em></p>
-            <div class="hm-pipe__rail">
-              <ol class="hm-pipe__steps">
-                <li data-v="fail"><i aria-hidden="true"></i><b>upstream</b><span>does not compile: <code>spi_get_device_match_data()</code> is not in the vendor tree</span></li>
-                <li data-v="pass"><i aria-hidden="true"></i><b>portwright</b><span>backport applies and builds for arm64</span></li>
-                <li data-v="pass"><i aria-hidden="true"></i><b>check</b><span>judged equivalent to the upstream fix</span></li>
-                <li data-v="pass"><i aria-hidden="true"></i><b>boot</b><span>kernel with all 40 R2 fixes boots in QEMU</span></li>
-              </ol>
+        <div class="section__head reveal">
+          <p class="eyebrow"><span class="en">What we do</span><span class="ko">하는 일</span></p>
+          <h2 class="section__title"><span class="en">Built for where a company is, and what it is facing.</span><span class="ko">기업이 있는 곳, 겪는 상황에 맞춰 만듭니다.</span></h2>
+          <p class="section__lead"><span class="en">The same problem needs a different answer depending on where and when it comes up. These are the situations we work on today, and what our software does in each.</span><span class="ko">같은 문제도 어디서, 어떤 상황에서 생기느냐에 따라 답이 달라집니다. TeamPJ가 지금 다루는 상황과, 그 상황에서 우리 소프트웨어가 하는 일입니다.</span></p>
+        </div>
+        <ol class="hm-cases">
+          <li class="hm-case reveal">
+            <div class="hm-case__q">
+              <p class="hm-case__where"><small><span class="en">Where</span><span class="ko">곳</span></small><span class="en">Manufacturers that ship devices</span><span class="ko">기기를 만드는 제조사</span></p>
+              <h3 class="hm-case__when" data-typed><span class="en">A new vulnerability is published for the old vendor Linux kernel inside their devices.</span><span class="ko">기기에 들어간 오래된 벤더 리눅스 커널에 새 보안 취약점이 공개됐을 때.</span></h3>
             </div>
-            <figcaption><span class="en">A real case from Portwright round 2 (R2), NXP lf-5.15.y</span><span class="ko">Portwright 2차 실험(R2)의 실제 사례, NXP lf-5.15.y</span></figcaption>
-          </figure>
-          <div class="hm-kpis reveal" id="results" data-kpis="/live/data/portwright.json">
-            <p class="hm-kpis__head"><i class="hm-kpis__led" aria-hidden="true"></i><span class="en">Held-out test sets · computed by the product repository, not typed</span><span class="ko">held-out 시험 세트 · 제품 저장소가 계산해 올린 수치</span></p>
-            <ul class="hm-kpis__grid" aria-live="polite"><li class="hm-kpis__wait"><span class="en">Loading the latest numbers…</span><span class="ko">최신 수치를 불러오는 중…</span></li></ul>
-            <p class="hm-kpis__src"><span data-kpis-scope></span> <a href="/live/"><span class="en">Method and limits</span><span class="ko">측정 방법과 한계</span> <span aria-hidden="true">→</span></a></p>
-            <p class="hm-kpis__since" data-kpis-since hidden></p>
-          </div>
-        </div>
-        <div class="hm-race reveal" data-race hidden>
-          <div class="hm-race__head">
-            <h3 class="hm-race__title"></h3>
-            <p class="hm-race__sub"></p>
-            <p class="hm-race__legend"></p>
-          </div>
-          <ol class="hm-race__list"></ol>
-        </div>
-{% include portwright-release.html class="hm-shot reveal" %}
-{% include portwright-testlog.html class="tlog--night reveal" limit="6" %}
+            <div class="hm-case__a">
+              <p class="hm-case__k"><span class="en">What our software does</span><span class="ko">우리 소프트웨어가 하는 일</span></p>
+              <p class="hm-case__do"><span class="en">Finds the security fixes that kernel is missing, ports each one to it and checks that it builds for the board. It also prepares the records the EU Cyber Resilience Act asks a manufacturer for.</span><span class="ko">그 커널에 빠진 보안 수정을 찾아 맞게 옮기고, 보드 설정에서 빌드되는지 확인합니다. EU 사이버복원력법(CRA)이 제조사에 요구하는 기록도 준비합니다.</span></p>
+              <a class="hm-case__prod" href="/portwright/"><b>Portwright</b><em><span class="en">in development</span><span class="ko">개발 중</span></em><span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li class="hm-case reveal">
+            <div class="hm-case__q">
+              <p class="hm-case__where"><small><span class="en">Where</span><span class="ko">곳</span></small><span class="en">Teams that code with AI agents</span><span class="ko">AI 코딩 에이전트를 쓰는 개발팀</span></p>
+              <h3 class="hm-case__when" data-typed><span class="en">Several agents try to edit the same code in one repository at once.</span><span class="ko">여러 에이전트가 한 저장소에서 같은 코드를 동시에 고치려 할 때.</span></h3>
+            </div>
+            <div class="hm-case__a">
+              <p class="hm-case__k"><span class="en">What our software does</span><span class="ko">우리 소프트웨어가 하는 일</span></p>
+              <p class="hm-case__do"><span class="en">Holds the edits that would collide, so agents do not overwrite each other's work, and explains every decision.</span><span class="ko">부딪힐 편집을 미리 잡아 두어 에이전트끼리 서로의 작업을 덮어쓰지 않게 하고, 모든 판단의 근거를 보여 줍니다.</span></p>
+              <a class="hm-case__prod" href="/apps/"><b>Interlock</b><em><span class="en">pre-release</span><span class="ko">정식 출시 전</span></em><span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+          <li class="hm-case reveal">
+            <div class="hm-case__q">
+              <p class="hm-case__where"><small><span class="en">Where</span><span class="ko">곳</span></small><span class="en">Anyone building on public code</span><span class="ko">공개 코드를 쓰는 곳</span></p>
+              <h3 class="hm-case__when" data-typed><span class="en">They need to know who first designed an algorithm in their code.</span><span class="ko">코드 속 알고리즘을 누가 처음 만들었는지 확인해야 할 때.</span></h3>
+            </div>
+            <div class="hm-case__a">
+              <p class="hm-case__k"><span class="en">What our software does</span><span class="ko">우리 소프트웨어가 하는 일</span></p>
+              <p class="hm-case__do"><span class="en">Records who first designed it and what was derived from it, with a source for every link, and keeps the record free to use.</span><span class="ko">누가 처음 설계했고 무엇이 파생됐는지 연결마다 출처를 붙여 기록하고, 무료로 공개합니다.</span></p>
+              <a class="hm-case__prod" href="/ciss/"><b>CISS</b><em><span class="en">live · free</span><span class="ko">공개 · 무료</span></em><span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+        </ol>
+        <p class="hm-what__also reveal"><span class="en">Outside companies, we are also building Frontling, which helps students prepare for US college admissions with a research project made from a published paper.</span><span class="ko">기업 밖에서는 발표된 논문으로 연구 과제를 만들어 미국 대학 입시 준비를 돕는 Frontling도 개발하고 있습니다.</span> <a href="/frontling/">Frontling <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
-    <!-- ============ OTHER PRODUCTS ============ -->
-    <section class="section hm-more" id="more-products">
+    <!-- ============ PRODUCTS: four cards, none ahead of the others ============ -->
+    <section class="section hm-more" id="products">
       <div class="container">
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">Products</span><span class="ko">제품</span></p>
           <h2 class="section__title"><span class="en">What we build.</span><span class="ko">우리가 만드는 것.</span></h2>
         </div>
         <div class="hm-cards">
+          <article class="hm-card reveal">
+            <a class="hm-card__link" href="/portwright/" aria-label="Portwright"></a>
+            <figure class="hm-card__vis hm-vis--port" aria-hidden="true">
+              <ol>
+                <li data-v="fail"><b>upstream</b><span>does not compile on the vendor tree</span></li>
+                <li data-v="pass"><b>portwright</b><span>backport applies and builds for arm64</span></li>
+                <li data-v="pass"><b>check</b><span>judged equivalent to the upstream fix</span></li>
+                <li data-v="pass"><b>boot</b><span>kernel with all 40 R2 fixes boots in QEMU</span></li>
+              </ol>
+              <figcaption>CVE-2026-68467 · NXP lf-5.15.y</figcaption>
+            </figure>
+            <div class="prod__top">
+              <p class="prod__field"><span class="en">Embedded Linux security</span><span class="ko">임베디드 리눅스 보안</span></p>
+              <span class="badge"><span class="en">In development</span><span class="ko">개발 중</span></span>
+            </div>
+            <h3 class="prod__name">Portwright</h3>
+            <p class="prod__desc"><span class="en">Brings new Linux security fixes to the old vendor kernels that embedded devices ship with.</span><span class="ko">임베디드 기기에 들어간 오래된 벤더 리눅스 커널에 새 보안 수정을 옮겨 줍니다.</span></p>
+            <p class="more"><span><span class="en">Portwright</span><span class="ko">Portwright 보기</span> <span aria-hidden="true">→</span></span></p>
+          </article>
           <article class="hm-card reveal">
             <a class="hm-card__link" href="/apps/" aria-label="Interlock"></a>
             <figure class="hm-card__vis hm-vis--log" aria-hidden="true">
@@ -207,11 +201,11 @@ description: "TeamPJ (PJ stands for Pioneering Journey) builds Portwright, which
 
     <!-- ============ TECHNOLOGY ============ -->
     <div class="hm-marquee" aria-hidden="true">
-      <div class="hm-marquee__track">
+      <div class="hm-marquee__track" data-drift="1">
         <span>AI Agent Systems</span><span>Multi-Agent Orchestration</span><span>Local AI &amp; LLM</span><span>Security Engineering</span><span>Infrastructure &amp; Backend</span><span>Automation &amp; Developer Tools</span><span>Robotics &amp; Embedded Systems</span><span>Application Engineering</span>
         <span>AI Agent Systems</span><span>Multi-Agent Orchestration</span><span>Local AI &amp; LLM</span><span>Security Engineering</span><span>Infrastructure &amp; Backend</span><span>Automation &amp; Developer Tools</span><span>Robotics &amp; Embedded Systems</span><span>Application Engineering</span>
       </div>
-      <div class="hm-marquee__track hm-marquee__track--b">
+      <div class="hm-marquee__track hm-marquee__track--b" data-drift="-1">
         <span>Infrastructure &amp; Backend</span><span>Automation &amp; Developer Tools</span><span>Robotics &amp; Embedded Systems</span><span>Application Engineering</span><span>AI Agent Systems</span><span>Multi-Agent Orchestration</span><span>Local AI &amp; LLM</span><span>Security Engineering</span>
         <span>Infrastructure &amp; Backend</span><span>Automation &amp; Developer Tools</span><span>Robotics &amp; Embedded Systems</span><span>Application Engineering</span><span>AI Agent Systems</span><span>Multi-Agent Orchestration</span><span>Local AI &amp; LLM</span><span>Security Engineering</span>
       </div>

@@ -2,10 +2,10 @@
 layout: default
 nav: portwright
 title: Portwright
-description: "Portwright finds the Linux security fixes a vendor-frozen kernel is missing, ports each one to that kernel, checks that it applies and builds for the board, and writes the patches, a report, VEX and the records a manufacturer needs under the EU Cyber Resilience Act. In development at TeamPJ."
+description: "Portwright by TeamPJ finds the Linux security fixes a vendor-frozen kernel is missing, ports each one to that kernel and checks that it builds for the board. A short introduction: the results, the dated test log, a real scan and the free assessment are on the Portwright product site."
 og_alt: "Portwright by TeamPJ: new Linux security fixes for the kernels devices actually ship."
 ---
-    <!-- ============ HERO: one line of copy, then the whole-release result ============ -->
+    <!-- ============ HERO: what Portwright is, in one line. The product has its own site; this page leads there. ============ -->
     <section class="pp-hero">
       <div class="hero__grid" aria-hidden="true"></div>
       <div class="container">
@@ -21,236 +21,53 @@ og_alt: "Portwright by TeamPJ: new Linux security fixes for the kernels devices 
             <span class="ko">Portwright는 벤더 커널에 빠진 보안 수정을 찾아 옮기고, 보드 설정에서 빌드되는지 확인하고, EU 사이버복원력법(CRA)이 제조사에 요구하는 기록까지 준비합니다.</span>
           </p>
           <div class="fl-actions reveal">
-            <a class="btn btn--primary" href="#contact-portwright"><span class="en">Talk to us</span><span class="ko">문의하기</span></a>
-            <a class="btn btn--ghost" href="https://team-pj-lab.github.io/portwright-site/"><span class="en">Product site ↗</span><span class="ko">제품 사이트 ↗</span></a>
+            <a class="btn btn--primary" href="https://team-pj-lab.github.io/portwright-site/"><span class="en">Portwright product site ↗</span><span class="ko">Portwright 제품 사이트 ↗</span></a>
+            <a class="btn btn--ghost" href="#contact-portwright"><span class="en">Talk to us</span><span class="ko">문의하기</span></a>
           </div>
         </div>
-
-{% include portwright-release.html %}
       </div>
     </section>
 
-    <!-- ============ NUMBER STRIP ============ -->
-    <section class="section section--tight" id="why" aria-label="Why Portwright">
+    <!-- ============ WHAT IT DOES: three steps, in words ============ -->
+    <section class="section section--tight" id="how" aria-label="How Portwright works">
       <div class="container">
-        <ul class="pp-strip reveal">
+        <ol class="pp-trio reveal">
           <li>
-            <b class="pp-strip__n">244/297</b>
-            <p class="pp-strip__k"><span class="en">security fixes of Linux 6.6.163 ported to NXP's 6.6 kernel and verified, with no wrong patch, in 44.6 minutes</span><span class="ko">Linux 6.6.163의 보안 수정 297건 중 NXP 6.6 커널에 옮겨 검증까지 마친 수정. 틀린 패치 0건, 44.6분</span></p>
-            <p class="pp-strip__s"><span class="en">Engine 0.94.0 · 7 December 2026 · AI coding agent: 196, with 79 wrong</span><span class="ko">엔진 0.94.0 · 2026년 12월 7일 · AI 코딩 에이전트는 196건, 틀린 패치 79건</span></p>
-          </li>
-          <li>
-            <b class="pp-strip__n">242/600</b>
-            <p class="pp-strip__k"><span class="en">fixes ported correctly in a public evaluation on 600 external tasks, run without an AI model</span><span class="ko">외부 과제 600건 공개 평가에서 AI 모델 없이 정상 이식한 수정</span></p>
-            <p class="pp-strip__s"><span class="en">git am -3: 188 · TSBPort: 130 · December 2026</span><span class="ko">git am -3 188건 · TSBPort 130건 · 2026년 12월</span></p>
-          </li>
-          <li>
-            <b class="pp-strip__n"><span class="en">Dec 2027</span><span class="ko">2027.12</span></b>
-            <p class="pp-strip__k"><span class="en">most obligations of the EU Cyber Resilience Act apply from 11 December 2027; reporting of actively exploited vulnerabilities has applied since 11 September 2026</span><span class="ko">EU 사이버복원력법(CRA)의 의무 대부분이 2027년 12월 11일부터 적용됩니다. 악용된 취약점 신고 의무는 2026년 9월 11일부터 적용 중입니다</span></p>
-            <p class="pp-strip__s"><a href="https://commission.europa.eu/news-and-media/news/safer-and-more-secure-digital-products-2026-09-11_en" target="_blank" rel="noopener"><span class="en">European Commission ↗</span><span class="ko">유럽연합 집행위원회 ↗</span></a> · <a href="https://www.mccannfitzgerald.com/knowledge/data-privacy-and-cyber-risk/cyber-resilience-act-reporting-obligations-apply-from-11-september-2026" target="_blank" rel="noopener">McCann FitzGerald ↗</a></p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ FEATURES: each with its own product screen ============ -->
-    <section class="section pp-after-strip" id="how">
-      <div class="container pp-feats">
-
-        <div class="pp-feat">
-          <div class="pp-feat__text reveal">
             <p class="pp-feat__n">01 · <span class="en">Find</span><span class="ko">찾기</span></p>
-            <h3><span class="en">Find what's missing. Set aside what can't affect you.</span><span class="ko">빠진 수정을 찾고, 영향 없는 것은 걸러 냅니다.</span></h3>
+            <h2><span class="en">Find what's missing. Set aside what can't affect you.</span><span class="ko">빠진 수정을 찾고, 영향 없는 것은 걸러 냅니다.</span></h2>
             <p><span class="en">Public kernel CVE data shows the stable fixes your vendor kernel lacks. Fixes that cannot affect the board, such as files its configuration does not build, are set aside with a reason.</span><span class="ko">공개 커널 CVE 데이터에서 벤더 커널에 없는 stable 수정을 찾습니다. 보드 설정에서 빌드되지 않는 파일처럼 영향이 없는 수정은 이유를 적어 뺍니다.</span></p>
-          </div>
-          <figure class="win reveal" aria-label="How one real scan sorted 66 missing fixes">
-            <div class="win__bar"><i></i><i></i><i></i><span>report.md · cust-rpi612 @ 2569533d6c33</span></div>
-            <div class="win__body">
-              <ol class="funnel">
-                <li><span class="funnel__k"><span class="en">Missing from the branch</span><span class="ko">브랜치에 없는 수정</span><small>stable + CVE</small></span><span class="funnel__bar"><i style="--w:100%"></i></span><b>66</b></li>
-                <li class="funnel__sub"><span class="funnel__k"><span class="en">Examined</span><span class="ko">살펴본 수정</span><small><span class="en">in CVE order</span><span class="ko">CVE 번호 순</span></small></span><span class="funnel__bar"><i style="--w:39.39%"></i></span><b>26</b></li>
-                <li class="funnel__sub2 is-soft"><span class="funnel__k">not_affected<small><span class="en">not built</span><span class="ko">빌드 안 됨</span></small></span><span class="funnel__bar"><i style="--w:21.21%"></i></span><b>14</b></li>
-                <li class="funnel__sub2"><span class="funnel__k"><span class="en">Port stage</span><span class="ko">이식 단계</span><small>--max-tasks 12</small></span><span class="funnel__bar"><i style="--w:18.18%"></i></span><b>12</b></li>
-                <li class="funnel__sub is-off"><span class="funnel__k">not run<small><span class="en">over the cap</span><span class="ko">상한 초과</span></small></span><span class="funnel__bar"><i style="--w:60.61%"></i></span><b>40</b></li>
-              </ol>
-            </div>
-            <p class="win__foot"><span class="en">port stage 12 → verified 10 · incomplete 1 · unverified 1</span><span class="ko">이식 단계 12 → verified 10 · incomplete 1 · unverified 1</span></p>
-          </figure>
-        </div>
-
-        <div class="pp-feat pp-feat--flip">
-          <div class="pp-feat__text reveal">
+          </li>
+          <li>
             <p class="pp-feat__n">02 · <span class="en">Port</span><span class="ko">옮기기</span></p>
-            <h3><span class="en">Patch tools first. AI only where they fail.</span><span class="ko">패치 도구가 먼저, 안 되는 곳만 AI가.</span></h3>
+            <h2><span class="en">Patch tools first. AI only where they fail.</span><span class="ko">패치 도구가 먼저, 안 되는 곳만 AI가.</span></h2>
             <p><span class="en">A three-way apply, patch and wiggle go first. An AI agent rewrites only the hunks they cannot place. If a fix depends on an earlier upstream change the vendor tree skipped, that change is ported first.</span><span class="ko">3-way 적용, patch, wiggle을 먼저 쓰고, 그래도 안 되는 hunk만 AI 에이전트가 다시 씁니다. 수정이 벤더 트리에 빠진 이전 upstream 변경에 기대면 그 변경부터 옮깁니다.</span></p>
-          </div>
-          <div class="win reveal">
-            {% include portwright-log.html class="term--flat" %}
-          </div>
-        </div>
-
-        <div class="pp-feat">
-          <div class="pp-feat__text reveal">
+          </li>
+          <li>
             <p class="pp-feat__n">03 · <span class="en">Check and report</span><span class="ko">검증 · 보고</span></p>
-            <h3><span class="en">Checked by a build. Recorded for your auditor.</span><span class="ko">빌드로 확인하고, 심사에 낼 기록까지.</span></h3>
-            <p><span class="en">Each patch must apply and build for the board with no new warnings, and is compared with the upstream fix. On request, the patched kernel boots in QEMU.</span><span class="ko">패치마다 보드 설정에서 새 경고 없이 빌드되어야 하고, upstream 수정과 비교합니다. 요청하면 패치한 커널을 QEMU에서 부팅합니다.</span></p>
-            <div class="pp-feat__out"><span>patches/</span><span>report.md</span><span>OpenVEX 0.2.0</span><span>CycloneDX 1.6</span></div>
-          </div>
-          <figure class="win reveal" aria-label="Excerpt of the VEX file from the real scan">
-            <div class="win__bar"><i></i><i></i><i></i><span>vex.openvex.json</span><em><span class="en">excerpt</span><span class="ko">발췌</span></em></div>
-<pre class="json">{ <span class="k">"vulnerability"</span>: { <span class="k">"name"</span>: "CVE-2026-98685" },
-  <span class="k">"status"</span>: <span class="s">"fixed"</span>,
-  <span class="k">"status_notes"</span>: "Fixed by a backport of upstream commit eba974d6… validation: L1+L2 (L1 patch applies, L2 object build); no boot test or runtime test. …" }
-<span class="d">⋮</span>
-{ <span class="k">"vulnerability"</span>: { <span class="k">"name"</span>: "CVE-2026-98176" },
-  <span class="k">"status"</span>: <span class="s">"not_affected"</span>,
-  <span class="k">"justification"</span>: "vulnerable_code_not_in_execute_path" }
-<span class="d">⋮</span>
-{ <span class="k">"vulnerability"</span>: { <span class="k">"name"</span>: "CVE-2026-89556" },
-  <span class="k">"status"</span>: <span class="s">"under_investigation"</span>,
-  <span class="k">"status_notes"</span>: "Not verified (incomplete) … 2 hunk(s) not ported: kernel/module/main.c#1, kernel/module/main.c#3." }</pre>
-            <p class="win__foot">Portwright Engine 0.37.0 · 2026-11-21 · 26 statements</p>
-          </figure>
-        </div>
-
+            <h2><span class="en">Checked by a build. Recorded for your auditor.</span><span class="ko">빌드로 확인하고, 심사에 낼 기록까지.</span></h2>
+            <p><span class="en">Each patch must apply and build for the board with no new warnings, and is compared with the upstream fix. On request, the patched kernel boots in QEMU. You receive the patches, a report and VEX files.</span><span class="ko">패치마다 보드 설정에서 새 경고 없이 빌드되어야 하고, upstream 수정과 비교합니다. 요청하면 패치한 커널을 QEMU에서 부팅합니다. 패치와 보고서, VEX 파일을 받게 됩니다.</span></p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- ============ SAMPLE OUTPUT: one real scan, made with an early engine ============ -->
-    <section class="section section--tight" id="sample">
+    <!-- ============ THE REST: results, limits and samples are kept on the product site only, so they cannot drift apart ============ -->
+    <section class="section section--soft" id="more">
       <div class="container">
         <div class="section__head reveal">
-          <p class="eyebrow"><span class="en">Sample output</span><span class="ko">출력 예시</span></p>
-          <h2 class="section__title"><span class="en">One scan of a public vendor kernel, as you would receive it.</span><span class="ko">공개 벤더 커널 스캔 1회, 받게 되는 형태 그대로.</span></h2>
+          <p class="eyebrow"><span class="en">Product site</span><span class="ko">제품 사이트</span></p>
+          <h2 class="section__title"><span class="en">Results, limits and a real scan are on the product site.</span><span class="ko">결과와 한계, 실제 스캔은 제품 사이트에 있습니다.</span></h2>
+          <p class="section__lead"><span class="en">Portwright has its own site. Its numbers, limits and test log are kept there and nowhere else, so what you read is always the current version.</span><span class="ko">Portwright는 전용 사이트가 있습니다. 수치와 한계, 테스트 로그는 그곳 한 군데에서만 관리하므로 언제나 최신 내용을 보게 됩니다.</span></p>
         </div>
-{% include portwright-scan.html %}
-      </div>
-    </section>
-
-    <!-- ============ RESULTS ============ -->
-    <section class="section section--soft" id="results">
-      <div class="container">
-        <div class="section__head reveal">
-          <p class="eyebrow"><span class="en">Results</span><span class="ko">실험 결과</span></p>
-          <h2 class="section__title"><span class="en">What we have measured so far.</span><span class="ko">지금까지 측정한 결과입니다.</span></h2>
-          <p class="section__lead"><span class="en">Figures are as of 24 December 2026 and match the product site. A port counts as correct only if it builds and carries the same change as the fix made by the Linux stable maintainers. No AI model judges any result.</span><span class="ko">수치는 2026년 12월 24일 기준이며 제품 사이트와 같습니다. 빌드가 되고, 리눅스 stable 관리자가 만든 수정과 같은 변경이 들어 있을 때만 정상 이식으로 셉니다. 결과 판정에 AI 모델은 쓰지 않습니다.</span></p>
-        </div>
-        <div class="pp-res">
-          <div class="charts">
-            <figure class="bars bars--of reveal" aria-labelledby="chart-pw-eval">
-              <figcaption>
-                <p class="bars__k"><span class="en">Portwright · public evaluation · 600 external tasks · no AI model</span><span class="ko">Portwright · 공개 평가 · 외부 과제 600건 · AI 모델 미사용</span></p>
-                <p class="bars__title" id="chart-pw-eval"><span class="en">Fixes ported correctly, of 600</span><span class="ko">600건 중 정상 이식한 수정</span></p>
-                <p class="bars__sub"><span class="en">Portwright ran without an AI model, on an engine before 0.101.2. December 2026. Each tool's share of submitted patches judged wrong is beside its name.</span><span class="ko">Portwright는 AI 모델 없이, 0.101.2 이전 엔진으로 실행했습니다. 2026년 12월. 이름 옆은 제출한 패치 중 오류로 판정된 비율입니다.</span></p>
-              </figcaption>
-              <div class="bars__body">
-              <ol class="bars__list">
-                <li class="bars__us" tabindex="0" data-tip-en="Portwright: 242 of 600 ported correctly; 19 of 261 submitted patches (7.3%) judged wrong" data-tip-ko="Portwright: 600건 중 242건 정상 이식, 제출한 261건 중 19건(7.3%) 오류 판정"><span class="bars__k">Portwright<small><span class="en">7.3% judged wrong</span><span class="ko">오류 판정 7.3%</span></small></span><span class="bars__track"><i style="--w: 40.33%"></i></span><b data-count>242/600</b></li>
-                <li tabindex="0" data-tip-en="git am -3: 188 of 600 ported correctly; 34.3% of submitted patches judged wrong" data-tip-ko="git am -3: 600건 중 188건 정상 이식, 제출한 패치의 34.3% 오류 판정"><span class="bars__k">git am -3<small><span class="en">34.3% judged wrong</span><span class="ko">오류 판정 34.3%</span></small></span><span class="bars__track"><i style="--w: 31.33%"></i></span><b data-count>188/600</b></li>
-                <li tabindex="0" data-tip-en="TSBPort: 130 of 600 ported correctly; 72.5% of submitted patches judged wrong" data-tip-ko="TSBPort: 600건 중 130건 정상 이식, 제출한 패치의 72.5% 오류 판정"><span class="bars__k">TSBPort<small><span class="en">72.5% judged wrong</span><span class="ko">오류 판정 72.5%</span></small></span><span class="bars__track"><i style="--w: 21.67%"></i></span><b data-count>130/600</b></li>
-              </ol>
-              </div>
-            </figure>
-          </div>
-          <div class="pp-res__side">
-            <ul class="pp-notes reveal">
-              <li><span class="en">Public evaluation: our checker judged 19 of 261 submitted patches wrong. Reading each one by hand found 10 real errors (3.8%), and 9 of those have since been fixed.</span><span class="ko">공개 평가: 제출한 261건 중 19건을 판정기가 오류로 봤습니다. 사람이 하나씩 읽어 보니 실제 오류는 10건(3.8%)이었고, 그중 9건은 고쳤습니다.</span></li>
-              <li><span class="en">Finding which fixes are missing is weaker than porting them. In our first public comparison a free version-based tool did better, most clearly on router SDK kernels.</span><span class="ko">빠진 수정을 찾는 단계는 이식보다 약합니다. 첫 공개 비교에서 버전 기반 무료 도구에 뒤졌고, 라우터 SDK 커널에서 차이가 특히 컸습니다.</span></li>
-              <li><span class="en">The tests and the checker are our own and have not been reviewed externally. Nothing has been tested on a real board yet.</span><span class="ko">시험과 판정기는 저희가 만들었고 외부 검토는 아직 받지 않았습니다. 실제 보드 시험도 아직 하지 않았습니다.</span></li>
-            </ul>
-            <details class="pp-more reveal">
-              <summary><span class="en">The two early pre-registered rounds, R1 and R2 (earlier pipeline)</span><span class="ko">초기 사전등록 실험 2회, R1 · R2 (초기 파이프라인)</span></summary>
-              <div class="pp-more__body">
-                {% include charts/portwright.html id="pw" %}
-                <p><span class="en">NXP linux-imx lf-5.15.y (based on 5.15.71), arm64, 40 fixes per round. The deciding round, R2, used fixes committed upstream after June 2026, after the model's training cutoff: 15 of the 40 did not apply or compile as published, and Portwright ported all 15. All 40 R2 fixes applied together still boot in QEMU. Both rounds were pre-registered, and every change to the plan is logged. They used an earlier pipeline, in which a second AI agent, the critic, reviewed every draft, at about 120k AI tokens per fix.</span><span class="ko">NXP linux-imx lf-5.15.y(5.15.71 기반), arm64, 라운드마다 수정 40건. 판정 라운드인 R2는 모델 학습 시점 이후인 2026년 6월 이후 upstream에 들어간 수정만 썼습니다. 40건 중 15건이 그대로는 적용되지 않거나 컴파일되지 않았고, Portwright가 15건을 모두 옮겼습니다. R2 수정 40건을 한꺼번에 넣은 커널도 QEMU에서 부팅됩니다. 두 라운드 모두 사전등록했고, 계획에서 바뀐 점은 모두 기록했습니다. 이때는 두 번째 AI 에이전트(비판 에이전트)가 모든 초안을 검토하는 초기 파이프라인을 썼고, 수정 1건당 AI 토큰은 약 12만이었습니다.</span></p>
-                <p><span class="en">The critic was the most useful step: in R2 it caught two incomplete drafts before scoring, and both were fixed in one revision. One of them matched the human stable backport line for line, so matching the human backport is not proof that a fix is right.</span><span class="ko">가장 쓸모 있던 단계는 비판 에이전트였습니다. R2에서 채점 전에 불완전한 초안 2건을 잡아냈고, 두 건 모두 한 번의 수정으로 고쳐졌습니다. 그중 하나는 사람이 만든 stable 백포트와 한 줄도 다르지 않았습니다. 사람 백포트와 같다고 해서 맞는 수정이라는 증거가 되지는 않습니다.</span></p>
-              </div>
-            </details>
-            <p class="more reveal" style="margin-top:0"><a href="/live/"><span class="en">Held-out test sets, computed by the repository</span><span class="ko">held-out 시험 세트 수치 (저장소 자동 계산)</span> <span aria-hidden="true">→</span></a></p>
-          </div>
-        </div>
-{% include portwright-testlog.html limit="8" %}
-      </div>
-    </section>
-
-    <!-- ============ CRA ============ -->
-    <section class="section" id="cra">
-      <div class="container pp-feats">
-        <div class="pp-feat">
-          <div class="pp-feat__text reveal">
-            <p class="pp-feat__n">CRA · Regulation (EU) 2024/2847</p>
-            <h3><span class="en">Where it fits in the Cyber Resilience Act.</span><span class="ko">사이버복원력법(CRA)에서 맡는 부분.</span></h3>
-            <p><span class="en">Under the EU Cyber Resilience Act, actively exploited vulnerabilities must be reported from 11 September 2026, and most other obligations apply from 11 December 2027. Annex I, Part II lists eight vulnerability-handling requirements for manufacturers. Portwright prepares the patches, drafts and records. Submission and legal responsibility stay with the manufacturer; we do not give legal advice or file on anyone's behalf.</span><span class="ko">EU 사이버복원력법(CRA)에 따라 2026년 9월 11일부터 실제로 악용된 취약점을 신고해야 하고, 나머지 의무 대부분은 2027년 12월 11일부터 적용됩니다. 부속서 I 2부는 제조사의 취약점 처리 요건 8가지를 정합니다. Portwright는 패치와 초안, 기록을 준비하며, 제출과 법적 책임은 제조사에 있습니다. 법률 자문이나 신고 대행은 하지 않습니다.</span></p>
-            <p class="more" style="margin-top:20px"><a href="https://team-pj-lab.github.io/portwright-site/#cra" target="_blank" rel="noopener"><span class="en">Requirement by requirement, on the product site</span><span class="ko">요건별 대응 표는 제품 사이트에</span> <span aria-hidden="true">↗</span></a></p>
-          </div>
-          <div class="app reveal">
-            <p class="app__field"><span class="en">CRA records · built 11 December 2026</span><span class="ko">CRA 기록 · 2026년 12월 11일 구현</span></p>
-            <ul class="pp-spec">
-              <li><b>SBOM</b><span><span class="en">one per release</span><span class="ko">릴리스마다 생성</span></span></li>
-              <li><b><span class="en">Priority</span><span class="ko">우선순위</span></b><span><span class="en">by known exploitation and EPSS</span><span class="ko">악용 여부와 EPSS 기반</span></span></li>
-              <li><b><span class="en">Notifications</span><span class="ko">신고 초안</span></b><span><span class="en">drafts for Article 14, within the 24-hour and 72-hour deadlines</span><span class="ko">제14조 신고, 24시간 · 72시간 기한에 맞춘 초안</span></span></li>
-              <li><b><span class="en">Alerts</span><span class="ko">알림</span></b><span><span class="en">and the status of user-space packages</span><span class="ko">사용자 공간 패키지 상태 포함</span></span></li>
-              <li><b><span class="en">Audit log</span><span class="ko">감사 기록</span></b><span><span class="en">with a technical documentation outline and report intake</span><span class="ko">기술 문서 골격, 제보 접수 포함</span></span></li>
-            </ul>
-            <p class="pp-spec__note"><span class="en">Built, but not yet used by a customer.</span><span class="ko">구현은 마쳤고 고객이 사용한 적은 아직 없습니다.</span></p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ STATUS + LIMITS ============ -->
-    <section class="section">
-      <div class="container apps">
-        <article class="app reveal" id="status">
-          <header class="app__head">
-            <div>
-              <p class="app__field"><span class="en">Status</span><span class="ko">현재 상태</span></p>
-              <h2 class="app__name"><span class="en">Where Portwright is today</span><span class="ko">Portwright의 현재</span></h2>
-            </div>
-            <span class="badge"><span class="en">In development</span><span class="ko">개발 중</span></span>
-          </header>
-          <p class="app__desc">
-            <span class="en">Pre-release software that you install and run on your own infrastructure, not a hosted service. Read the results as “the method works on these samples”, not “the patches are proven correct”.</span>
-            <span class="ko">직접 설치해 자체 인프라에서 돌리는 출시 전 소프트웨어이며, 호스팅 서비스가 아닙니다. 결과는 “이 표본들에서 방법이 통한다”로 읽어야 하며, “패치가 맞다고 증명됐다”는 뜻이 아닙니다.</span>
-          </p>
-          <div class="status status--3">
-            <div class="status__col">
-              <h3><span class="en">Working now</span><span class="ko">지금 되는 것</span></h3>
-              <ul>
-                <li><span class="en">Command-line tool: scan, review, approve, vex, export, watch</span><span class="ko">명령줄 도구: scan, review, approve, vex, export, watch</span></li>
-                <li><span class="en">Linux 5.4 to 6.12, on 64-bit and 32-bit ARM, and U-Boot</span><span class="ko">Linux 5.4~6.12, 64비트 및 32비트 ARM, U-Boot</span></li>
-                <li><span class="en">Tested on kernels from NXP, TI, Renesas, Marvell, Raspberry Pi, AMD Xilinx and Intel</span><span class="ko">NXP, TI, Renesas, Marvell, Raspberry Pi, AMD Xilinx, Intel 커널에서 시험</span></li>
-                <li><span class="en">Patch, report and VEX output, with a QEMU boot check on request</span><span class="ko">패치, 보고서, VEX 출력과 요청 시 QEMU 부팅 검사</span></li>
-                <li><span class="en">Vulnerability-handling platform: SBOM, prioritisation, alerts, draft notifications, audit log. Not yet used by a customer</span><span class="ko">취약점 처리 플랫폼: SBOM, 우선순위, 알림, 신고 초안, 감사 기록. 고객 사용 전</span></li>
-              </ul>
-            </div>
-            <div class="status__col" id="limits">
-              <h3><span class="en">Limits</span><span class="ko">한계</span></h3>
-              <ul>
-                <li><span class="en">A boot doesn't run the fixed code path. No reproducer, KUnit or kselftest is run against a fix yet</span><span class="ko">부팅만으로는 수정된 코드 경로가 실행되지 않습니다. 재현 테스트, KUnit, kselftest는 아직 돌리지 않습니다</span></li>
-                <li><span class="en">Boot checks run in QEMU. Nothing has been validated on a physical board yet</span><span class="ko">부팅 검사는 QEMU에서 합니다. 실제 보드에서는 아직 검증하지 않았습니다</span></li>
-                <li><span class="en">The tests and the checker are our own; no independent kernel engineer has reviewed the verified patches yet</span><span class="ko">시험과 판정기는 저희가 만들었고, 검증된 패치를 독립된 커널 엔지니어가 검토한 적은 아직 없습니다</span></li>
-                <li><span class="en">Finding which fixes are missing is weaker than porting them, most clearly on router SDK kernels</span><span class="ko">빠진 수정을 찾는 단계는 이식보다 약하고, 라우터 SDK 커널에서 특히 그렇습니다</span></li>
-              </ul>
-            </div>
-            <div class="status__col">
-              <h3><span class="en">Next</span><span class="ko">다음 단계</span></h3>
-              <ul>
-                <li><span class="en">Validation on real boards, during a pilot on the customer's hardware</span><span class="ko">실제 보드 검증, 파일럿에서 고객 하드웨어로 진행</span></li>
-                <li><span class="en">Blind review of verified patches by independent kernel engineers</span><span class="ko">독립된 커널 엔지니어의 블라인드 검토</span></li>
-                <li><span class="en">Runtime tests that exercise the fixed code path</span><span class="ko">수정된 코드 경로를 실제로 실행하는 시험</span></li>
-                <li><span class="en">Other CRA functions: risk assessment, requirements checklist, conformity path, draft declaration (in development, 2027)</span><span class="ko">기타 CRA 기능: 위험 평가, 요구사항 체크리스트, 적합성 평가 경로, 선언서 초안(개발 중, 2027년)</span></li>
-                <li><span class="en">A Yocto layer tested with bitbake</span><span class="ko">bitbake로 검증한 Yocto 레이어</span></li>
-                <li><span class="en">Router SDK kernels: retest the step that finds missing fixes</span><span class="ko">라우터 SDK 커널에서 누락 수정 탐지 재시험</span></li>
-              </ul>
-            </div>
-          </div>
-          <p class="app__asof"><span class="en">Status as of 24 December 2026, the same as on the product site.</span><span class="ko">2026년 12월 24일 기준이며 제품 사이트와 같습니다.</span></p>
-          <div class="app__goal" id="goal">
-            <h3><span class="en">Final goal</span><span class="ko">최종 목표</span></h3>
-            <p><span class="en">Cover what a CRA compliance platform does, while keeping the automatic patching Portwright does today.</span><span class="ko">CRA 대응 플랫폼의 기능을 갖추면서, 지금 Portwright의 자동 패치 기술까지 그대로 유지하는 것.</span></p>
-          </div>
-        </article>
+        <ul class="decks reveal">
+          <li><a href="https://team-pj-lab.github.io/portwright-site/#results"><b><span class="en">Results</span><span class="ko">결과</span></b><span class="decks__d"><span class="en">What we have measured so far, with the method and the comparisons</span><span class="ko">지금까지 측정한 결과, 측정 방법과 비교 대상</span></span><span class="decks__m">Web ↗</span></a></li>
+          <li><a href="https://team-pj-lab.github.io/portwright-site/progress.html"><b><span class="en">Test log</span><span class="ko">테스트 로그</span></b><span class="decks__d"><span class="en">Every test since 8 November 2026 by date, including the ones we lost</span><span class="ko">2026년 11월 8일부터의 모든 시험을 날짜별로, 진 시험까지</span></span><span class="decks__m">Web ↗</span></a></li>
+          <li><a href="https://team-pj-lab.github.io/portwright-site/#scan"><b><span class="en">Sample scan</span><span class="ko">스캔 예시</span></b><span class="decks__d"><span class="en">One scan of a public vendor kernel: report, VEX and patches</span><span class="ko">공개 벤더 커널 스캔 1회: 보고서, VEX, 패치</span></span><span class="decks__m">Web ↗</span></a></li>
+          <li><a href="https://team-pj-lab.github.io/portwright-site/#data"><b><span class="en">Your code</span><span class="ko">코드 처리</span></b><span class="decks__d"><span class="en">What leaves your machine, and the mode that runs without an AI model</span><span class="ko">내 장비 밖으로 나가는 것과, AI 모델 없이 돌리는 방식</span></span><span class="decks__m">Web ↗</span></a></li>
+          <li><a href="https://team-pj-lab.github.io/portwright-site/#cra"><b><span class="en">Cyber Resilience Act</span><span class="ko">사이버복원력법(CRA)</span></b><span class="decks__d"><span class="en">Where Portwright fits, requirement by requirement</span><span class="ko">요건별로 Portwright가 맡는 부분</span></span><span class="decks__m">Web ↗</span></a></li>
+          <li><a href="https://team-pj-lab.github.io/portwright-site/#status"><b><span class="en">Status and limits</span><span class="ko">현재 상태와 한계</span></b><span class="decks__d"><span class="en">What works today, what is not proven yet, and what comes next</span><span class="ko">지금 되는 것, 아직 증명하지 못한 것, 다음 단계</span></span><span class="decks__m">Web ↗</span></a></li>
+          <li><a href="https://team-pj-lab.github.io/portwright-site/#contact"><b><span class="en">Free assessment</span><span class="ko">무료 진단</span></b><span class="decks__d"><span class="en">Send a kernel version and receive the list of fixes it is missing</span><span class="ko">커널 버전을 보내면 빠진 수정 목록을 보내 드립니다</span></span><span class="decks__m">Web ↗</span></a></li>
+        </ul>
       </div>
     </section>
 
@@ -272,10 +89,6 @@ og_alt: "Portwright by TeamPJ: new Linux security fixes for the kernels devices 
             <span class="en">Product brief (PDF, 24 December 2026):</span><span class="ko">제품 소개서 (PDF, 2026년 12월 24일):</span>
             <a href="/assets/deck/Portwright_Product_Brief_KO.pdf" target="_blank" rel="noopener">한국어 ↗</a>
             <a href="/assets/deck/Portwright_Product_Brief_EN.pdf" target="_blank" rel="noopener">English ↗</a>
-          </p>
-          <p class="cta__alt">
-            <span class="en">A real scan, sample files and a free gap report:</span><span class="ko">실제 스캔 결과, 샘플 파일, 무료 진단:</span>
-            <a href="https://team-pj-lab.github.io/portwright-site/"><span class="en">Portwright product site ↗</span><span class="ko">Portwright 제품 사이트 ↗</span></a>
           </p>
         </div>
       </div>
