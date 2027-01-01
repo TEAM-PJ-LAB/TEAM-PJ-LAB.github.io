@@ -163,12 +163,6 @@
   if (port) onceVisible(port, () => port.classList.add('is-run'), { threshold: 0.5 });
   const stats = $('.hm-vis--stats');
   if (stats) onceVisible(stats, () => $$('b', stats).forEach((el, i) => setTimeout(() => tick(el, 1500), i * 140)), { threshold: 0.5 });
-  const steps = $$('.hm-vis--flow li');
-  if (steps.length) {
-    let k = 0;
-    steps[0].classList.add('is-on');
-    every(1500, () => { steps[k].classList.remove('is-on'); k = (k + 1) % steps.length; steps[k].classList.add('is-on'); }, steps[0].parentNode);
-  }
 
   /* ---------- Statement fills in as it is scrolled through ---------- */
   const statement = $('.hm-statement');

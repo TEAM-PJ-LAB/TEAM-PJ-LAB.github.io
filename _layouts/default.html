@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="/assets/css/style.css?v=50">
+  <link rel="stylesheet" href="/assets/css/style.css?v=51">
 
   <script>
     (function () {
@@ -75,7 +75,6 @@
         <a href="/portwright/"><b>Portwright</b> <span class="en">in development</span><span class="ko">개발 중</span></a>
         <a href="/apps/"><b>Interlock</b> <span class="en">pre-release</span><span class="ko">정식 출시 전</span></a>
         <a href="/ciss/"><b>CISS</b> <span class="en">live</span><span class="ko">공개</span></a>
-        <a href="/frontling/"><b>Frontling</b> <span class="en">in development</span><span class="ko">개발 중</span></a>
       </p>
       <a class="sysbar__link" href="/board/"><span class="en">News</span><span class="ko">새 소식</span> <span aria-hidden="true">→</span></a>
     </div>
@@ -91,12 +90,11 @@
       <nav class="nav__links" id="navLinks" aria-label="Main">
         <a href="/#what"><span class="en">What we do</span><span class="ko">하는 일</span></a>
         <div class="nav__menu">
-          <button type="button" class="nav__menu-btn" aria-expanded="false" aria-controls="navServices"{% if page.nav == 'portwright' or page.nav == 'apps' or page.nav == 'frontling' or page.nav == 'ciss' %} data-current{% endif %}><span class="en">Products</span><span class="ko">제품</span></button>
+          <button type="button" class="nav__menu-btn" aria-expanded="false" aria-controls="navServices"{% if page.nav == 'portwright' or page.nav == 'apps' or page.nav == 'ciss' %} data-current{% endif %}><span class="en">Products</span><span class="ko">제품</span></button>
           <div class="nav__drop" id="navServices">
             <a href="/portwright/"{% if page.nav == 'portwright' %} aria-current="page"{% endif %}><b>Portwright</b><small><span class="en">New security fixes for old device kernels</span><span class="ko">오래된 기기 커널에 새 보안 수정을</span></small></a>
             <a href="/apps/"{% if page.nav == 'apps' %} aria-current="page"{% endif %}><b>Interlock</b><small><span class="en">For teams running AI coding agents</span><span class="ko">AI 코딩 에이전트를 함께 쓰는 팀을 위해</span></small></a>
             <a href="/ciss/"{% if page.nav == 'ciss' %} aria-current="page"{% endif %}><b>CISS</b><small><span class="en">Who first came up with the algorithms in your code</span><span class="ko">코드 속 알고리즘의 원작자와 계보 기록</span></small></a>
-            <a href="/frontling/"{% if page.nav == 'frontling' %} aria-current="page"{% endif %}><b>Frontling</b><small><span class="en">Help for US college admissions</span><span class="ko">미국 대학 입시를 돕는 서비스</span></small></a>
           </div>
         </div>
         <a href="/track-record/"{% if page.nav == 'track' %} aria-current="page"{% endif %}><span class="en">Track record</span><span class="ko">실적</span></a>
@@ -136,7 +134,6 @@
         <a href="/portwright/">Portwright</a>
         <a href="/apps/">Interlock</a>
         <a href="/ciss/">CISS</a>
-        <a href="/frontling/">Frontling</a>
         <a href="/track-record/"><span class="en">Track record</span><span class="ko">실적</span></a>
         <a href="/results/"><span class="en">Results</span><span class="ko">실험 결과</span></a>
         <a href="/board/"><span class="en">Board</span><span class="ko">게시판</span></a>
@@ -161,7 +158,7 @@
 
   <script src="/assets/js/main.js?v=12" defer></script>
   {%- if page.home %}
-  <script src="/assets/js/home.js?v=5" defer></script>
+  <script src="/assets/js/home.js?v=6" defer></script>
   {%- endif %}
   {%- if page.admin %}
   <script src="/assets/js/admin.js?v=4" defer></script>

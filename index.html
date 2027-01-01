@@ -2,7 +2,7 @@
 layout: default
 home: true
 title: TeamPJ
-description: "TeamPJ (PJ stands for Pioneering Journey) builds software that helps companies respond well, wherever they work and whatever happens: Portwright for manufacturers whose devices ship an old vendor Linux kernel, Interlock for teams running AI coding agents, CISS for the origin of algorithms in public code, and Frontling for US college admissions. TeamPJ는 다양한 장소, 다양한 상황에서 기업이 잘 대처하도록 돕는 소프트웨어를 만드는 한국의 소프트웨어 회사입니다."
+description: "TeamPJ (PJ stands for Pioneering Journey) builds software that helps companies respond well, wherever they work and whatever happens: Portwright for manufacturers whose devices ship an old vendor Linux kernel, Interlock for teams running AI coding agents, and CISS for the origin of algorithms in public code. TeamPJ는 다양한 장소, 다양한 상황에서 기업이 잘 대처하도록 돕는 소프트웨어를 만드는 한국의 소프트웨어 회사입니다."
 ---
     <div class="hm">
 
@@ -92,11 +92,10 @@ description: "TeamPJ (PJ stands for Pioneering Journey) builds software that hel
             </div>
           </li>
         </ol>
-        <p class="hm-what__also reveal"><span class="en">Outside companies, we are also building Frontling, which helps students prepare for US college admissions with a research project made from a published paper.</span><span class="ko">기업 밖에서는 발표된 논문으로 연구 과제를 만들어 미국 대학 입시 준비를 돕는 Frontling도 개발하고 있습니다.</span> <a href="/frontling/">Frontling <span aria-hidden="true">→</span></a></p>
       </div>
     </section>
 
-    <!-- ============ PRODUCTS: four cards, none ahead of the others ============ -->
+    <!-- ============ PRODUCTS: three cards, none ahead of the others ============ -->
     <section class="section hm-more" id="products">
       <div class="container">
         <div class="section__head reveal">
@@ -108,10 +107,10 @@ description: "TeamPJ (PJ stands for Pioneering Journey) builds software that hel
             <a class="hm-card__link" href="/portwright/" aria-label="Portwright"></a>
             <figure class="hm-card__vis hm-vis--port" aria-hidden="true">
               <ol>
-                <li data-v="fail"><b>upstream</b><span>does not compile on the vendor tree</span></li>
-                <li data-v="pass"><b>portwright</b><span>backport applies and builds for arm64</span></li>
-                <li data-v="pass"><b>check</b><span>judged equivalent to the upstream fix</span></li>
-                <li data-v="pass"><b>boot</b><span>kernel with all 40 R2 fixes boots in QEMU</span></li>
+                <li data-v="fail"><b>upstream</b><span>does not compile on vendor tree</span></li>
+                <li data-v="pass"><b>portwright</b><span>applies and builds for arm64</span></li>
+                <li data-v="pass"><b>check</b><span>judged equivalent to upstream</span></li>
+                <li data-v="pass"><b>boot</b><span>all 40 R2 fixes boot in QEMU</span></li>
               </ol>
               <figcaption>CVE-2026-68467 · NXP lf-5.15.y</figcaption>
             </figure>
@@ -158,23 +157,6 @@ description: "TeamPJ (PJ stands for Pioneering Journey) builds software that hel
             <h3 class="prod__name">CISS</h3>
             <p class="prod__desc"><span class="en">A free record of who first designed the algorithms in public code, with a source for every link.</span><span class="ko">공개 코드 속 알고리즘을 누가 처음 만들었는지, 출처와 함께 기록하는 무료 서비스입니다.</span></p>
             <p class="more"><span><span class="en">CISS</span><span class="ko">CISS 보기</span> <span aria-hidden="true">→</span></span></p>
-          </article>
-          <article class="hm-card reveal">
-            <a class="hm-card__link" href="/frontling/" aria-label="Frontling"></a>
-            <figure class="hm-card__vis hm-vis--flow" aria-hidden="true">
-              <ol>
-                <li><span class="en">Published paper</span><span class="ko">발표된 논문</span></li>
-                <li><span class="en">Research project</span><span class="ko">연구 과제</span></li>
-                <li><span class="en">Coaching by hints</span><span class="ko">힌트 코칭</span></li>
-              </ol>
-            </figure>
-            <div class="prod__top">
-              <p class="prod__field"><span class="en">Education</span><span class="ko">교육</span></p>
-              <span class="badge"><span class="en">In development</span><span class="ko">개발 중</span></span>
-            </div>
-            <h3 class="prod__name">{% include frontling-logo.html %}Frontling</h3>
-            <p class="prod__desc"><span class="en">Help for US college admissions: a research project built from a published paper, coached with hints.</span><span class="ko">미국 대학 입시를 돕습니다. 발표된 논문으로 연구 과제를 만들고, 힌트로 코칭합니다.</span></p>
-            <p class="more"><span><span class="en">Frontling</span><span class="ko">Frontling 보기</span> <span aria-hidden="true">→</span></span></p>
           </article>
         </div>
       </div>
@@ -384,7 +366,7 @@ description: "TeamPJ (PJ stands for Pioneering Journey) builds software that hel
         <div class="section__head reveal">
           <p class="eyebrow"><span class="en">For investors</span><span class="ko">투자자용</span></p>
           <h2 class="section__title"><span class="en">Documents and decks.</span><span class="ko">문서와 덱.</span></h2>
-          <p class="section__lead"><span class="en">Portwright's product brief is dated 24 December 2026 and is a public document; later test results are in its test log. The company, Interlock and Frontling decks are dated November 2026. The Interlock deck’s benchmark numbers come from our published experiments, including the rounds we lost.</span><span class="ko">Portwright 제품 소개서는 2026년 12월 24일자 공개 문서이고, 그 뒤의 시험 결과는 테스트 로그에 있습니다. 회사 소개 · Interlock · Frontling 덱은 2026년 11월 기준입니다. Interlock 덱의 벤치마크 수치는 진 라운드까지 포함해 공개한 실험 결과에서 나왔습니다.</span></p>
+          <p class="section__lead"><span class="en">Portwright's product brief is dated 24 December 2026 and is a public document; later test results are in its test log. The company and Interlock decks are dated November 2026. The Interlock deck’s benchmark numbers come from our published experiments, including the rounds we lost.</span><span class="ko">Portwright 제품 소개서는 2026년 12월 24일자 공개 문서이고, 그 뒤의 시험 결과는 테스트 로그에 있습니다. 회사 소개 · Interlock 덱은 2026년 11월 기준입니다. Interlock 덱의 벤치마크 수치는 진 라운드까지 포함해 공개한 실험 결과에서 나왔습니다.</span></p>
         </div>
         <ul class="decks reveal">
           <li><a href="/assets/deck/Team_PJ_Company_Overview.pdf" target="_blank" rel="noopener"><b>TeamPJ</b><span class="decks__d"><span class="en">Company overview</span><span class="ko">회사 소개</span></span><span class="decks__m"><span class="en">2026-11 · 8 pages · PDF ↗</span><span class="ko">2026-11 · 8쪽 · PDF ↗</span></span></a></li>
@@ -392,7 +374,6 @@ description: "TeamPJ (PJ stands for Pioneering Journey) builds software that hel
           <li class="ko"><a href="/assets/deck/Portwright_Product_Brief_KO.pdf" target="_blank" rel="noopener"><b>Portwright</b><span class="decks__d">제품 소개서: 하는 일, 검증 결과, 도입 절차</span><span class="decks__m">2026-12-24 · 7쪽 · PDF ↗</span></a></li>
           <li class="en"><a href="/assets/deck/Portwright_Product_Brief_EN.pdf" target="_blank" rel="noopener"><b>Portwright</b><span class="decks__d">Product brief: what it does, test results, getting started</span><span class="decks__m">2026-12-24 · 7 pages · PDF ↗</span></a></li>
           <li><a href="https://team-pj-lab.github.io/portwright-site/#results" target="_blank" rel="noopener"><b>Portwright</b><span class="decks__d"><span class="en">Current results and the dated test log</span><span class="ko">최신 결과와 날짜별 테스트 로그</span></span><span class="decks__m"><span class="en">Web ↗</span><span class="ko">웹 ↗</span></span></a></li>
-          <li><a href="/assets/deck/Team_PJ_Frontling_Short_Deck.pdf" target="_blank" rel="noopener"><b>Frontling</b><span class="decks__d"><span class="en">Product brief: problem, product, status</span><span class="ko">제품 소개: 문제, 제품, 현재 상태</span></span><span class="decks__m"><span class="en">2026-11 · 6 pages · PDF ↗</span><span class="ko">2026-11 · 6쪽 · PDF ↗</span></span></a></li>
         </ul>
         <p class="more reveal"><a href="/interlock/experiments/"><span class="en">Interlock experiment results</span><span class="ko">Interlock 실험 결과</span> <span aria-hidden="true">→</span></a></p>
       </div>
